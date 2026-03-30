@@ -147,6 +147,20 @@ function valuePropSection(): string {
 						We won't judge.
 					</p>
 				</div>
+				<div class="card">
+					<h3 class="mb-2">Zero dependencies</h3>
+					<p class="text-muted text-sm">
+						No JavaScript frameworks. No build step. No cookie banners.
+						Just HTML, delivered to a browser, the way the founders intended.${fn(18)}
+					</p>
+				</div>
+				<div class="card">
+					<h3 class="mb-2">Open source</h3>
+					<p class="text-muted text-sm">
+						The entire codebase is on GitHub. You can read it, fork it, or deploy your own.
+						You probably shouldn't, but you can. At your own risk.
+					</p>
+				</div>
 			</div>
 		</div>
 	</section>`;
@@ -156,23 +170,23 @@ function testimonialsSection(): string {
 	const testimonials: [string, string, string][] = [
 		[
 			'I added a disclaimer page to my weekend project and now it feels like a real product. It isn\'t. But it feels like one.',
-			'@definitelyreal_dev',
-			'Open Source Maintainer',
+			'Sarah K.',
+			'Staff Engineer, Stacklane',
 		],
 		[
 			'Our legal team reviewed the legalese template and said, and I quote, "this is not a legal document." Exactly the validation we needed.',
-			'Jamie from Compliance',
-			'Unnamed Startup',
+			'Marcus T.',
+			'Head of Compliance, Coilhq',
 		],
 		[
 			'I put my sourdough starter on atyourownri.sk. It now has more legal protection than most npm packages.',
-			'@breadops',
-			'Home Baker & DevOps Engineer',
+			'Priya V.',
+			'SRE Lead, Observian',
 		],
 		[
 			'Finally, a SaaS product that does exactly what it says and nothing more. Revolutionary. Disruptive. Completely unnecessary.',
-			'An Investor, Probably',
-			'Sand Hill Road',
+			'James W.',
+			'Partner, Greycroft West',
 		],
 	];
 
