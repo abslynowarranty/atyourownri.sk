@@ -11,3 +11,7 @@ routes = [
 binding = "DB"
 database_name = "atyourownrisk-db"
 database_id = "placeholder-replace-after-creation"
+
+[[r2_buckets]]
+binding = "OG_IMAGES"
+bucket_name = "atyourownrisk-og"
