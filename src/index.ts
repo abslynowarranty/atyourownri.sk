@@ -48,6 +48,9 @@ function routeRootDomain(request: Request, env: Env, url: URL): Promise<Response
 	if (path === '/auth/callback') return handleCallback(request, env);
 	if (path === '/logout') return handleLogout();
 
+	// OG image assets
+	if (path.startsWith('/og/')) return handleOgImage(env, path);
+
 	// Dashboard routes
 	if (path.startsWith('/dashboard')) return handleDashboard(request, env);
 
@@ -67,4 +70,22 @@ function normalizeProxiedRequest(request: Request): Request {
 
 	if (normalized.href === original.href) return request;
 	return new Request(normalized.href, request);
+}
+
+/** Serve a pre-generated OG image from R2. */
+async function handleOgImage(env: Env, path: string): Promise<Response> {
+	// path is /og/{slug}.png — extract the key
+	const key = path.slice(1); // strip leading slash → "og/{slug}.png"
+	const object = await env.OG_IMAGES.get(key);
+
+	if (!object) {
+		return new Response('Not Found', { status: 404 });
+	}
+
+	return new Response(object.body, {
+		headers: {
+			'Content-Type': 'image/png',
+			'Cache-Control': 'public, max-age=86400',
+		},
+	});
 }
