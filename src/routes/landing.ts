@@ -1,11 +1,14 @@
 import { Env } from '../env';
 import { landingPage, termsPage, privacyPage } from '../templates/landing';
+import { pricingPage } from '../templates/pricing';
 import { layout } from '../templates/layout';
 
 export async function handleRootDomain(_request: Request, _env: Env, path: string): Promise<Response> {
 	switch (path) {
 		case '/':
 			return html(landingPage());
+		case '/pricing':
+			return html(pricingPage());
 		case '/terms':
 			return html(termsPage());
 		case '/privacy':

@@ -204,85 +204,6 @@ function testimonialsSection(): string {
 	</section>`;
 }
 
-function pricingSection(): string {
-	return `
-	<section style="padding: 4rem 2rem; text-align: center;" id="pricing">
-		<div class="container">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Pricing</h2>
-			<p style="color: var(--muted); margin-bottom: 2rem;">Simple, transparent, and largely fictional.${fn(4)}</p>
-			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
-				${pricingCard(
-					'Free',
-					'$0',
-					'forever',
-					[
-						'5 disclaimer pages',
-						'Both tones (deadpan &amp; legalese)',
-						'Custom clauses',
-						`Unlimited visitors${fn(5)}`,
-					],
-					'<a href="/login" class="btn btn-primary" style="width: 100%;">Get Started</a>'
-				)}
-				${pricingCard(
-					'Pro',
-					'$9',
-					'/mo',
-					[
-						'Everything in Free',
-						`Unlimited pages${fn(6)}`,
-						`Priority disclaimer rendering${fn(7)}`,
-						`Custom CSS${fn(8)}`,
-					],
-					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Coming Eventually&trade;</span>'
-				)}
-				${pricingCard(
-					'Team',
-					'$29',
-					'/mo',
-					[
-						'Everything in Pro',
-						`Shared disclaimer workspace${fn(22)}`,
-						`Audit log${fn(23)}`,
-						`SAML SSO${fn(24)}`,
-						`Custom subdomain CNAME${fn(25)}`,
-					],
-					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Requires 3 Business Days&trade;</span>'
-				)}
-				${pricingCard(
-					'Enterprise',
-					'Contact us',
-					'',
-					[
-						'Everything in Team',
-						`Dedicated disclaimer engineer${fn(9)}`,
-						`SLA${fn(10)}`,
-						`SOC 2${fn(11)}`,
-						`24/7 support${fn(12)}`,
-					],
-					'<a href="mailto:no@atyourownri.sk" class="btn btn-ghost" style="width: 100%;">Contact Sales</a>'
-				)}
-			</div>
-		</div>
-	</section>`;
-}
-
-function pricingCard(name: string, price: string, period: string, features: string[], button: string): string {
-	// Features may contain footnote HTML, so no escaping
-	const featureList = features.map(f => `<li style="padding: 0.3rem 0;">${f}</li>`).join('');
-	return `
-	<div class="card" style="text-align: left;">
-		<h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${escapeHtml(name)}</h3>
-		<div style="margin-bottom: 1rem;">
-			<span style="font-size: 2.5rem; font-weight: 800;">${escapeHtml(price)}</span>
-			<span style="color: var(--muted);">${escapeHtml(period)}</span>
-		</div>
-		<ul style="list-style: none; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem;">
-			${featureList}
-		</ul>
-		${button}
-	</div>`;
-}
-
 function faqSection(): string {
 	const faqs: [string, string][] = [
 		['Is this a real service?', 'Technically, yes. The disclaimers are real web pages that really exist on the real internet. Whether that makes this "real" is a philosophical question we are not equipped to answer.'],
@@ -322,28 +243,15 @@ function footnotesSection(): string {
 		[1, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
 		[2, 'We are not affiliated with, endorsed by, or even acknowledged by GitHub, Inc. They do not know we exist, and we intend to keep it that way. The use of GitHub OAuth does not imply a partnership, sponsorship, or any form of relationship beyond "we read their docs."'],
 		[3, 'Based on internal projections. Actual readership of disclaimer pages across the internet is estimated at 0.003%, which is lower than the percentage of people who read software license agreements, which is itself lower than the percentage of people who read terms of service, which is itself lower than the percentage of people who read footnotes like this one. You are statistically remarkable.'],
-		[4, '"Largely fictional" should not be interpreted as "entirely fictional." The Free tier is real. The prices listed for other tiers are real numbers that we made up. The distinction is important to no one.'],
-		[5, '"Unlimited" is limited by the physical constraints of the observable universe, the capacity of Cloudflare\'s global network, and the number of people who would voluntarily visit a disclaimer page. In practice, the latter is the binding constraint.'],
-		[6, 'The Pro tier does not exist. The "unlimited pages" feature therefore also does not exist. We are describing a hypothetical capability of a hypothetical product at a hypothetical price point. This is, in retrospect, how most SaaS pricing pages work.'],
-		[7, '"Priority disclaimer rendering" means your disclaimer page would be rendered with the same priority as every other disclaimer page, but we would feel better about it.'],
-		[8, 'Custom CSS support is not currently in development, not on our roadmap, not in our backlog, and not in our thoughts. If this changes, we will update this footnote. Do not check back.'],
-		[9, 'A "dedicated disclaimer engineer" is a person (hypothetical) whose full-time job is writing disclaimers for your things. We have not hired this person. We have not posted the job listing. We have not written the job description. We have not created the role. The org chart does not exist. The org does not exist.'],
-		[10, 'SLA stands for "Satire Level Agreement." Under this agreement, we guarantee a minimum satire uptime of 99.9%. In the event of a satire outage — defined as a period during which our content is accidentally helpful or sincere — affected customers will receive a formal written apology and a 0% credit on their next invoice of $0.00.'],
-		[11, 'SOC 2 stands for "Satire of Compliance, Second Edition." Our SOC 2 report is available upon request and consists of a single page that reads "We tried." The auditor was a rubber duck. The rubber duck found no issues.'],
-		[12, '"24/7 support" means that at any hour of the day, on any day of the week, we will think about your problem. We will not necessarily do anything about it. But we will think about it. Sincerely. With furrowed brows. A response is not guaranteed, implied, or particularly likely. Average response time: heat death of the universe, plus or minus.'],
 		[13, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
 		[14, '"Dozens" is an approximation. Actual user count may be lower. Actual user count may be zero. None of the companies listed in the trust bar are real customers. Most of them are not real companies. Umbrella Corp is fictional and also evil. We do not endorse fictional evil.'],
 		[15, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
 		[16, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
-		[17, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please re-read footnote 10.'],
+		[17, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
 		[18, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners, and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
 		[19, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
 		[20, 'Cloudflare operates in 300+ cities as of their last count. We have not independently verified this. We are trusting their website, which, if you think about it, means we are trusting a company\'s marketing page — the very thing our product exists to satirize. The irony is not lost on us. It is, however, stored on their edge network.'],
 		[21, 'None of these people exist. All testimonials are fictional. Any resemblance to actual persons, living or dead, or actual opinions, held or unheld, is purely coincidental. The sourdough starter, however, is real, and does deserve a disclaimer. If you are a real person who would like to provide a real testimonial, please be aware that we will almost certainly make it worse.'],
-		[22, 'A "shared disclaimer workspace" is a conceptual space in which multiple members of your team can collaboratively disclaim things. We have not built this. We have not designed this. We are not entirely sure what it means. But it tested well in focus groups (the focus group was one person, and that person was us, and we were not focused).'],
-		[23, 'The audit log records every action taken on your disclaimers: who created them, who edited them, who read them (nobody), and who was emotionally affected by them (unknown). The audit log does not exist. If it did, it would be empty.'],
-		[24, 'SAML SSO integration allows your team to sign in using your corporate identity provider, adding an enterprise-grade authentication layer to your joke disclaimer pages. This feature is not available because we do not know what SAML is. We have been told it involves XML. We have chosen not to investigate further.'],
-		[25, 'Custom subdomain CNAME support would let you point your own domain at your disclaimer page, e.g. disclaimer.yourcompany.com. This would require DNS configuration, which is the leading cause of engineers saying "it works on my machine" while staring into the void. We have elected not to offer this.'],
 	];
 
 	const items = notes
@@ -356,7 +264,7 @@ function footnotesSection(): string {
 	<section style="padding: 2.5rem 2rem; border-top: 1px solid var(--border); background: var(--bg);">
 		<div style="max-width: 1200px; margin: 0 auto; font-size: 0.65rem; color: #a8a29e; line-height: 1.45;">
 			${items}
-			<p style="margin-top: 1rem;">All rights reserved. No rights exercised. Some rights imagined. Product may contain traces of irony. Void where prohibited, which is hopefully nowhere because we really don't want to deal with that. By reading this footnote section in its entirety, you have agreed to nothing, gained nothing, and lost approximately 90 seconds you will never get back. We are sorry. We are not sorry. Both of these statements are true simultaneously, in a manner consistent with our SOC 2${fn(11)} certification.</p>
+			<p style="margin-top: 1rem;">All rights reserved. No rights exercised. Some rights imagined. Product may contain traces of irony. Void where prohibited, which is hopefully nowhere because we really don't want to deal with that. By reading this footnote section in its entirety, you have agreed to nothing, gained nothing, and lost approximately 90 seconds you will never get back. We are sorry. We are not sorry. Both of these statements are true simultaneously. See our <a href="/pricing" style="color: #a8a29e;">pricing page</a> for additional disclaimers about our disclaimers.</p>
 		</div>
 	</section>`;
 }
@@ -432,7 +340,6 @@ export function landingPage(): string {
 		${howItWorksSection()}
 		${valuePropSection()}
 		${testimonialsSection()}
-		${pricingSection()}
 		${faqSection()}
 		${footnotesSection()}
 	`);
