@@ -58,11 +58,11 @@ function routeRootDomain(request: Request, env: Env, url: URL): Promise<Response
 	return handleRootDomain(request, env, path);
 }
 
-// Rebuild request.url from Host and X-Forwarded-Proto so downstream code
-// sees the real origin (e.g. https://foo.atyourownrisk.test) instead of
-// wrangler's http://localhost:8787.
+// Rebuild request.url from proxy headers so downstream code sees the real
+// origin (e.g. https://foo.atyourownrisk.test) instead of what wrangler
+// rewrites it to. X-Forwarded-Host survives wrangler's route-based Host rewrite.
 function normalizeProxiedRequest(request: Request): Request {
-	const host = request.headers.get('Host');
+	const host = request.headers.get('X-Original-Host') ?? request.headers.get('Host');
 	if (!host) return request;
 
 	const proto = request.headers.get('X-Forwarded-Proto') ?? 'https';

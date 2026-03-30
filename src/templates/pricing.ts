@@ -8,7 +8,7 @@ function pricingCard(name: string, price: string, period: string, features: stri
 	const border = highlight ? 'border: 2px solid var(--accent);' : '';
 	const badge = highlight ? '<div style="background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 99px; position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%); white-space: nowrap;">MOST POPULAR</div>' : '';
 	return `
-	<div class="card text-left" style="position: relative; ${border}">
+	<div class="card text-left" style="position: relative; display: flex; flex-direction: column; ${border}">
 		${badge}
 		<h3 style="font-size: 1.2rem;" class="mb-2">${escapeHtml(name)}</h3>
 		<div class="mb-2">
@@ -16,7 +16,7 @@ function pricingCard(name: string, price: string, period: string, features: stri
 			<span class="text-muted">${escapeHtml(period)}</span>
 		</div>
 		<p class="text-muted text-xxs mb-4" style="min-height: 2.4rem;">${featureTagline(name)}</p>
-		<ul class="feature-list">
+		<ul class="feature-list" style="flex: 1;">
 			${featureList}
 		</ul>
 		${button}
@@ -69,8 +69,7 @@ function tiersSection(): string {
 						`1,000 visitors/mo${fn(3)}`,
 						`Community support${fn(4)}`,
 					],
-					'<a href="/login" class="btn btn-primary btn-block">Get Started</a>',
-					true
+					'<a href="/login" class="btn btn-primary btn-block">Get Started</a>'
 				)}
 				${pricingCard(
 					'Pro',
@@ -78,14 +77,15 @@ function tiersSection(): string {
 					'/mo',
 					[
 						`25 disclaimer pages${fn(5)}`,
-						'2 tones + 3 upcoming${fn(6)}',
+						`2 tones + 3 upcoming${fn(6)}`,
 						'Unlimited custom clauses',
 						`50,000 visitors/mo${fn(3)}`,
 						`Analytics dashboard${fn(7)}`,
 						`Priority rendering${fn(8)}`,
 						`Custom CSS${fn(9)}`,
 					],
-					'<span class="btn btn-disabled btn-block">Coming Eventually&trade;</span>'
+					'<span class="btn btn-disabled btn-block">Coming Eventually&trade;</span>',
+					true
 				)}
 				${pricingCard(
 					'Team',
