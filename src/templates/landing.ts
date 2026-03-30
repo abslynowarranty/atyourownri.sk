@@ -151,6 +151,59 @@ function valuePropSection(): string {
 	</section>`;
 }
 
+function testimonialsSection(): string {
+	const testimonials: [string, string, string][] = [
+		[
+			'I added a disclaimer page to my weekend project and now it feels like a real product. It isn\'t. But it feels like one.',
+			'@definitelyreal_dev',
+			'Open Source Maintainer',
+		],
+		[
+			'Our legal team reviewed the legalese template and said, and I quote, "this is not a legal document." Exactly the validation we needed.',
+			'Jamie from Compliance',
+			'Unnamed Startup',
+		],
+		[
+			'I put my sourdough starter on atyourownri.sk. It now has more legal protection than most npm packages.',
+			'@breadops',
+			'Home Baker & DevOps Engineer',
+		],
+		[
+			'Finally, a SaaS product that does exactly what it says and nothing more. Revolutionary. Disruptive. Completely unnecessary.',
+			'An Investor, Probably',
+			'Sand Hill Road',
+		],
+	];
+
+	const cards = testimonials
+		.map(([quote, name, title]) => `
+			<div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+				<p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+					&ldquo;${escapeHtml(quote)}&rdquo;
+				</p>
+				<div>
+					<p style="font-weight: 600; font-size: 0.85rem;">${escapeHtml(name)}</p>
+					<p style="color: var(--muted); font-size: 0.8rem;">${escapeHtml(title)}</p>
+				</div>
+			</div>`)
+		.join('');
+
+	return `
+	<section style="padding: 4rem 2rem;">
+		<div class="container">
+			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center;">
+				What people are saying${fn(21)}
+			</h2>
+			<p style="color: var(--muted); margin-bottom: 2.5rem; text-align: center; font-size: 0.9rem;">
+				Real quotes from real people. Realness not guaranteed.
+			</p>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+				${cards}
+			</div>
+		</div>
+	</section>`;
+}
+
 function pricingSection(): string {
 	return `
 	<section style="padding: 4rem 2rem; text-align: center;" id="pricing">
@@ -273,6 +326,7 @@ function footnotesSection(): string {
 		[18, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners, and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
 		[19, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
 		[20, 'Cloudflare operates in 300+ cities as of their last count. We have not independently verified this. We are trusting their website, which, if you think about it, means we are trusting a company\'s marketing page — the very thing our product exists to satirize. The irony is not lost on us. It is, however, stored on their edge network.'],
+		[21, 'None of these people exist. All testimonials are fictional. Any resemblance to actual persons, living or dead, or actual opinions, held or unheld, is purely coincidental. The sourdough starter, however, is real, and does deserve a disclaimer. If you are a real person who would like to provide a real testimonial, please be aware that we will almost certainly make it worse.'],
 	];
 
 	const items = notes
@@ -362,6 +416,7 @@ export function landingPage(): string {
 		${metricsSection()}
 		${howItWorksSection()}
 		${valuePropSection()}
+		${testimonialsSection()}
 		${pricingSection()}
 		${faqSection()}
 		${footnotesSection()}
