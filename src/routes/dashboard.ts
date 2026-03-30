@@ -3,7 +3,10 @@ import { getUser } from '../auth/session';
 import {
 	getPagesByUser, countUserPages, createPage, getPageById, updatePage, deletePage,
 } from '../db/queries';
-import { dashboardPage, editPage } from '../templates/dashboard';
+import type { Page } from '../db/queries';
+import { dashboardPage, createPage as createPageTemplate, editPage } from '../templates/dashboard';
+import { deadpanDisclaimer } from '../templates/deadpan';
+import { legaleseDisclaimer } from '../templates/legalese';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
@@ -22,6 +25,7 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 
 	// POST routes
 	if (method === 'POST') {
+		if (path === '/dashboard/preview') return handlePreview(request);
 		if (path === '/dashboard/create') return handleCreate(request, env, user.id, origin);
 
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
@@ -31,8 +35,14 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 		if (deleteMatch) return handleDelete(env, user.id, parseInt(deleteMatch[1]), origin);
 	}
 
-	// GET edit page
+	// GET routes
 	if (method === 'GET') {
+		if (path === '/dashboard/new') {
+			const count = await countUserPages(env.DB, user.id);
+			if (count >= MAX_PAGES) return redirectDashboard(origin);
+			return html(createPageTemplate(user));
+		}
+
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
 		if (editMatch) {
 			const page = await getPageById(env.DB, parseInt(editMatch[1]), user.id);
@@ -57,13 +67,7 @@ async function handleCreate(
 	const verb = (form.get('verb') as string ?? 'use').trim();
 	const tagline = (form.get('tagline') as string ?? '').trim() || undefined;
 	const url = (form.get('url') as string ?? '').trim() || undefined;
-
-	// Collect clauses from checkboxes + custom input
-	const clauses = form.getAll('clauses').map(c => String(c));
-	const customClause = (form.get('custom_clause') as string ?? '').trim();
-	if (customClause) {
-		clauses.push(...customClause.split(',').map(c => c.trim()).filter(Boolean));
-	}
+	const clauses = collectClauses(form);
 
 	// Validation
 	const errors: Record<string, string> = {};
@@ -106,12 +110,7 @@ async function handleEdit(
 	const verb = (form.get('verb') as string ?? '').trim();
 	const tagline = (form.get('tagline') as string ?? '').trim();
 	const url = (form.get('url') as string ?? '').trim();
-
-	const clauses = form.getAll('clauses').map(c => String(c));
-	const customClause = (form.get('custom_clause') as string ?? '').trim();
-	if (customClause) {
-		clauses.push(...customClause.split(',').map(c => c.trim()).filter(Boolean));
-	}
+	const clauses = collectClauses(form);
 
 	await updatePage(env.DB, pageId, userId, {
 		name: name || undefined,
@@ -130,8 +129,44 @@ async function handleDelete(env: Env, userId: number, pageId: number, origin: st
 	return redirectDashboard(origin);
 }
 
+// Render a disclaimer preview from form data — no DB interaction
+async function handlePreview(request: Request): Promise<Response> {
+	const form = await request.formData();
+	const clauses = collectClauses(form);
+
+	const page: Page = {
+		id: 0,
+		user_id: 0,
+		slug: (form.get('slug') as string ?? '').toLowerCase().trim() || 'preview',
+		name: (form.get('name') as string ?? '').trim() || 'Untitled',
+		tone: (form.get('tone') as string ?? 'deadpan') as Page['tone'],
+		verb: (form.get('verb') as string ?? 'use').trim() || 'use',
+		tagline: (form.get('tagline') as string ?? '').trim() || null,
+		clauses: clauses.length > 0 ? JSON.stringify(clauses) : null,
+		url: (form.get('url') as string ?? '').trim() || null,
+		created_at: new Date().toISOString(),
+		updated_at: new Date().toISOString(),
+	};
+
+	const rendered = page.tone === 'legalese'
+		? legaleseDisclaimer(page)
+		: deadpanDisclaimer(page);
+
+	return html(rendered);
+}
+
 function redirectDashboard(origin: string): Response {
 	return Response.redirect(`${origin}/dashboard`, 303);
+}
+
+// Merge clause checkboxes + custom comma-separated input into a single list
+function collectClauses(form: FormData): string[] {
+	const clauses = form.getAll('clauses').map(c => String(c));
+	const custom = (form.get('custom_clause') as string ?? '').trim();
+	if (custom) {
+		clauses.push(...custom.split(',').map(c => c.trim()).filter(Boolean));
+	}
+	return clauses;
 }
 
 function errorJson(errors: Record<string, string>): Response {
