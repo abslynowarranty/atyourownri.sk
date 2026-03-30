@@ -1,4 +1,4 @@
-import { Env } from '../env';
+import { Env, MAX_PAGES } from '../env';
 import { getUser } from '../auth/session';
 import {
 	getPagesByUser, countUserPages, createPage, getPageById, updatePage, deletePage,
@@ -6,7 +6,6 @@ import {
 import { dashboardPage, editPage } from '../templates/dashboard';
 import { layout } from '../templates/layout';
 
-const MAX_PAGES = 5;
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
 
@@ -69,7 +68,7 @@ async function handleCreate(request: Request, env: Env, userId: number): Promise
 	if (RESERVED_SLUGS.has(slug)) return errorRedirect('That slug is reserved.');
 
 	const count = await countUserPages(env.DB, userId);
-	if (count >= MAX_PAGES) return errorRedirect('You have reached the maximum of 5 pages.');
+	if (count >= MAX_PAGES) return errorRedirect(`You have reached the maximum of ${MAX_PAGES} pages.`);
 
 	try {
 		await createPage(env.DB, userId, {

@@ -1,4 +1,5 @@
 import { layout, escapeHtml } from './layout';
+import { MAX_PAGES } from '../env';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" style="color: var(--muted); text-decoration: none; font-size: 0.7em;">${n}</a></sup>`;
 
@@ -211,7 +212,7 @@ function faqSection(): string {
 		['Is this legally binding?', 'This is as legally binding as a pinky promise made by a stranger on the bus.'],
 		['Can I use this for my actual product?', 'You can. At your own risk.'],
 		['Why GitHub login?', 'Because every SaaS needs an OAuth provider, and GitHub was right there.'],
-		['What happens if I need more than 5 pages?', 'You don\'t. But if you think you do, please re-evaluate your life choices.'],
+		[`What happens if I need more than ${MAX_PAGES} pages?`, 'You don\'t. But if you think you do, please re-evaluate your life choices.'],
 		['Where is my data stored?', 'On a Cloudflare server, somewhere in the world, probably near a coast. Beyond that, it\'s none of our business. Literally. We don\'t look at it.'],
 		['Can I delete my account?', 'Yes. Can you delete the memory of having made one? That\'s on you.'],
 	];
@@ -284,7 +285,7 @@ export function termsPage(): string {
 				<p>atyourownri.sk provides disclaimer pages. That's it. That's the service. We're not sure why you need us to spell this out, but here we are.</p>
 
 				<h3 style="margin-top: 1.5rem;">3. Your Account</h3>
-				<p>You get one. It comes with 5 pages. Guard them wisely, for they are all you shall receive.</p>
+				<p>You get one. It comes with ${MAX_PAGES} pages. Guard them wisely, for they are all you shall receive.</p>
 
 				<h3 style="margin-top: 1.5rem;">4. Prohibited Uses</h3>
 				<p>Don't use this service for anything illegal. Also, don't use it for anything legal that you should probably handle with an actual lawyer. We are not lawyers. This is a website that makes joke disclaimer pages.</p>

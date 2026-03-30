@@ -1,6 +1,7 @@
 import { layout, escapeHtml } from './layout';
 import type { Page, User } from '../db/queries';
 import { parseClauses } from '../db/queries';
+import { MAX_PAGES } from '../env';
 
 const SUGGESTED_CLAUSES = [
 	'emotional damage',
@@ -24,8 +25,7 @@ function authedNav(user: User): string {
 }
 
 export function dashboardPage(user: User, pages: Page[], pageCount: number): string {
-	const maxPages = 5;
-	const canCreate = pageCount < maxPages;
+	const canCreate = pageCount < MAX_PAGES;
 
 	const pageRows = pages.length > 0
 		? pages.map(p => pageRow(p)).join('')
@@ -36,14 +36,14 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number): str
 		<div class="container">
 			<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
 				<h1 style="font-size: 1.8rem;">Your Pages</h1>
-				<span style="color: var(--muted); font-size: 0.9rem;">${pageCount} / ${maxPages} used</span>
+				<span style="color: var(--muted); font-size: 0.9rem;">${pageCount} / ${MAX_PAGES} used</span>
 			</div>
 
 			${pageRows}
 
 			${canCreate ? createForm() : `
 				<div class="card" style="text-align: center; margin-top: 1.5rem; color: var(--muted);">
-					<p>You've used all 5 pages. Choose wisely. Or don't. We're not your parents.</p>
+					<p>You've used all ${MAX_PAGES} pages. Choose wisely. Or don't. We're not your parents.</p>
 				</div>
 			`}
 		</div>
