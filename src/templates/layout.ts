@@ -330,6 +330,8 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			<a href="/terms" style="color: var(--muted); margin: 0 0.75rem;">Terms</a>
 			<a href="/privacy" style="color: var(--muted); margin: 0 0.75rem;">Privacy</a>
 			<a href="/cookies" style="color: var(--muted); margin: 0 0.75rem;">Cookies</a>
+			<a href="/status" style="color: var(--muted); margin: 0 0.75rem;">Status</a>
+			<a href="/changelog" style="color: var(--muted); margin: 0 0.75rem;">Changelog</a>
 		</div>
 		&copy; 2026 <a href="https://absolutelynowarranty.com" style="color: var(--muted);">Absolutely No Warranty Ltd.</a> &mdash; a service nobody asked for
 	</footer>

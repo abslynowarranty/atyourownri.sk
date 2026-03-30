@@ -2,6 +2,10 @@ import { Env } from '../env';
 import { landingPage } from '../templates/landing';
 import { pricingPage } from '../templates/pricing';
 import { termsPage, privacyPage, cookiePage } from '../templates/legal';
+import { changelogPage } from '../templates/changelog';
+import { statusPage } from '../templates/status';
+import { caseStudyPage } from '../templates/case-study';
+import { blogPostPage } from '../templates/blog';
 import { layout } from '../templates/layout';
 
 export async function handleRootDomain(_request: Request, _env: Env, path: string): Promise<Response> {
@@ -16,6 +20,14 @@ export async function handleRootDomain(_request: Request, _env: Env, path: strin
 			return html(privacyPage());
 		case '/cookies':
 			return html(cookiePage());
+		case '/changelog':
+			return html(changelogPage());
+		case '/status':
+			return html(statusPage());
+		case '/case-study':
+			return html(caseStudyPage());
+		case '/blog/why-we-raised-zero-dollars':
+			return html(blogPostPage());
 		default:
 			return notFound();
 	}
