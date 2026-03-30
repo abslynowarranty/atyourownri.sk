@@ -3,7 +3,7 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "wrangler dev",
+		"dev": "wrangler dev --config wrangler.dev.toml",
 		"deploy": "wrangler deploy",
 		"db:migrate": "wrangler d1 execute atyourownrisk-db --file=src/db/schema.sql"
 	},

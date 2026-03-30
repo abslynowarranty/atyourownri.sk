@@ -16,6 +16,5 @@ atyourownrisk.test, *.atyourownrisk.test {
 
 	reverse_proxy localhost:8787 {
 		header_up Host {host}
-		header_up X-Original-Host {host}
 	}
 }
