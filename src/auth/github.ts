@@ -7,11 +7,12 @@ const GITHUB_TOKEN_URL = 'https://github.com/login/oauth/access_token';
 const GITHUB_USER_URL = 'https://api.github.com/user';
 
 // Redirect to GitHub OAuth
-export async function handleLogin(env: Env): Promise<Response> {
+export async function handleLogin(request: Request, env: Env): Promise<Response> {
+	const origin = new URL(request.url).origin;
 	const state = crypto.randomUUID();
 	const params = new URLSearchParams({
 		client_id: env.GITHUB_CLIENT_ID,
-		redirect_uri: 'https://atyourownri.sk/auth/callback',
+		redirect_uri: `${origin}/auth/callback`,
 		scope: 'read:user',
 		state,
 	});

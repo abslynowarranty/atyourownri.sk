@@ -10,24 +10,26 @@ const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
 
 export async function handleDashboard(request: Request, env: Env): Promise<Response> {
+	const url = new URL(request.url);
+	const origin = url.origin;
+
 	const user = await getUser(request, env);
 	if (!user) {
-		return Response.redirect('https://atyourownri.sk/login', 302);
+		return Response.redirect(`${origin}/login`, 302);
 	}
 
-	const url = new URL(request.url);
 	const path = url.pathname;
 	const method = request.method;
 
 	// POST routes
 	if (method === 'POST') {
-		if (path === '/dashboard/create') return handleCreate(request, env, user.id);
+		if (path === '/dashboard/create') return handleCreate(request, env, user.id, origin);
 
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
-		if (editMatch) return handleEdit(request, env, user.id, parseInt(editMatch[1]));
+		if (editMatch) return handleEdit(request, env, user.id, parseInt(editMatch[1]), origin);
 
 		const deleteMatch = path.match(/^\/dashboard\/(\d+)\/delete$/);
-		if (deleteMatch) return handleDelete(env, user.id, parseInt(deleteMatch[1]));
+		if (deleteMatch) return handleDelete(env, user.id, parseInt(deleteMatch[1]), origin);
 	}
 
 	// GET edit page
@@ -35,7 +37,7 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
 		if (editMatch) {
 			const page = await getPageById(env.DB, parseInt(editMatch[1]), user.id);
-			if (!page) return redirectDashboard();
+			if (!page) return redirectDashboard(origin);
 			return html(editPage(user, page));
 		}
 	}
@@ -46,7 +48,9 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 	return html(dashboardPage(user, pages, count));
 }
 
-async function handleCreate(request: Request, env: Env, userId: number): Promise<Response> {
+async function handleCreate(
+	request: Request, env: Env, userId: number, origin: string,
+): Promise<Response> {
 	const form = await request.formData();
 	const slug = (form.get('slug') as string ?? '').toLowerCase().trim();
 	const name = (form.get('name') as string ?? '').trim();
@@ -83,12 +87,14 @@ async function handleCreate(request: Request, env: Env, userId: number): Promise
 		throw e;
 	}
 
-	return redirectDashboard();
+	return redirectDashboard(origin);
 }
 
-async function handleEdit(request: Request, env: Env, userId: number, pageId: number): Promise<Response> {
+async function handleEdit(
+	request: Request, env: Env, userId: number, pageId: number, origin: string,
+): Promise<Response> {
 	const page = await getPageById(env.DB, pageId, userId);
-	if (!page) return redirectDashboard();
+	if (!page) return redirectDashboard(origin);
 
 	const form = await request.formData();
 	const name = (form.get('name') as string ?? '').trim();
@@ -112,16 +118,16 @@ async function handleEdit(request: Request, env: Env, userId: number, pageId: nu
 		url,
 	});
 
-	return redirectDashboard();
+	return redirectDashboard(origin);
 }
 
-async function handleDelete(env: Env, userId: number, pageId: number): Promise<Response> {
+async function handleDelete(env: Env, userId: number, pageId: number, origin: string): Promise<Response> {
 	await deletePage(env.DB, pageId, userId);
-	return redirectDashboard();
+	return redirectDashboard(origin);
 }
 
-function redirectDashboard(): Response {
-	return Response.redirect('https://atyourownri.sk/dashboard', 303);
+function redirectDashboard(origin: string): Response {
+	return Response.redirect(`${origin}/dashboard`, 303);
 }
 
 function errorRedirect(message: string): Response {
