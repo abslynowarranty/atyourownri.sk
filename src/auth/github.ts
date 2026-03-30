@@ -1,6 +1,6 @@
 import { Env } from '../env';
-import { upsertUser, createSession, deleteSession } from '../db/queries';
-import { getSessionId, sessionCookie, clearSessionCookie } from './session';
+import { upsertUser, createSession } from '../db/queries';
+import { sessionCookie, clearSessionCookie } from './session';
 
 const GITHUB_AUTHORIZE_URL = 'https://github.com/login/oauth/authorize';
 const GITHUB_TOKEN_URL = 'https://github.com/login/oauth/access_token';

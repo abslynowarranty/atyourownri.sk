@@ -74,8 +74,8 @@ export function pricingSection(): string {
 				)}
 				${pricingCard(
 					'Enterprise',
-					'$???',
-					'/mo',
+					'Contact us',
+					'',
 					[
 						'Everything in Pro',
 						'Dedicated disclaimer engineer',
