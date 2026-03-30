@@ -66,7 +66,7 @@ export function termsPage(): string {
 		<p>These Terms constitute the entire agreement between you and Absolutely No Warranty Ltd. regarding the Service. There are no side agreements, verbal understandings, or secret handshakes. If there were a secret handshake, we would have put it in the README.</p>
 
 		<h3>15. Contact</h3>
-		<p>Questions about these Terms may be directed to <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
+		<p>Questions about these Terms may be directed to <a href="mailto:no@atyourownri.sk?subject=Regarding%20your%20Terms%20of%20Service&body=To%20whom%20it%20may%20concern%20(it%20does%20not)%2C%0A%0A">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
 	`);
 }
 
@@ -99,7 +99,7 @@ export function privacyPage(): string {
 		<p>We retain your data for as long as your account exists. If you delete your account, we delete your data. We do not keep shadow copies, backups of backups, or secret archives. When your data is gone, it is gone. This is either reassuring or terrifying, depending on your perspective.</p>
 
 		<h3>8. Your Rights</h3>
-		<p>Depending on where you live, you may have various rights regarding your personal data, including the right to access, correct, delete, or export it. You can do most of these yourself by logging in and clicking things. If you need help, contact us at <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a> and we will do our best, which — to reiterate — is all anyone can really do.</p>
+		<p>Depending on where you live, you may have various rights regarding your personal data, including the right to access, correct, delete, or export it. You can do most of these yourself by logging in and clicking things. If you need help, contact us at <a href="mailto:no@atyourownri.sk?subject=I%20have%20rights%20apparently&body=Dear%20data%20controller%20(generous%20term)%2C%0A%0A">no@atyourownri.sk</a> and we will do our best, which — to reiterate — is all anyone can really do.</p>
 
 		<h3>9. Children's Privacy</h3>
 		<p>This service is not directed at children under 13. If you are under 13 and are reading this privacy policy, you are significantly more diligent than most adults we know. Nonetheless, please ask a parent or guardian before creating an account. They will probably be confused about what this service is. That's normal.</p>
@@ -111,7 +111,7 @@ export function privacyPage(): string {
 		<p>We may update this policy from time to time. We will not notify you because — once again — we don't have your email. We suggest checking back occasionally, but we know you won't, and we have made peace with that.</p>
 
 		<h3>12. Contact</h3>
-		<p>For privacy-related inquiries, contact <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a>. We will read your email, nod thoughtfully, and respond within a timeframe best described as "when we get to it."</p>
+		<p>For privacy-related inquiries, contact <a href="mailto:no@atyourownri.sk?subject=Privacy%20inquiry%20you%20will%20not%20read&body=Hello%2C%0A%0AI%20am%20writing%20to%20you%20about%20my%20personal%20data%2C%20which%20consists%20of%20a%20GitHub%20username.%0A%0A">no@atyourownri.sk</a>. We will read your email, nod thoughtfully, and respond within a timeframe best described as "when we get to it."</p>
 	`);
 }
 
@@ -165,6 +165,6 @@ export function cookiePage(): string {
 		<p>If we ever add a second cookie, we will update this policy. We do not anticipate adding a second cookie. One cookie is enough. One cookie is, frankly, more than we wanted. But authentication requires it, and we have accepted this with the quiet resignation of people who just wanted to build a simple website.</p>
 
 		<h3>Contact</h3>
-		<p>If you have questions about our cookie, you may contact <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a>. Please include the word "cookie" in the subject line so we can distinguish your email from the other emails we do not read.</p>
+		<p>If you have questions about our cookie, you may contact <a href="mailto:no@atyourownri.sk?subject=Cookie&body=You%20asked%20me%20to%20include%20the%20word%20%22cookie%22%20in%20the%20subject%20line.%20I%20have%20done%20so.%0A%0A">no@atyourownri.sk</a>. Please include the word "cookie" in the subject line so we can distinguish your email from the other emails we do not read.</p>
 	`);
 }

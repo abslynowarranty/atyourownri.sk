@@ -122,7 +122,7 @@ function tiersSection(): string {
 						`24/7 support${fn(17)}`,
 						`Custom contract${fn(18)}`,
 					],
-					'<a href="mailto:no@atyourownri.sk" class="btn btn-ghost btn-block">Contact Sales</a>'
+					'<a href="mailto:no@atyourownri.sk?subject=I%20would%20like%20to%20speak%20with%20your%20sales%20team&body=Dear%20Sales%20Team%2C%0A%0AI%20understand%20you%20do%20not%20exist%2C%20but%20I%20am%20writing%20anyway.%0A%0A" class="btn btn-ghost btn-block">Contact Sales</a>'
 				)}
 			</div>
 		</div>
