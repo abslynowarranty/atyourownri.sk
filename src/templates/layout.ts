@@ -99,7 +99,7 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 		${body}
 	</main>
 	<footer>
-		&copy; 2026 atyourownri.sk &mdash; a service nobody asked for
+		&copy; 2026 Absolutely No Warranty Ltd. &mdash; a service nobody asked for
 	</footer>
 </body>
 </html>`;
