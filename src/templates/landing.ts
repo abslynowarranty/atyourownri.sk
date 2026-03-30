@@ -4,24 +4,81 @@ const fn = (n: number) => `<sup><a href="#fn${n}" style="color: var(--muted); te
 
 function heroSection(): string {
 	return `
-	<section style="text-align: center; padding: 6rem 2rem 4rem;">
-		<h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">
+	<section style="text-align: center; padding: 6rem 2rem 3rem;">
+		<p style="color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+			Disclaimer Infrastructure for the Modern Web&trade;
+		</p>
+		<h1 style="font-size: 3.2rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.15;">
 			Use atyourownri.sk at your own risk.
 		</h1>
-		<p style="color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem;">
-			<em>Disclaimer pages for things that probably don't need them. This is satire. Obviously.</em>
+		<p style="color: var(--muted); font-size: 1.15rem; max-width: 560px; margin: 0 auto 1rem;">
+			The industry-leading${fn(13)} platform for generating disclaimer pages
+			for things that probably don't need them.
 		</p>
-		<a href="/login" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">
-			Get Started &mdash; It's Free<sup style="font-size: 0.6em;">1</sup>
-		</a>
+		<p style="color: var(--muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto 2.5rem;">
+			<em>This is satire. Obviously.</em>
+		</p>
+		<div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+			<a href="/login" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">
+				Get Started &mdash; It's Free<sup style="font-size: 0.6em;">1</sup>
+			</a>
+			<a href="#how-it-works" class="btn btn-ghost" style="font-size: 1rem; padding: 0.8rem 2rem;">
+				See How It Works
+			</a>
+		</div>
+	</section>`;
+}
+
+function socialProofSection(): string {
+	return `
+	<section style="padding: 2rem 2rem 3rem; text-align: center; border-top: 1px solid var(--border);">
+		<div class="container">
+			<p style="color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem;">
+				Trusted by literally dozens${fn(14)} of people
+			</p>
+			<div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; color: var(--border); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em;">
+				<span style="opacity: 0.5;">ACME Corp</span>
+				<span style="opacity: 0.4;">Initech</span>
+				<span style="opacity: 0.5;">Hooli</span>
+				<span style="opacity: 0.4;">Pied Piper</span>
+				<span style="opacity: 0.5;">Umbrella Corp</span>
+			</div>
+		</div>
+	</section>`;
+}
+
+function metricsSection(): string {
+	return `
+	<section style="padding: 3rem 2rem; text-align: center;">
+		<div class="container">
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem;">
+				<div>
+					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">99.9%</div>
+					<p style="color: var(--muted); font-size: 0.85rem;">Satire uptime${fn(15)}</p>
+				</div>
+				<div>
+					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">&lt;50ms</div>
+					<p style="color: var(--muted); font-size: 0.85rem;">Disclaimer delivery${fn(16)}</p>
+				</div>
+				<div>
+					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">0</div>
+					<p style="color: var(--muted); font-size: 0.85rem;">Lawsuits prevented${fn(17)}</p>
+				</div>
+				<div>
+					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">100%</div>
+					<p style="color: var(--muted); font-size: 0.85rem;">Organic, free-range HTML${fn(18)}</p>
+				</div>
+			</div>
+		</div>
 	</section>`;
 }
 
 function howItWorksSection(): string {
 	return `
-	<section style="padding: 3rem 2rem; text-align: center;">
+	<section style="padding: 3rem 2rem 4rem; text-align: center;" id="how-it-works">
 		<div class="container">
-			<h2 style="font-size: 1.8rem; margin-bottom: 2rem;">How it works</h2>
+			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">How it works</h2>
+			<p style="color: var(--muted); margin-bottom: 2rem;">Three steps. No credit card. No demo call. No sales team.</p>
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
 				<div class="card">
 					<div style="font-size: 2rem; margin-bottom: 0.5rem;">1.</div>
@@ -31,13 +88,62 @@ function howItWorksSection(): string {
 				<div class="card">
 					<div style="font-size: 2rem; margin-bottom: 0.5rem;">2.</div>
 					<h3>Pick a slug</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">Your thing gets its own subdomain. Very professional.</p>
+					<p style="color: var(--muted); font-size: 0.9rem;">
+						Your thing gets its own subdomain. Very professional.
+						Very enterprise-ready.${fn(19)}
+					</p>
 				</div>
 				<div class="card">
 					<div style="font-size: 2rem; margin-bottom: 0.5rem;">3.</div>
 					<h3>Share it</h3>
 					<p style="color: var(--muted); font-size: 0.9rem;">
 						Link to your disclaimer page. Nobody will read it.${fn(3)} That's the point.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>`;
+}
+
+function valuePropSection(): string {
+	return `
+	<section style="padding: 4rem 2rem;">
+		<div class="container">
+			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center;">
+				Why atyourownri.sk?
+			</h2>
+			<p style="color: var(--muted); margin-bottom: 2.5rem; text-align: center;">
+				Because the world needed one more SaaS product. Here it is.
+			</p>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+				<div class="card">
+					<h3 style="margin-bottom: 0.5rem;">Two distinct tones</h3>
+					<p style="color: var(--muted); font-size: 0.9rem;">
+						Choose <strong>Deadpan</strong> for the minimalist who communicates through silence,
+						or <strong>Legalese</strong> for the unhinged WHEREAS energy. Both are equally
+						legally meaningless.
+					</p>
+				</div>
+				<div class="card">
+					<h3 style="margin-bottom: 0.5rem;">Custom risk clauses</h3>
+					<p style="color: var(--muted); font-size: 0.9rem;">
+						Emotional damage? Existential dread? Bad vibes? Choose from our curated selection
+						of risks, or write your own. The sky is the limit. The limit is also a risk.
+					</p>
+				</div>
+				<div class="card">
+					<h3 style="margin-bottom: 0.5rem;">Global edge network</h3>
+					<p style="color: var(--muted); font-size: 0.9rem;">
+						Your disclaimers are served from Cloudflare's global network across 300+ cities.${fn(20)}
+						Because when someone ignores your disclaimer, they should be able to do it fast.
+					</p>
+				</div>
+				<div class="card">
+					<h3 style="margin-bottom: 0.5rem;">Subdomain vanity</h3>
+					<p style="color: var(--muted); font-size: 0.9rem;">
+						Every disclaimer gets its own subdomain. <code>your-thing.atyourownri.sk</code>.
+						Put it in your README. Put it in your email signature. Put it on your resume.
+						We won't judge.
 					</p>
 				</div>
 			</div>
@@ -159,6 +265,14 @@ function footnotesSection(): string {
 		[10, 'SLA stands for "Satire Level Agreement." Under this agreement, we guarantee a minimum satire uptime of 99.9%. In the event of a satire outage — defined as a period during which our content is accidentally helpful or sincere — affected customers will receive a formal written apology and a 0% credit on their next invoice of $0.00.'],
 		[11, 'SOC 2 stands for "Satire of Compliance, Second Edition." Our SOC 2 report is available upon request and consists of a single page that reads "We tried." The auditor was a rubber duck. The rubber duck found no issues.'],
 		[12, '"24/7 support" means that at any hour of the day, on any day of the week, we will think about your problem. We will not necessarily do anything about it. But we will think about it. Sincerely. With furrowed brows. A response is not guaranteed, implied, or particularly likely. Average response time: heat death of the universe, plus or minus.'],
+		[13, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
+		[14, '"Dozens" is an approximation. Actual user count may be lower. Actual user count may be zero. None of the companies listed in the trust bar are real customers. Most of them are not real companies. Umbrella Corp is fictional and also evil. We do not endorse fictional evil.'],
+		[15, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
+		[16, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
+		[17, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please re-read footnote 10.'],
+		[18, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners, and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
+		[19, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
+		[20, 'Cloudflare operates in 300+ cities as of their last count. We have not independently verified this. We are trusting their website, which, if you think about it, means we are trusting a company\'s marketing page — the very thing our product exists to satirize. The irony is not lost on us. It is, however, stored on their edge network.'],
 	];
 
 	const items = notes
@@ -244,7 +358,10 @@ export function privacyPage(): string {
 export function landingPage(): string {
 	return layout('At Your Own Risk as a Service', `
 		${heroSection()}
+		${socialProofSection()}
+		${metricsSection()}
 		${howItWorksSection()}
+		${valuePropSection()}
 		${pricingSection()}
 		${faqSection()}
 		${footnotesSection()}
