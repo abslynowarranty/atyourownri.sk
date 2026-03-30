@@ -1,5 +1,6 @@
 import { escapeHtml } from './layout';
 import { Page, parseClauses } from '../db/queries';
+import { disclaimerMeta } from './meta';
 
 // Deadpan tone: minimal, dry, lots of whitespace
 export function deadpanDisclaimer(page: Page): string {
@@ -13,7 +14,7 @@ export function deadpanDisclaimer(page: Page): string {
 		? clauses.map(c => `<li>You may experience ${escapeHtml(c)}.</li>`).join('\n\t\t\t\t')
 		: `<li>Whatever happens, happens.</li>`;
 
-	return disclaimerShell(name, `
+	return disclaimerShell(page, `
 		<h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 0.5rem;">${name}</h1>
 		<p style="font-size: 1.3rem; margin-bottom: 2rem; color: var(--muted);">
 			is provided at your own risk.
@@ -41,13 +42,16 @@ export function deadpanDisclaimer(page: Page): string {
 	`);
 }
 
-function disclaimerShell(title: string, body: string): string {
+function disclaimerShell(page: Page, body: string): string {
+	const title = escapeHtml(page.name);
+	const meta = disclaimerMeta(page);
 	return `<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${title} — at your own risk</title>
+	${meta}
 	<style>
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		:root {

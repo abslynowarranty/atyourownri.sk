@@ -359,5 +359,11 @@ export function pricingPage(): string {
 		${ctaSection()}
 		${pricingFootnotes()}
 		${annualToggleScript()}
-	`);
+	`, {
+		meta: {
+			description: 'Free forever. No credit card, no catch, no revenue model. All tiers are identical.',
+			ogTitle: 'Pricing — atyourownri.sk',
+			ogDescription: 'Three pricing tiers, all free, all identical. Enterprise inquiries welcome.',
+		},
+	});
 }
