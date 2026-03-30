@@ -46,7 +46,7 @@ export function howItWorksSection(): string {
 	</section>`;
 }
 
-export function pricingSection(): string {
+function pricingSection(): string {
 	return `
 	<section style="padding: 4rem 2rem; text-align: center;" id="pricing">
 		<div class="container">
@@ -106,7 +106,7 @@ function pricingCard(name: string, price: string, period: string, features: stri
 	</div>`;
 }
 
-export function faqSection(): string {
+function faqSection(): string {
 	const faqs: [string, string][] = [
 		['Is this a real service?', 'Technically, yes. The disclaimers are real web pages that really exist on the real internet. Whether that makes this "real" is a philosophical question we are not equipped to answer.'],
 		['Do I need a disclaimer?', 'Absolutely not. But do you need a coffee mug that says "World\'s Best Boss"? Need is not the point.'],
