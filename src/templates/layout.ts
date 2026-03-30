@@ -60,11 +60,14 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			display: inline-block;
 			padding: 0.6rem 1.4rem;
 			border-radius: var(--radius);
+			font: inherit;
 			font-size: 0.9rem;
 			font-weight: 600;
+			line-height: 1;
 			cursor: pointer;
 			border: none;
 			transition: background 0.15s;
+			text-decoration: none;
 		}
 		.btn-primary { background: var(--accent); color: white; }
 		.btn-primary:hover { background: var(--accent-hover); text-decoration: none; }

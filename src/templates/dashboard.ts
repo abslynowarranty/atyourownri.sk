@@ -63,9 +63,9 @@ function pageRow(page: Page): string {
 			<br>
 			<a href="${url}" class="text-xs">${slug}.atyourownri.sk</a>
 		</div>
-		<div style="display: flex; gap: 0.5rem;">
+		<div style="display: flex; gap: 0.5rem; align-items: center;">
 			<a href="/dashboard/${page.id}/edit" class="btn btn-ghost text-xxs">Edit</a>
-			<form method="POST" action="/dashboard/${page.id}/delete" style="display: inline;"
+			<form method="POST" action="/dashboard/${page.id}/delete" style="margin: 0;"
 				onsubmit="return confirm('Delete this disclaimer page?')">
 				<button type="submit" class="btn btn-ghost text-xxs text-accent">Delete</button>
 			</form>
