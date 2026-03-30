@@ -210,7 +210,7 @@ function pricingSection(): string {
 		<div class="container">
 			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Pricing</h2>
 			<p style="color: var(--muted); margin-bottom: 2rem;">Simple, transparent, and largely fictional.${fn(4)}</p>
-			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
 				${pricingCard(
 					'Free',
 					'$0',
@@ -236,11 +236,24 @@ function pricingSection(): string {
 					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Coming Eventually&trade;</span>'
 				)}
 				${pricingCard(
+					'Team',
+					'$29',
+					'/mo',
+					[
+						'Everything in Pro',
+						`Shared disclaimer workspace${fn(22)}`,
+						`Audit log${fn(23)}`,
+						`SAML SSO${fn(24)}`,
+						`Custom subdomain CNAME${fn(25)}`,
+					],
+					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Requires 3 Business Days&trade;</span>'
+				)}
+				${pricingCard(
 					'Enterprise',
 					'Contact us',
 					'',
 					[
-						'Everything in Pro',
+						'Everything in Team',
 						`Dedicated disclaimer engineer${fn(9)}`,
 						`SLA${fn(10)}`,
 						`SOC 2${fn(11)}`,
@@ -327,6 +340,10 @@ function footnotesSection(): string {
 		[19, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
 		[20, 'Cloudflare operates in 300+ cities as of their last count. We have not independently verified this. We are trusting their website, which, if you think about it, means we are trusting a company\'s marketing page — the very thing our product exists to satirize. The irony is not lost on us. It is, however, stored on their edge network.'],
 		[21, 'None of these people exist. All testimonials are fictional. Any resemblance to actual persons, living or dead, or actual opinions, held or unheld, is purely coincidental. The sourdough starter, however, is real, and does deserve a disclaimer. If you are a real person who would like to provide a real testimonial, please be aware that we will almost certainly make it worse.'],
+		[22, 'A "shared disclaimer workspace" is a conceptual space in which multiple members of your team can collaboratively disclaim things. We have not built this. We have not designed this. We are not entirely sure what it means. But it tested well in focus groups (the focus group was one person, and that person was us, and we were not focused).'],
+		[23, 'The audit log records every action taken on your disclaimers: who created them, who edited them, who read them (nobody), and who was emotionally affected by them (unknown). The audit log does not exist. If it did, it would be empty.'],
+		[24, 'SAML SSO integration allows your team to sign in using your corporate identity provider, adding an enterprise-grade authentication layer to your joke disclaimer pages. This feature is not available because we do not know what SAML is. We have been told it involves XML. We have chosen not to investigate further.'],
+		[25, 'Custom subdomain CNAME support would let you point your own domain at your disclaimer page, e.g. disclaimer.yourcompany.com. This would require DNS configuration, which is the leading cause of engineers saying "it works on my machine" while staring into the void. We have elected not to offer this.'],
 	];
 
 	const items = notes
@@ -336,12 +353,10 @@ function footnotesSection(): string {
 		.join('\n\t\t\t');
 
 	return `
-	<section style="padding: 3rem 2rem; border-top: 1px solid var(--border);">
-		<div class="container" style="max-width: 700px;">
-			<div style="font-size: 0.7rem; color: #a8a29e; line-height: 1.5;">
+	<section style="padding: 2.5rem 2rem; border-top: 1px solid var(--border); background: var(--bg);">
+		<div style="max-width: 1200px; margin: 0 auto; font-size: 0.65rem; color: #a8a29e; line-height: 1.45;">
 			${items}
 			<p style="margin-top: 1rem;">All rights reserved. No rights exercised. Some rights imagined. Product may contain traces of irony. Void where prohibited, which is hopefully nowhere because we really don't want to deal with that. By reading this footnote section in its entirety, you have agreed to nothing, gained nothing, and lost approximately 90 seconds you will never get back. We are sorry. We are not sorry. Both of these statements are true simultaneously, in a manner consistent with our SOC 2${fn(11)} certification.</p>
-			</div>
 		</div>
 	</section>`;
 }

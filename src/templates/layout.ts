@@ -54,7 +54,7 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			font-size: 0.85rem;
 		}
 
-		.container { max-width: 960px; margin: 0 auto; padding: 0 2rem; }
+		.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
 
 		.btn {
 			display: inline-block;
