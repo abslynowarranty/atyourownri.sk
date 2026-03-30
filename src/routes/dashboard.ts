@@ -159,14 +159,11 @@ function redirectDashboard(origin: string): Response {
 	return Response.redirect(`${origin}/dashboard`, 303);
 }
 
-// Merge clause checkboxes + custom comma-separated input into a single list
+// Merge preset clause checkboxes + custom clause inputs into a single list
 function collectClauses(form: FormData): string[] {
-	const clauses = form.getAll('clauses').map(c => String(c));
-	const custom = (form.get('custom_clause') as string ?? '').trim();
-	if (custom) {
-		clauses.push(...custom.split(',').map(c => c.trim()).filter(Boolean));
-	}
-	return clauses;
+	const presets = form.getAll('clauses').map(c => String(c));
+	const custom = form.getAll('custom_clauses').map(c => String(c).trim()).filter(Boolean);
+	return [...presets, ...custom];
 }
 
 function errorJson(errors: Record<string, string>): Response {

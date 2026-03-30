@@ -1,19 +1,19 @@
 import { layout, escapeHtml } from './layout';
 import type { Page, User } from '../db/queries';
 import { parseClauses } from '../db/queries';
-import { MAX_PAGES } from '../env';
+import { MAX_PAGES, MAX_CUSTOM_CLAUSES } from '../env';
 
 const SUGGESTED_CLAUSES = [
-	'emotional damage',
-	'existential dread',
-	'bad vibes',
-	'loss of productivity',
-	'sudden opinions',
-	'mild confusion',
-	'involuntary snorting',
-	'regret',
-	'enlightenment (unlikely)',
-	'financial ruin (also unlikely)',
+	'You may experience emotional damage.',
+	'Existential dread is a known side effect.',
+	'Bad vibes are not covered under warranty.',
+	'Loss of productivity is virtually guaranteed.',
+	'You may develop sudden opinions.',
+	'Mild confusion is expected.',
+	'Involuntary snorting may occur.',
+	'You will regret this.',
+	'Enlightenment is unlikely.',
+	'Financial ruin is also unlikely.',
 ];
 
 function authedNav(user: User): string {
@@ -91,6 +91,7 @@ export function createPage(user: User): string {
 		</div>
 	</section>
 	${formErrorScript('create-form')}
+	${customClauseScript('create-form')}
 	${previewScript('create-form', 'preview')}
 	`, { navHtml: authedNav(user) });
 }
@@ -111,6 +112,7 @@ export function editPage(user: User, page: Page): string {
 		</div>
 	</section>
 	${formErrorScript('edit-form')}
+	${customClauseScript('edit-form')}
 	${previewScript('edit-form', 'preview')}
 	`, { navHtml: authedNav(user) });
 }
@@ -143,6 +145,15 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 			<span class="text-muted" style="font-size: 0.75rem;">{slug}.atyourownri.sk</span>
 			<span class="field-error" data-for="slug"></span>
 		</div>` : '';
+
+	const customClauseInputs = customClauses
+		.map(c => `
+			<div class="custom-clause-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+				<input name="custom_clauses" type="text" value="${escapeHtml(c)}"
+					placeholder="e.g. You may experience regret." class="input" style="flex: 1;">
+				<button type="button" class="btn btn-ghost text-xxs text-accent">Remove</button>
+			</div>`)
+		.join('');
 
 	return `
 	<form id="${formId}" method="POST" action="${action}" class="card">
@@ -198,10 +209,12 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 			<div style="display: flex; flex-wrap: wrap;">
 				${clauseCheckboxes}
 			</div>
-			<div style="margin-top: 0.5rem;">
-				<input name="custom_clause" type="text" placeholder="Add a custom clause"
-					value="${escapeHtml(customClauses.join(', '))}" class="input">
+			<div id="${formId}-custom-clauses" style="margin-top: 0.75rem;">
+				${customClauseInputs}
 			</div>
+			<button type="button" id="${formId}-add-clause" class="btn btn-ghost text-xs" style="margin-top: 0.25rem;">
+				+ Add custom clause
+			</button>
 		</div>
 
 		<div style="display: flex; gap: 0.5rem; align-items: center;">
@@ -294,6 +307,51 @@ function previewScript(formId: string, iframeId: string): string {
 		});
 
 		update();
+	})();
+	</script>`;
+}
+
+function customClauseScript(formId: string): string {
+	return `
+	<script>
+	(function() {
+		var max = ${MAX_CUSTOM_CLAUSES};
+		var container = document.getElementById('${formId}-custom-clauses');
+		var addBtn = document.getElementById('${formId}-add-clause');
+		if (!container || !addBtn) return;
+
+		function updateButton() {
+			var count = container.querySelectorAll('.custom-clause-row').length;
+			addBtn.style.display = count >= max ? 'none' : '';
+		}
+
+		addBtn.addEventListener('click', function() {
+			var row = document.createElement('div');
+			row.className = 'custom-clause-row';
+			row.style.cssText = 'display: flex; gap: 0.5rem; margin-bottom: 0.5rem;';
+			row.innerHTML =
+				'<input name="custom_clauses" type="text"' +
+				' placeholder="e.g. You may experience regret."' +
+				' class="input" style="flex: 1;">' +
+				'<button type="button" class="btn btn-ghost text-xxs text-accent">Remove</button>';
+			row.querySelector('button').addEventListener('click', function() {
+				row.remove();
+				updateButton();
+			});
+			container.appendChild(row);
+			row.querySelector('input').focus();
+			updateButton();
+		});
+
+		// Wire up existing remove buttons
+		container.querySelectorAll('.custom-clause-row button').forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				btn.parentElement.remove();
+				updateButton();
+			});
+		});
+
+		updateButton();
 	})();
 	</script>`;
 }

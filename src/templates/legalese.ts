@@ -13,9 +13,9 @@ export function legaleseDisclaimer(page: Page): string {
 	const clauses = parseClauses(page.clauses);
 	const url = page.url;
 
-	const riskList = clauses.length > 0
-		? clauses.map(c => escapeHtml(c)).join(', ')
-		: 'physical, emotional, spiritual, financial, existential, and vibes-based';
+	const riskSection = clauses.length > 0
+		? `<ol style="margin: 0.75rem 0; padding-left: 1.5rem; color: #44403c;">${clauses.map(c => `<li style="margin-bottom: 0.25rem;">${escapeHtml(c)}</li>`).join('')}</ol>`
+		: '<em>physical, emotional, spiritual, financial, existential, and vibes-based</em> damages';
 
 	return `<!DOCTYPE html>
 <html lang="en">
@@ -117,7 +117,8 @@ export function legaleseDisclaimer(page: Page): string {
 			<p class="section-title">3. Assumption of Risk</p>
 			<p>
 				You hereby assume all risk associated with ${name}, including but not limited to:
-				<em>${riskList}</em> damages. This list is non-exhaustive. The universe is creative.
+				${riskSection}
+				This list is non-exhaustive. The universe is creative.
 			</p>
 		</div>
 
