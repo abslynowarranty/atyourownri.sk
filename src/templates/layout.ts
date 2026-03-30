@@ -207,7 +207,7 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 		<div class="nav-links">
 			<a href="/pricing">Pricing</a>
 			<a href="/#faq">FAQ</a>
-			${options?.navHtml ?? '<a href="/login" class="btn btn-primary">Sign in</a>'}
+			${options?.navHtml ?? '<a href="/dashboard" class="btn btn-primary">Sign in</a>'}
 		</div>
 	</nav>
 	<main>
