@@ -22,3 +22,18 @@ database_id = "c6fb60e1-7dbb-4f3b-96d9-205b1e296bdc"
 [[r2_buckets]]
 binding = "OG_IMAGES"
 bucket_name = "atyourownrisk-og"
+
+[observability]
+enabled = false
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+persist = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
+persist = true
+head_sampling_rate = 1
