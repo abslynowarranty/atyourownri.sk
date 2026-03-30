@@ -4,7 +4,7 @@ import {
 	getPagesByUser, countUserPages, createPage, getPageById, updatePage, deletePage,
 } from '../db/queries';
 import type { Page } from '../db/queries';
-import { dashboardPage, editPage } from '../templates/dashboard';
+import { dashboardPage, createPage as createPageTemplate, editPage } from '../templates/dashboard';
 import { deadpanDisclaimer } from '../templates/deadpan';
 import { legaleseDisclaimer } from '../templates/legalese';
 
@@ -35,8 +35,14 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 		if (deleteMatch) return handleDelete(env, user.id, parseInt(deleteMatch[1]), origin);
 	}
 
-	// GET edit page
+	// GET routes
 	if (method === 'GET') {
+		if (path === '/dashboard/new') {
+			const count = await countUserPages(env.DB, user.id);
+			if (count >= MAX_PAGES) return redirectDashboard(origin);
+			return html(createPageTemplate(user));
+		}
+
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
 		if (editMatch) {
 			const page = await getPageById(env.DB, parseInt(editMatch[1]), user.id);
