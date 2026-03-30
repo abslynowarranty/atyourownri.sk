@@ -2,6 +2,10 @@ name = "atyourownrisk"
 main = "src/index.ts"
 compatibility_date = "2025-03-27"
 
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
+
 routes = [
 	{ pattern = "atyourownri.sk/*", zone_name = "atyourownri.sk" },
 	{ pattern = "*.atyourownri.sk/*", zone_name = "atyourownri.sk" },
