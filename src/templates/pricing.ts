@@ -1,22 +1,22 @@
 import { layout, escapeHtml } from './layout';
 import { MAX_PAGES } from '../env';
 
-const fn = (n: number) => `<sup><a href="#fn${n}" style="color: var(--muted); text-decoration: none; font-size: 0.7em;">${n}</a></sup>`;
+const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
 function pricingCard(name: string, price: string, period: string, features: string[], button: string, highlight = false): string {
-	const featureList = features.map(f => `<li style="padding: 0.4rem 0; border-bottom: 1px solid var(--border);">${f}</li>`).join('');
+	const featureList = features.map(f => `<li>${f}</li>`).join('');
 	const border = highlight ? 'border: 2px solid var(--accent);' : '';
 	const badge = highlight ? '<div style="background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 99px; position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%); white-space: nowrap;">MOST POPULAR</div>' : '';
 	return `
-	<div class="card" style="text-align: left; position: relative; ${border}">
+	<div class="card text-left" style="position: relative; ${border}">
 		${badge}
-		<h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${escapeHtml(name)}</h3>
-		<div style="margin-bottom: 0.5rem;">
-			<span style="font-size: 2.5rem; font-weight: 800;">${escapeHtml(price)}</span>
-			<span style="color: var(--muted);">${escapeHtml(period)}</span>
+		<h3 style="font-size: 1.2rem;" class="mb-2">${escapeHtml(name)}</h3>
+		<div class="mb-2">
+			<span class="font-extrabold" style="font-size: 2.5rem;">${escapeHtml(price)}</span>
+			<span class="text-muted">${escapeHtml(period)}</span>
 		</div>
-		<p style="color: var(--muted); font-size: 0.8rem; margin-bottom: 1rem; min-height: 2.4rem;">${featureTagline(name)}</p>
-		<ul style="list-style: none; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem;">
+		<p class="text-muted text-xxs mb-4" style="min-height: 2.4rem;">${featureTagline(name)}</p>
+		<ul class="feature-list">
 			${featureList}
 		</ul>
 		${button}
@@ -35,21 +35,21 @@ function featureTagline(tier: string): string {
 
 function heroSection(): string {
 	return `
-	<section style="text-align: center; padding: 5rem 2rem 3rem;">
-		<h1 style="font-size: 2.8rem; font-weight: 800; margin-bottom: 0.5rem;">
+	<section class="text-center" style="padding: 5rem 2rem 3rem;">
+		<h1 class="font-extrabold mb-2" style="font-size: 2.8rem;">
 			Simple, transparent pricing.${fn(1)}
 		</h1>
-		<p style="color: var(--muted); font-size: 1.1rem; max-width: 520px; margin: 0 auto 1rem;">
+		<p class="text-muted" style="font-size: 1.1rem; max-width: 520px; margin: 0 auto 1rem;">
 			One plan that works. Three plans that don't. Choose wisely.
 		</p>
-		<div style="display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 0.5rem;">
-			<span class="btn btn-secondary" style="font-size: 0.85rem; padding: 0.4rem 1rem; cursor: default;">Monthly</span>
-			<span class="btn btn-ghost" style="font-size: 0.85rem; padding: 0.4rem 1rem; cursor: not-allowed; opacity: 0.5;"
+		<div class="flex-center mb-2" style="gap: 0.5rem;">
+			<span class="btn btn-secondary text-xs" style="padding: 0.4rem 1rem; cursor: default;">Monthly</span>
+			<span class="btn btn-ghost text-xs" style="padding: 0.4rem 1rem; cursor: not-allowed; opacity: 0.5;"
 				title="Annual billing requires payment, which requires a payment system, which we do not have.">
-				Annual <span style="font-size: 0.7rem; color: var(--accent);">Save 20%</span>
+				Annual <span class="text-accent" style="font-size: 0.7rem;">Save 20%</span>
 			</span>
 		</div>
-		<p style="font-size: 0.7rem; color: var(--muted);">Annual billing is not available.${fn(2)}</p>
+		<p class="text-muted" style="font-size: 0.7rem;">Annual billing is not available.${fn(2)}</p>
 	</section>`;
 }
 
@@ -69,7 +69,7 @@ function tiersSection(): string {
 						`1,000 visitors/mo${fn(3)}`,
 						`Community support${fn(4)}`,
 					],
-					'<a href="/login" class="btn btn-primary" style="width: 100%;">Get Started</a>',
+					'<a href="/login" class="btn btn-primary btn-block">Get Started</a>',
 					true
 				)}
 				${pricingCard(
@@ -85,7 +85,7 @@ function tiersSection(): string {
 						`Priority rendering${fn(8)}`,
 						`Custom CSS${fn(9)}`,
 					],
-					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Coming Eventually&trade;</span>'
+					'<span class="btn btn-disabled btn-block">Coming Eventually&trade;</span>'
 				)}
 				${pricingCard(
 					'Team',
@@ -102,7 +102,7 @@ function tiersSection(): string {
 						`SAML SSO${fn(13)}`,
 						`Custom subdomain CNAME${fn(14)}`,
 					],
-					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Requires 3 Business Days&trade;</span>'
+					'<span class="btn btn-disabled btn-block">Requires 3 Business Days&trade;</span>'
 				)}
 				${pricingCard(
 					'Enterprise',
@@ -120,7 +120,7 @@ function tiersSection(): string {
 						`24/7 support${fn(18)}`,
 						`Custom contract${fn(19)}`,
 					],
-					'<a href="mailto:no@atyourownri.sk" class="btn btn-ghost" style="width: 100%;">Contact Sales</a>'
+					'<a href="mailto:no@atyourownri.sk" class="btn btn-ghost btn-block">Contact Sales</a>'
 				)}
 			</div>
 		</div>
@@ -151,36 +151,32 @@ function comparisonTable(): string {
 		['Custom contract',         '\u2014',       '\u2014',     '\u2014',     '\u2713'],
 	];
 
-	const headerStyle = 'padding: 0.75rem 1rem; font-weight: 700; font-size: 0.85rem; text-align: center; border-bottom: 2px solid var(--border);';
-	const cellStyle = 'padding: 0.6rem 1rem; font-size: 0.85rem; border-bottom: 1px solid var(--border); text-align: center;';
-	const labelStyle = 'padding: 0.6rem 1rem; font-size: 0.85rem; border-bottom: 1px solid var(--border); text-align: left; font-weight: 500;';
-
 	const rows = features.map(([feature, free, pro, team, enterprise]) =>
 		`<tr>
-			<td style="${labelStyle}">${feature}</td>
-			<td style="${cellStyle}">${free}</td>
-			<td style="${cellStyle}">${pro}</td>
-			<td style="${cellStyle}">${team}</td>
-			<td style="${cellStyle}">${enterprise}</td>
+			<td class="cmp-label">${feature}</td>
+			<td>${free}</td>
+			<td>${pro}</td>
+			<td>${team}</td>
+			<td>${enterprise}</td>
 		</tr>`
 	).join('');
 
 	return `
 	<section style="padding: 2rem 2rem 4rem;">
 		<div class="container">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center;">Compare plans</h2>
-			<p style="color: var(--muted); margin-bottom: 2rem; text-align: center; font-size: 0.9rem;">
+			<h2 class="section-title">Compare plans</h2>
+			<p class="section-subtitle text-sm">
 				A detailed breakdown of features you may or may not ever use.${fn(20)}
 			</p>
 			<div style="overflow-x: auto;">
-				<table style="width: 100%; border-collapse: collapse; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius);">
+				<table class="cmp-table">
 					<thead>
 						<tr style="background: var(--bg);">
-							<th style="${headerStyle} text-align: left; min-width: 180px;">Feature</th>
-							<th style="${headerStyle}">Free</th>
-							<th style="${headerStyle}">Pro</th>
-							<th style="${headerStyle}">Team</th>
-							<th style="${headerStyle}">Enterprise</th>
+							<th class="text-left" style="min-width: 180px;">Feature</th>
+							<th>Free</th>
+							<th>Pro</th>
+							<th>Team</th>
+							<th>Enterprise</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -206,16 +202,16 @@ function pricingFaqSection(): string {
 
 	const items = faqs
 		.map(([q, a]) => `
-		<details class="card" style="margin-bottom: 0.75rem; cursor: pointer;">
-			<summary style="font-weight: 600; padding: 0.25rem 0;">${escapeHtml(q)}</summary>
-			<p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">${escapeHtml(a)}</p>
+		<details class="card faq-item">
+			<summary>${escapeHtml(q)}</summary>
+			<p>${escapeHtml(a)}</p>
 		</details>`)
 		.join('');
 
 	return `
 	<section style="padding: 3rem 2rem 4rem;">
 		<div class="container" style="max-width: 700px;">
-			<h2 style="font-size: 1.8rem; margin-bottom: 2rem; text-align: center;">Pricing FAQ</h2>
+			<h2 class="section-title mb-8">Pricing FAQ</h2>
 			${items}
 		</div>
 	</section>`;
@@ -223,17 +219,17 @@ function pricingFaqSection(): string {
 
 function ctaSection(): string {
 	return `
-	<section style="padding: 4rem 2rem; text-align: center; background: var(--card-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+	<section class="section text-center" style="background: var(--card-bg); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
 		<div class="container" style="max-width: 600px;">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Still not convinced?</h2>
-			<p style="color: var(--muted); margin-bottom: 2rem;">
+			<h2 class="section-title">Still not convinced?</h2>
+			<p class="text-muted mb-8">
 				That's fine. We weren't either. But it's free, it takes 30 seconds,
 				and you'll have a disclaimer page before you finish reading this sentence.
 			</p>
-			<a href="/login" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">
+			<a href="/login" class="btn btn-primary btn-lg">
 				Get Started for Free
 			</a>
-			<p style="color: var(--muted); font-size: 0.75rem; margin-top: 0.5rem;">
+			<p class="text-muted" style="font-size: 0.75rem; margin-top: 0.5rem;">
 				No credit card required. No credit card accepted. No credit card.
 			</p>
 		</div>
@@ -266,13 +262,13 @@ function pricingFootnotes(): string {
 
 	const items = notes
 		.map(([n, text]) =>
-			`<p id="fn${n}" style="margin-bottom: 0.6rem; text-indent: -1.2rem; padding-left: 1.2rem;"><sup>${n}</sup> ${text}</p>`
+			`<p id="fn${n}" class="fn-item"><sup>${n}</sup> ${text}</p>`
 		)
 		.join('\n\t\t\t');
 
 	return `
-	<section style="padding: 2.5rem 2rem; border-top: 1px solid var(--border);">
-		<div style="max-width: 1200px; margin: 0 auto; font-size: 0.65rem; color: #a8a29e; line-height: 1.45;">
+	<section class="fn-section">
+		<div>
 			${items}
 			<p style="margin-top: 1rem;">All prices are in USD and are made up. Taxes may apply in jurisdictions where fictional transactions are taxable, which is hopefully none. Feature availability is subject to the features existing, which most of them do not. By visiting this pricing page you have not entered into any agreement, because there is nothing to agree to. You may leave at any time. You may have already left. We wouldn't know. We have no analytics.</p>
 		</div>
