@@ -1,0 +1,125 @@
+import { layout } from './layout';
+
+const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
+
+function changelogEntries(): string {
+	const entries: { version: string; date: string; title: string; body: string }[] = [
+		{
+			version: 'v2.3.1',
+			date: 'March 28, 2026',
+			title: 'Hotfix: Removed accidental sincerity from tagline suggestions',
+			body: `A regression in v2.3.0 caused the tagline field to occasionally suggest genuinely helpful disclaimers. This has been corrected. All suggestions are now appropriately unhelpful.${fn(1)}`,
+		},
+		{
+			version: 'v2.3.0',
+			date: 'March 21, 2026',
+			title: 'Social sharing cards (OG images)',
+			body: `Your disclaimer pages now generate dynamic social preview images. When someone shares your disclaimer on social media, it will look professional and intentional. The disclaimer itself remains neither of those things.`,
+		},
+		{
+			version: 'v2.2.0',
+			date: 'March 14, 2026',
+			title: 'SOC 2 Type II compliance for Disclaimer Infrastructure',
+			body: `We are pleased to announce that our disclaimer delivery pipeline now meets SOC 2 Type II standards.${fn(2)} This means your disclaimers are generated, transmitted, and ignored with the same rigor as enterprise-grade financial data.`,
+		},
+		{
+			version: 'v2.1.0',
+			date: 'February 28, 2026',
+			title: 'Enterprise-grade clause shuffling',
+			body: `Risk clauses are now randomly ordered on each page load.${fn(3)} This ensures that no single clause receives undue attention from the zero people who read them. Entropy-as-a-feature. You're welcome.`,
+		},
+		{
+			version: 'v2.0.0',
+			date: 'February 1, 2026',
+			title: 'Breaking: Removed all warranties (again)',
+			body: `v1.x shipped with an implied warranty of merchantability buried in a template literal on line 47. This has been surgically removed. We apologize for the brief period during which our product may have been fit for a particular purpose.`,
+		},
+		{
+			version: 'v1.4.0',
+			date: 'January 15, 2026',
+			title: 'Dark mode (for disclaimers, not the app)',
+			body: `Disclaimer pages now support a dark color scheme, matching the moral ambiguity of their content. The dashboard remains in light mode because we haven't gotten around to it.${fn(4)}`,
+		},
+		{
+			version: 'v1.3.0',
+			date: 'December 20, 2025',
+			title: 'Added "Legalese" tone',
+			body: `New tone option: Legalese. Generates disclaimers that look like they were written by a lawyer. They were not. They were written by a web developer at 2 AM. The distinction is subtle but legally significant.`,
+		},
+		{
+			version: 'v1.2.0',
+			date: 'November 30, 2025',
+			title: 'Custom risk clauses',
+			body: `You can now add custom risk clauses to your disclaimers. We provide a curated selection of risks (emotional, financial, existential) but we recognize that human creativity in the domain of poor decisions is boundless.`,
+		},
+		{
+			version: 'v1.1.0',
+			date: 'November 10, 2025',
+			title: 'Subdomain support',
+			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.atyourownri.sk</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony.`,
+		},
+		{
+			version: 'v1.0.0',
+			date: 'October 1, 2025',
+			title: 'Initial launch',
+			body: `atyourownri.sk is live. Lawyers consulted: 0. Frameworks used: 0. Regrets: TBD. We built a platform for generating disclaimer pages for things that don't need them. The market demand for this product is unverified. The product exists regardless.${fn(5)}`,
+		},
+	];
+
+	return entries.map(e => `
+		<article class="card mb-6">
+			<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem;">
+				<span class="kicker">${e.version}</span>
+				<span class="text-muted text-xs">${e.date}</span>
+			</div>
+			<h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">${e.title}</h3>
+			<p class="text-muted text-sm" style="line-height: 1.7;">${e.body}</p>
+		</article>
+	`).join('');
+}
+
+function changelogFootnotes(): string {
+	const notes: [number, string][] = [
+		[1, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
+		[2, 'We have not actually undergone a SOC 2 audit. We have read about SOC 2 audits on Wikipedia. We believe this qualifies us to reference them in a changelog.'],
+		[3, 'Clauses are shuffled using Math.random(), which is not cryptographically secure. If your threat model includes adversaries who can predict the order of your disclaimer clauses, you have larger problems than we can solve.'],
+		[4, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
+		[5, 'The initial commit message was "init." The second commit message was "actually make it work." The third was "oh no." We have since adopted conventional commits. This has not improved the product.'],
+	];
+
+	const items = notes
+		.map(([n, text]) => `<p id="fn${n}" class="fn-item"><sup>${n}</sup> ${text}</p>`)
+		.join('\n\t\t\t');
+
+	return `
+	<section class="fn-section" style="background: var(--bg);">
+		<div>
+			${items}
+		</div>
+	</section>`;
+}
+
+export function changelogPage(): string {
+	return layout('Changelog', `
+		<section class="section">
+			<div class="container" style="max-width: 740px;">
+				<p class="kicker mb-4">Changelog</p>
+				<h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+					What's new (and what we broke)
+				</h1>
+				<p class="text-muted mb-10" style="max-width: 560px;">
+					A chronological record of features added, bugs introduced, and warranties voided.
+					Subscribe to our RSS feed. Just kidding, we don't have one.
+				</p>
+				${changelogEntries()}
+			</div>
+		</section>
+		${changelogFootnotes()}
+	`, {
+		meta: {
+			description: 'A chronological record of features added, bugs introduced, and warranties voided.',
+			ogTitle: 'Changelog — atyourownri.sk',
+			ogDescription: 'What\'s new and what we broke. Follow the evolution of disclaimer infrastructure.',
+		},
+	});
+}

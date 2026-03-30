@@ -294,5 +294,11 @@ export function landingPage(): string {
 		${testimonialsSection()}
 		${faqSection()}
 		${footnotesSection()}
-	`);
+	`, {
+		meta: {
+			description: 'The industry-leading platform for generating disclaimer pages for things that probably don\'t need them.',
+			ogTitle: 'atyourownri.sk — Disclaimer Infrastructure for the Modern Web™',
+			ogDescription: 'Every thing deserves a disclaimer. Generate one in seconds. Use it at your own risk.',
+		},
+	});
 }

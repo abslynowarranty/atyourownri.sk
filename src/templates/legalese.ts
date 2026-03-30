@@ -1,5 +1,6 @@
 import { escapeHtml } from './layout';
 import { Page, parseClauses } from '../db/queries';
+import { disclaimerMeta } from './meta';
 
 function titleCase(s: string): string {
 	return s.charAt(0).toUpperCase() + s.slice(1);
@@ -23,6 +24,7 @@ export function legaleseDisclaimer(page: Page): string {
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${name} — Disclaimer</title>
+	${disclaimerMeta(page)}
 	<style>
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		body {

@@ -2,7 +2,15 @@ name = "atyourownrisk"
 main = "src/index.ts"
 compatibility_date = "2025-03-27"
 
+[[rules]]
+type = "Data"
+globs = ["**/*.ttf"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "atyourownrisk-db"
 database_id = "placeholder-replace-after-creation"
+
+[[r2_buckets]]
+binding = "OG_IMAGES"
+bucket_name = "atyourownrisk-og"

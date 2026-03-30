@@ -1,12 +1,56 @@
 // Shared HTML shell for all pages
 
-export function layout(title: string, body: string, options?: { navHtml?: string }): string {
+export interface LayoutMeta {
+	description?: string;
+	ogTitle?: string;
+	ogDescription?: string;
+	ogImage?: string;
+}
+
+export interface LayoutOptions {
+	navHtml?: string;
+	meta?: LayoutMeta;
+}
+
+function renderMetaTags(title: string, meta?: LayoutMeta): string {
+	if (!meta) return '';
+
+	const tags: string[] = [];
+	const desc = meta.description ?? meta.ogDescription;
+	const ogTitle = meta.ogTitle ?? `${escapeHtml(title)} — atyourownri.sk`;
+	const ogDesc = meta.ogDescription ?? desc;
+
+	if (desc) {
+		tags.push(`<meta name="description" content="${escapeHtml(desc)}">`);
+	}
+	tags.push(`<meta property="og:title" content="${escapeHtml(ogTitle)}">`);
+	if (ogDesc) {
+		tags.push(`<meta property="og:description" content="${escapeHtml(ogDesc)}">`);
+	}
+	if (meta.ogImage) {
+		tags.push(`<meta property="og:image" content="${escapeHtml(meta.ogImage)}">`);
+		tags.push(`<meta name="twitter:card" content="summary_large_image">`);
+	} else {
+		tags.push(`<meta name="twitter:card" content="summary">`);
+	}
+	tags.push(`<meta name="twitter:title" content="${escapeHtml(ogTitle)}">`);
+	if (ogDesc) {
+		tags.push(`<meta name="twitter:description" content="${escapeHtml(ogDesc)}">`);
+	}
+	if (meta.ogImage) {
+		tags.push(`<meta name="twitter:image" content="${escapeHtml(meta.ogImage)}">`);
+	}
+
+	return '\n\t' + tags.join('\n\t');
+}
+
+export function layout(title: string, body: string, options?: LayoutOptions): string {
 	return `<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>${escapeHtml(title)} — atyourownri.sk</title>
+	<title>${escapeHtml(title)} — atyourownri.sk</title>${renderMetaTags(title, options?.meta)}
 	<style>
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		:root {
@@ -289,6 +333,8 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			<a href="/terms" style="color: var(--muted); margin: 0 0.75rem;">Terms</a>
 			<a href="/privacy" style="color: var(--muted); margin: 0 0.75rem;">Privacy</a>
 			<a href="/cookies" style="color: var(--muted); margin: 0 0.75rem;">Cookies</a>
+			<a href="/status" style="color: var(--muted); margin: 0 0.75rem;">Status</a>
+			<a href="/changelog" style="color: var(--muted); margin: 0 0.75rem;">Changelog</a>
 		</div>
 		&copy; 2026 <a href="https://absolutelynowarranty.com" style="color: var(--muted);">Absolutely No Warranty Ltd.</a> &mdash; a service nobody asked for
 	</footer>

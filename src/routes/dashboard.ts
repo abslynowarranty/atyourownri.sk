@@ -7,6 +7,7 @@ import type { Page } from '../db/queries';
 import { dashboardPage, createPage as createPageTemplate, editPage } from '../templates/dashboard';
 import { deadpanDisclaimer } from '../templates/deadpan';
 import { legaleseDisclaimer } from '../templates/legalese';
+import { generateOgImage, deleteOgImage } from '../og/generate';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
@@ -83,11 +84,12 @@ async function handleCreate(
 	if (count >= MAX_PAGES) return errorJson({ _form: `You have reached the maximum of ${MAX_PAGES} pages.` });
 
 	try {
-		await createPage(env.DB, userId, {
+		const page = await createPage(env.DB, userId, {
 			slug, name, tone, verb, tagline,
 			clauses: clauses.length > 0 ? clauses : undefined,
 			url,
 		});
+		await generateOgImage(page, env.OG_IMAGES);
 	} catch (e: unknown) {
 		if (e instanceof Error && e.message.includes('UNIQUE')) {
 			return errorJson({ slug: 'That slug is already taken.' });
@@ -121,11 +123,17 @@ async function handleEdit(
 		url,
 	});
 
+	// Regenerate OG image with updated content
+	const updated = await getPageById(env.DB, pageId, userId);
+	if (updated) await generateOgImage(updated, env.OG_IMAGES);
+
 	return redirectDashboard(origin);
 }
 
 async function handleDelete(env: Env, userId: number, pageId: number, origin: string): Promise<Response> {
+	const page = await getPageById(env.DB, pageId, userId);
 	await deletePage(env.DB, pageId, userId);
+	if (page) await deleteOgImage(page.slug, env.OG_IMAGES);
 	return redirectDashboard(origin);
 }
 
