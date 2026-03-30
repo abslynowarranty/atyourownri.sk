@@ -93,7 +93,8 @@ function createForm(): string {
 					<input name="slug" type="text" required placeholder="my-thing"
 						pattern="[a-z0-9][a-z0-9-]*[a-z0-9]"
 						title="Lowercase letters, numbers, and hyphens"
-						class="input">
+						class="input"
+						oninput="this.nextElementSibling.textContent = (this.value || '{slug}') + '.atyourownri.sk'">
 					<span class="text-muted" style="font-size: 0.75rem;">{slug}.atyourownri.sk</span>
 				</div>
 				<div>
