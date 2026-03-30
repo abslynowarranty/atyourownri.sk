@@ -137,7 +137,7 @@ export function cookiePage(): string {
 				<tr>
 					<td><code>session</code></td>
 					<td>Keeps you logged in</td>
-					<td>Browser session</td>
+					<td>30 days</td>
 					<td>Strictly necessary</td>
 				</tr>
 			</tbody>
