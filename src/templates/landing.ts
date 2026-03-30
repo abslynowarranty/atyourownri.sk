@@ -131,7 +131,10 @@ function faqSection(): string {
 	return `
 	<section style="padding: 4rem 2rem;" id="faq">
 		<div class="container" style="max-width: 700px;">
-			<h2 style="font-size: 1.8rem; margin-bottom: 2rem; text-align: center;">Frequently Asked Questions</h2>
+			<h2 style="font-size: 1.8rem; margin-bottom: 0.25rem; text-align: center;">F.A.Q.</h2>
+			<p style="color: var(--muted); margin-bottom: 2rem; text-align: center; font-size: 0.9rem;">
+				Fundamentally Ambiguous Quantifications
+			</p>
 			${items}
 		</div>
 	</section>`;
