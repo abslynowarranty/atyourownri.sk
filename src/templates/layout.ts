@@ -84,6 +84,120 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			border-radius: var(--radius);
 			padding: 1.5rem;
 		}
+
+		/* Typography */
+		.text-muted { color: var(--muted); }
+		.text-accent { color: var(--accent); }
+		.text-sm { font-size: 0.9rem; }
+		.text-xs { font-size: 0.85rem; }
+		.text-xxs { font-size: 0.8rem; }
+		.font-semibold { font-weight: 600; }
+		.font-bold { font-weight: 700; }
+		.font-extrabold { font-weight: 800; }
+		.text-center { text-align: center; }
+		.text-left { text-align: left; }
+
+		/* Layout */
+		.flex-center { display: flex; justify-content: center; flex-wrap: wrap; }
+		.section { padding: 4rem 2rem; }
+		.mb-1 { margin-bottom: 0.25rem; }
+		.mb-2 { margin-bottom: 0.5rem; }
+		.mb-4 { margin-bottom: 1rem; }
+		.mb-6 { margin-bottom: 1.5rem; }
+		.mb-8 { margin-bottom: 2rem; }
+		.mb-10 { margin-bottom: 2.5rem; }
+
+		/* Buttons */
+		.btn-lg { font-size: 1rem; padding: 0.8rem 2rem; }
+		.btn-block { width: 100%; display: block; text-align: center; }
+
+		/* Section headers */
+		.section-title { font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center; }
+		.section-subtitle { color: var(--muted); margin-bottom: 2rem; text-align: center; }
+
+		/* Kicker — small uppercase label */
+		.kicker {
+			color: var(--accent);
+			font-weight: 600;
+			font-size: 0.85rem;
+			text-transform: uppercase;
+			letter-spacing: 0.1em;
+		}
+
+		/* Metrics */
+		.metric-value { font-size: 2.8rem; font-weight: 800; color: var(--fg); }
+		.metric-label { color: var(--muted); font-size: 0.85rem; }
+
+		/* FAQ */
+		.faq-item { margin-bottom: 0.75rem; cursor: pointer; }
+		.faq-item summary { font-weight: 600; padding: 0.25rem 0; }
+		.faq-item p { color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }
+
+		/* Footnotes */
+		.fn-ref { color: var(--muted); text-decoration: none; font-size: 0.7em; }
+		.fn-item { margin-bottom: 0.6rem; text-indent: -1.2rem; padding-left: 1.2rem; }
+		.fn-section {
+			padding: 2.5rem 2rem;
+			border-top: 1px solid var(--border);
+		}
+		.fn-section > div {
+			max-width: 1200px;
+			margin: 0 auto;
+			font-size: 0.65rem;
+			color: #a8a29e;
+			line-height: 1.45;
+		}
+
+		/* Prose — terms/privacy content */
+		.prose { line-height: 1.8; color: var(--fg); }
+		.prose h3 { margin-top: 1.5rem; }
+
+		/* Form elements */
+		.label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+		.input {
+			width: 100%;
+			padding: 0.5rem;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			font-size: 0.9rem;
+		}
+
+		/* Clause checkbox option */
+		.clause-option {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.3rem;
+			margin-right: 1rem;
+			margin-bottom: 0.5rem;
+			font-size: 0.9rem;
+		}
+
+		/* Pricing card feature list */
+		.feature-list { list-style: none; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem; }
+		.feature-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }
+
+		/* Comparison table */
+		.cmp-table { width: 100%; border-collapse: collapse; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); }
+		.cmp-table th {
+			padding: 0.75rem 1rem;
+			font-weight: 700;
+			font-size: 0.85rem;
+			text-align: center;
+			border-bottom: 2px solid var(--border);
+		}
+		.cmp-table td {
+			padding: 0.6rem 1rem;
+			font-size: 0.85rem;
+			border-bottom: 1px solid var(--border);
+			text-align: center;
+		}
+		.cmp-table .cmp-label { text-align: left; font-weight: 500; }
+
+		/* Step number */
+		.step-number { font-size: 2rem; margin-bottom: 0.5rem; }
+
+		/* Testimonial card layout */
+		.testimonial-card { display: flex; flex-direction: column; justify-content: space-between; }
 	</style>
 </head>
 <body>

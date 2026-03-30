@@ -1,29 +1,29 @@
 import { layout, escapeHtml } from './layout';
 import { MAX_PAGES } from '../env';
 
-const fn = (n: number) => `<sup><a href="#fn${n}" style="color: var(--muted); text-decoration: none; font-size: 0.7em;">${n}</a></sup>`;
+const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
 function heroSection(): string {
 	return `
-	<section style="text-align: center; padding: 6rem 2rem 3rem;">
-		<p style="color: var(--accent); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+	<section class="text-center" style="padding: 6rem 2rem 3rem;">
+		<p class="kicker mb-4">
 			Disclaimer Infrastructure for the Modern Web&trade;
 		</p>
 		<h1 style="font-size: 3.2rem; font-weight: 800; margin-bottom: 1rem; line-height: 1.15;">
 			Every thing deserves a disclaimer.
 		</h1>
-		<p style="color: var(--muted); font-size: 1.15rem; max-width: 560px; margin: 0 auto 1rem;">
+		<p class="text-muted" style="font-size: 1.15rem; max-width: 560px; margin: 0 auto 1rem;">
 			The industry-leading${fn(13)} platform for generating disclaimer pages
 			for things that probably don't need them.
 		</p>
-		<p style="color: var(--muted); font-size: 0.95rem; max-width: 480px; margin: 0 auto 2.5rem;">
+		<p class="text-muted" style="font-size: 0.95rem; max-width: 480px; margin: 0 auto 2.5rem;">
 			Use atyourownri.sk at your own risk. <em>This is satire. Obviously.</em>
 		</p>
-		<div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-			<a href="/login" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">
+		<div class="flex-center" style="gap: 1rem;">
+			<a href="/login" class="btn btn-primary btn-lg">
 				Get Started &mdash; It's Free<sup style="font-size: 0.6em;">1</sup>
 			</a>
-			<a href="#how-it-works" class="btn btn-ghost" style="font-size: 1rem; padding: 0.8rem 2rem;">
+			<a href="#how-it-works" class="btn btn-ghost btn-lg">
 				See How It Works
 			</a>
 		</div>
@@ -32,12 +32,12 @@ function heroSection(): string {
 
 function socialProofSection(): string {
 	return `
-	<section style="padding: 2rem 2rem 3rem; text-align: center; border-top: 1px solid var(--border);">
+	<section class="text-center" style="padding: 2rem 2rem 3rem; border-top: 1px solid var(--border);">
 		<div class="container">
-			<p style="color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem;">
+			<p class="text-muted text-xxs" style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem;">
 				Trusted by literally dozens${fn(14)} of people
 			</p>
-			<div style="display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; color: var(--border); font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em;">
+			<div class="flex-center font-bold" style="gap: 3rem; color: var(--border); font-size: 1.1rem; letter-spacing: 0.05em;">
 				<span style="opacity: 0.5;">ACME Corp</span>
 				<span style="opacity: 0.4;">Initech</span>
 				<span style="opacity: 0.5;">Hooli</span>
@@ -50,24 +50,24 @@ function socialProofSection(): string {
 
 function metricsSection(): string {
 	return `
-	<section style="padding: 3rem 2rem; text-align: center;">
+	<section class="text-center" style="padding: 3rem 2rem;">
 		<div class="container">
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem;">
 				<div>
-					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">99.9%</div>
-					<p style="color: var(--muted); font-size: 0.85rem;">Satire uptime${fn(15)}</p>
+					<div class="metric-value">99.9%</div>
+					<p class="metric-label">Satire uptime${fn(15)}</p>
 				</div>
 				<div>
-					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">&lt;50ms</div>
-					<p style="color: var(--muted); font-size: 0.85rem;">Disclaimer delivery${fn(16)}</p>
+					<div class="metric-value">&lt;50ms</div>
+					<p class="metric-label">Disclaimer delivery${fn(16)}</p>
 				</div>
 				<div>
-					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">0</div>
-					<p style="color: var(--muted); font-size: 0.85rem;">Lawsuits prevented${fn(17)}</p>
+					<div class="metric-value">0</div>
+					<p class="metric-label">Lawsuits prevented${fn(17)}</p>
 				</div>
 				<div>
-					<div style="font-size: 2.8rem; font-weight: 800; color: var(--fg);">100%</div>
-					<p style="color: var(--muted); font-size: 0.85rem;">Organic, free-range HTML${fn(18)}</p>
+					<div class="metric-value">100%</div>
+					<p class="metric-label">Organic, free-range HTML${fn(18)}</p>
 				</div>
 			</div>
 		</div>
@@ -76,28 +76,28 @@ function metricsSection(): string {
 
 function howItWorksSection(): string {
 	return `
-	<section style="padding: 3rem 2rem 4rem; text-align: center;" id="how-it-works">
+	<section class="text-center" style="padding: 3rem 2rem 4rem;" id="how-it-works">
 		<div class="container">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">How it works</h2>
-			<p style="color: var(--muted); margin-bottom: 2rem;">Three steps. No credit card. No demo call. No sales team.</p>
+			<h2 class="section-title">How it works</h2>
+			<p class="section-subtitle">Three steps. No credit card. No demo call. No sales team.</p>
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
 				<div class="card">
-					<div style="font-size: 2rem; margin-bottom: 0.5rem;">1.</div>
+					<div class="step-number">1.</div>
 					<h3>Sign in</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">With GitHub, because every SaaS needs OAuth.${fn(2)}</p>
+					<p class="text-muted text-sm">With GitHub, because every SaaS needs OAuth.${fn(2)}</p>
 				</div>
 				<div class="card">
-					<div style="font-size: 2rem; margin-bottom: 0.5rem;">2.</div>
+					<div class="step-number">2.</div>
 					<h3>Pick a slug</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">
+					<p class="text-muted text-sm">
 						Your thing gets its own subdomain. Very professional.
 						Very enterprise-ready.${fn(19)}
 					</p>
 				</div>
 				<div class="card">
-					<div style="font-size: 2rem; margin-bottom: 0.5rem;">3.</div>
+					<div class="step-number">3.</div>
 					<h3>Share it</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">
+					<p class="text-muted text-sm">
 						Link to your disclaimer page. Nobody will read it.${fn(3)} That's the point.
 					</p>
 				</div>
@@ -108,40 +108,40 @@ function howItWorksSection(): string {
 
 function valuePropSection(): string {
 	return `
-	<section style="padding: 4rem 2rem;">
+	<section class="section">
 		<div class="container">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center;">
+			<h2 class="section-title">
 				Why atyourownri.sk?
 			</h2>
-			<p style="color: var(--muted); margin-bottom: 2.5rem; text-align: center;">
+			<p class="section-subtitle" style="margin-bottom: 2.5rem;">
 				Because the world needed one more SaaS product. Here it is.
 			</p>
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
 				<div class="card">
-					<h3 style="margin-bottom: 0.5rem;">Two distinct tones</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">
+					<h3 class="mb-2">Two distinct tones</h3>
+					<p class="text-muted text-sm">
 						Choose <strong>Deadpan</strong> for the minimalist who communicates through silence,
 						or <strong>Legalese</strong> for the unhinged WHEREAS energy. Both are equally
 						legally meaningless.
 					</p>
 				</div>
 				<div class="card">
-					<h3 style="margin-bottom: 0.5rem;">Custom risk clauses</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">
+					<h3 class="mb-2">Custom risk clauses</h3>
+					<p class="text-muted text-sm">
 						Emotional damage? Existential dread? Bad vibes? Choose from our curated selection
 						of risks, or write your own. The sky is the limit. The limit is also a risk.
 					</p>
 				</div>
 				<div class="card">
-					<h3 style="margin-bottom: 0.5rem;">Global edge network</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">
+					<h3 class="mb-2">Global edge network</h3>
+					<p class="text-muted text-sm">
 						Your disclaimers are served from Cloudflare's global network across 300+ cities.${fn(20)}
 						Because when someone ignores your disclaimer, they should be able to do it fast.
 					</p>
 				</div>
 				<div class="card">
-					<h3 style="margin-bottom: 0.5rem;">Subdomain vanity</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">
+					<h3 class="mb-2">Subdomain vanity</h3>
+					<p class="text-muted text-sm">
 						Every disclaimer gets its own subdomain. <code>your-thing.atyourownri.sk</code>.
 						Put it in your README. Put it in your email signature. Put it on your resume.
 						We won't judge.
@@ -178,24 +178,24 @@ function testimonialsSection(): string {
 
 	const cards = testimonials
 		.map(([quote, name, title]) => `
-			<div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-				<p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem;">
+			<div class="card testimonial-card">
+				<p style="font-size: 0.95rem; line-height: 1.6;" class="mb-4">
 					&ldquo;${escapeHtml(quote)}&rdquo;
 				</p>
 				<div>
-					<p style="font-weight: 600; font-size: 0.85rem;">${escapeHtml(name)}</p>
-					<p style="color: var(--muted); font-size: 0.8rem;">${escapeHtml(title)}</p>
+					<p class="font-semibold text-xs">${escapeHtml(name)}</p>
+					<p class="text-muted text-xxs">${escapeHtml(title)}</p>
 				</div>
 			</div>`)
 		.join('');
 
 	return `
-	<section style="padding: 4rem 2rem;">
+	<section class="section">
 		<div class="container">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem; text-align: center;">
+			<h2 class="section-title">
 				What people are saying${fn(21)}
 			</h2>
-			<p style="color: var(--muted); margin-bottom: 2.5rem; text-align: center; font-size: 0.9rem;">
+			<p class="section-subtitle text-sm" style="margin-bottom: 2.5rem;">
 				Real quotes from real people. Realness not guaranteed.
 			</p>
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
@@ -220,18 +220,18 @@ function faqSection(): string {
 	const items = faqs
 		.map(
 			([q, a]) => `
-		<details class="card" style="margin-bottom: 0.75rem; cursor: pointer;">
-			<summary style="font-weight: 600; padding: 0.25rem 0;">${escapeHtml(q)}</summary>
-			<p style="color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem;">${escapeHtml(a)}</p>
+		<details class="card faq-item">
+			<summary>${escapeHtml(q)}</summary>
+			<p>${escapeHtml(a)}</p>
 		</details>`
 		)
 		.join('');
 
 	return `
-	<section style="padding: 4rem 2rem;" id="faq">
+	<section class="section" id="faq">
 		<div class="container" style="max-width: 700px;">
-			<h2 style="font-size: 1.8rem; margin-bottom: 0.25rem; text-align: center;">FAQ</h2>
-			<p style="color: var(--muted); margin-bottom: 2rem; text-align: center; font-size: 0.9rem;">
+			<h2 class="section-title" style="margin-bottom: 0.25rem;">FAQ</h2>
+			<p class="section-subtitle text-sm">
 				Fundamentally Ambiguous Quantifications
 			</p>
 			${items}
@@ -257,13 +257,13 @@ function footnotesSection(): string {
 
 	const items = notes
 		.map(([n, text]) =>
-			`<p id="fn${n}" style="margin-bottom: 0.6rem; text-indent: -1.2rem; padding-left: 1.2rem;"><sup>${n}</sup> ${text}</p>`
+			`<p id="fn${n}" class="fn-item"><sup>${n}</sup> ${text}</p>`
 		)
 		.join('\n\t\t\t');
 
 	return `
-	<section style="padding: 2.5rem 2rem; border-top: 1px solid var(--border); background: var(--bg);">
-		<div style="max-width: 1200px; margin: 0 auto; font-size: 0.65rem; color: #a8a29e; line-height: 1.45;">
+	<section class="fn-section" style="background: var(--bg);">
+		<div>
 			${items}
 			<p style="margin-top: 1rem;">All rights reserved. No rights exercised. Some rights imagined. Product may contain traces of irony. Void where prohibited, which is hopefully nowhere because we really don't want to deal with that. By reading this footnote section in its entirety, you have agreed to nothing, gained nothing, and lost approximately 90 seconds you will never get back. We are sorry. We are not sorry. Both of these statements are true simultaneously. See our <a href="/pricing" style="color: #a8a29e;">pricing page</a> for additional disclaimers about our disclaimers.</p>
 		</div>
@@ -272,31 +272,31 @@ function footnotesSection(): string {
 
 export function termsPage(): string {
 	return layout('Terms of Service', `
-	<section style="padding: 4rem 2rem;">
+	<section class="section">
 		<div class="container" style="max-width: 700px;">
-			<h1 style="font-size: 2rem; margin-bottom: 1rem;">Terms of Service</h1>
-			<p style="color: var(--muted); margin-bottom: 2rem;"><em>Last updated: when we felt like it</em></p>
+			<h1 style="font-size: 2rem;" class="mb-4">Terms of Service</h1>
+			<p class="text-muted mb-8"><em>Last updated: when we felt like it</em></p>
 
-			<div style="line-height: 1.8; color: var(--fg);">
-				<h3 style="margin-top: 1.5rem;">1. Acceptance</h3>
+			<div class="prose">
+				<h3>1. Acceptance</h3>
 				<p>By using this service, you accept these terms. If you do not accept these terms, you may close this tab. We won't know. We have no analytics.</p>
 
-				<h3 style="margin-top: 1.5rem;">2. The Service</h3>
+				<h3>2. The Service</h3>
 				<p>atyourownri.sk provides disclaimer pages. That's it. That's the service. We're not sure why you need us to spell this out, but here we are.</p>
 
-				<h3 style="margin-top: 1.5rem;">3. Your Account</h3>
+				<h3>3. Your Account</h3>
 				<p>You get one. It comes with ${MAX_PAGES} pages. Guard them wisely, for they are all you shall receive.</p>
 
-				<h3 style="margin-top: 1.5rem;">4. Prohibited Uses</h3>
+				<h3>4. Prohibited Uses</h3>
 				<p>Don't use this service for anything illegal. Also, don't use it for anything legal that you should probably handle with an actual lawyer. We are not lawyers. This is a website that makes joke disclaimer pages.</p>
 
-				<h3 style="margin-top: 1.5rem;">5. Limitation of Liability</h3>
+				<h3>5. Limitation of Liability</h3>
 				<p>Our liability is limited to exactly $0.00, which coincidentally is what you paid us.</p>
 
-				<h3 style="margin-top: 1.5rem;">6. Changes</h3>
+				<h3>6. Changes</h3>
 				<p>We may change these terms at any time. We will not notify you because we don't have your email. We only have your GitHub username, and we're not going to open an issue on your repos.</p>
 
-				<h3 style="margin-top: 1.5rem;">7. Governing Law</h3>
+				<h3>7. Governing Law</h3>
 				<p>These terms are governed by the law of common sense, and the vibe of the universe.</p>
 			</div>
 		</div>
@@ -305,28 +305,28 @@ export function termsPage(): string {
 
 export function privacyPage(): string {
 	return layout('Privacy Policy', `
-	<section style="padding: 4rem 2rem;">
+	<section class="section">
 		<div class="container" style="max-width: 700px;">
-			<h1 style="font-size: 2rem; margin-bottom: 1rem;">Privacy Policy</h1>
-			<p style="color: var(--muted); margin-bottom: 2rem;"><em>Last updated: just now, probably</em></p>
+			<h1 style="font-size: 2rem;" class="mb-4">Privacy Policy</h1>
+			<p class="text-muted mb-8"><em>Last updated: just now, probably</em></p>
 
-			<div style="line-height: 1.8; color: var(--fg);">
-				<h3 style="margin-top: 1.5rem;">What we collect</h3>
+			<div class="prose">
+				<h3>What we collect</h3>
 				<p>Your GitHub username and user ID. That's it. We didn't even want that much, but OAuth requires it.</p>
 
-				<h3 style="margin-top: 1.5rem;">What we don't collect</h3>
+				<h3>What we don't collect</h3>
 				<p>Your email, your location, your browsing habits, your hopes, your dreams, your fears, your shopping preferences, or your mother's maiden name.</p>
 
-				<h3 style="margin-top: 1.5rem;">Cookies</h3>
+				<h3>Cookies</h3>
 				<p>We use one (1) cookie. It's a session cookie. It keeps you logged in. It is not tracking you. It does not know where you live. It is just a cookie.</p>
 
-				<h3 style="margin-top: 1.5rem;">Third parties</h3>
+				<h3>Third parties</h3>
 				<p>We use GitHub for login and Cloudflare for hosting. Both of those companies have privacy policies that are longer than this entire website. Go read those if you want a real scare.</p>
 
-				<h3 style="margin-top: 1.5rem;">Data retention</h3>
+				<h3>Data retention</h3>
 				<p>We keep your data for as long as your account exists. If you delete your account, we delete your data. Revolutionary, we know.</p>
 
-				<h3 style="margin-top: 1.5rem;">Contact</h3>
+				<h3>Contact</h3>
 				<p>If you have privacy concerns, you may contact us at <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a>. We will read your email and nod thoughtfully.</p>
 			</div>
 		</div>
