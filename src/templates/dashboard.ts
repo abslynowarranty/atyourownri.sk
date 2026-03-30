@@ -41,9 +41,11 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number): str
 				<div style="display: flex; align-items: center; gap: 1rem;">
 					<span class="text-muted text-sm">${pageCount} / ${MAX_PAGES}</span>
 					${canCreate ? '<a href="/dashboard/new" class="btn btn-primary">New Page</a>' : ''}
+					<button id="upgrade-btn" class="btn btn-ghost text-xs">Upgrade</button>
 				</div>
 			</div>
 			${pageRows}
+			${upgradeReveal()}
 		</div>
 	</section>
 	`, { navHtml: authedNav(user) });
@@ -71,6 +73,37 @@ function pageRow(page: Page): string {
 			</form>
 		</div>
 	</div>`;
+}
+
+function upgradeReveal(): string {
+	return `
+	<div id="upgrade-reveal" class="card text-center" style="display: none; margin-top: 1.5rem;">
+		<p style="font-size: 1.1rem; font-weight: 600; margin-bottom: 0.75rem;">
+			Thank you for your interest in upgrading.
+		</p>
+		<p class="text-muted text-sm" style="max-width: 480px; margin: 0 auto 0.75rem;">
+			Unfortunately, upgrading requires a payment system, which we do not have.
+			We looked into it. It seemed hard. We decided to write this message instead.
+		</p>
+		<p class="text-muted text-sm" style="max-width: 480px; margin: 0 auto 1rem;">
+			Your ${MAX_PAGES} pages are all you get. Use them wisely. Or don't.
+			We are not in a position to stop you either way.
+		</p>
+		<a href="/pricing" class="btn btn-ghost text-xs">View Pricing Anyway</a>
+	</div>
+	<script>
+	(function() {
+		var btn = document.getElementById('upgrade-btn');
+		var reveal = document.getElementById('upgrade-reveal');
+		if (!btn || !reveal) return;
+		btn.addEventListener('click', function() {
+			reveal.style.display = 'block';
+			btn.textContent = 'Upgraded \\u2713';
+			btn.disabled = true;
+			btn.className = 'btn btn-disabled';
+		});
+	})();
+	</script>`;
 }
 
 // --- Create / Edit pages (shared form + preview layout) ---
