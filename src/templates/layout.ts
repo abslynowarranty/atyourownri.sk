@@ -161,7 +161,10 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			border: 1px solid var(--border);
 			border-radius: var(--radius);
 			font-size: 0.9rem;
+			transition: border-color 0.2s;
 		}
+		.input-error { border-color: var(--accent); }
+		.field-error { color: var(--accent); font-size: 0.8rem; margin-top: 0.25rem; }
 
 		/* Clause checkbox option */
 		.clause-option {

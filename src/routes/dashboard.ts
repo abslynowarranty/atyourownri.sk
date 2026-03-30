@@ -4,7 +4,6 @@ import {
 	getPagesByUser, countUserPages, createPage, getPageById, updatePage, deletePage,
 } from '../db/queries';
 import { dashboardPage, editPage } from '../templates/dashboard';
-import { layout } from '../templates/layout';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
@@ -67,12 +66,17 @@ async function handleCreate(
 	}
 
 	// Validation
-	if (!slug || !name) return errorRedirect('Slug and name are required.');
-	if (!SLUG_PATTERN.test(slug)) return errorRedirect('Slug must be lowercase alphanumeric with hyphens, at least 2 characters.');
-	if (RESERVED_SLUGS.has(slug)) return errorRedirect('That slug is reserved.');
+	const errors: Record<string, string> = {};
+	if (!slug || !name) {
+		if (!slug) errors.slug = 'Slug is required.';
+		if (!name) errors.name = 'Name is required.';
+		return errorJson(errors);
+	}
+	if (!SLUG_PATTERN.test(slug)) return errorJson({ slug: 'Lowercase alphanumeric with hyphens, at least 2 characters.' });
+	if (RESERVED_SLUGS.has(slug)) return errorJson({ slug: 'That slug is reserved.' });
 
 	const count = await countUserPages(env.DB, userId);
-	if (count >= MAX_PAGES) return errorRedirect(`You have reached the maximum of ${MAX_PAGES} pages.`);
+	if (count >= MAX_PAGES) return errorJson({ _form: `You have reached the maximum of ${MAX_PAGES} pages.` });
 
 	try {
 		await createPage(env.DB, userId, {
@@ -82,7 +86,7 @@ async function handleCreate(
 		});
 	} catch (e: unknown) {
 		if (e instanceof Error && e.message.includes('UNIQUE')) {
-			return errorRedirect('That slug is already taken.');
+			return errorJson({ slug: 'That slug is already taken.' });
 		}
 		throw e;
 	}
@@ -130,18 +134,8 @@ function redirectDashboard(origin: string): Response {
 	return Response.redirect(`${origin}/dashboard`, 303);
 }
 
-function errorRedirect(message: string): Response {
-	// Simple redirect with error — in a real app we'd use flash messages
-	return new Response(
-		layout('Error', `
-			<section style="text-align: center; padding: 4rem 2rem;">
-				<h1 style="font-size: 1.5rem; margin-bottom: 1rem;">Oops</h1>
-				<p style="color: var(--muted); margin-bottom: 2rem;">${message}</p>
-				<a href="/dashboard" class="btn btn-primary">Back to Dashboard</a>
-			</section>
-		`),
-		{ status: 400, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
-	);
+function errorJson(errors: Record<string, string>): Response {
+	return Response.json({ errors }, { status: 400 });
 }
 
 function html(body: string, status = 200): Response {

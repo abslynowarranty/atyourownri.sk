@@ -86,7 +86,7 @@ function createForm(): string {
 	return `
 	<div class="card" style="margin-top: 2rem;">
 		<h2 style="font-size: 1.3rem;" class="mb-6">New Disclaimer Page</h2>
-		<form method="POST" action="/dashboard/create">
+		<form id="create-form" method="POST" action="/dashboard/create">
 			<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 				<div>
 					<label class="label">Slug</label>
@@ -96,11 +96,13 @@ function createForm(): string {
 						class="input"
 						oninput="this.nextElementSibling.textContent = (this.value || '{slug}') + '.atyourownri.sk'">
 					<span class="text-muted" style="font-size: 0.75rem;">{slug}.atyourownri.sk</span>
+					<span class="field-error" data-for="slug"></span>
 				</div>
 				<div>
 					<label class="label">Name</label>
 					<input name="name" type="text" required placeholder="My Thing"
 						class="input">
+					<span class="field-error" data-for="name"></span>
 				</div>
 			</div>
 
@@ -150,9 +152,11 @@ function createForm(): string {
 				</div>
 			</div>
 
+			<span class="field-error" data-for="_form"></span>
 			<button type="submit" class="btn btn-primary">Create Disclaimer Page</button>
 		</form>
-	</div>`;
+	</div>
+	${formErrorScript('create-form')}`;
 }
 
 export function editPage(user: User, page: Page): string {
@@ -175,7 +179,7 @@ export function editPage(user: User, page: Page): string {
 	<section style="padding: 3rem 2rem;">
 		<div class="container" style="max-width: 700px;">
 			<h1 style="font-size: 1.8rem;" class="mb-6">Edit: ${escapeHtml(page.name)}</h1>
-			<form method="POST" action="/dashboard/${page.id}/edit" class="card">
+			<form id="edit-form" method="POST" action="/dashboard/${page.id}/edit" class="card">
 				<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 					<div>
 						<label class="label">Name</label>
@@ -232,7 +236,63 @@ export function editPage(user: User, page: Page): string {
 					<a href="/dashboard" class="btn btn-ghost">Cancel</a>
 				</div>
 			</form>
+			${formErrorScript('edit-form')}
 		</div>
 	</section>
 	`, { navHtml: authedNav(user) });
+}
+
+// Intercept form submit, post via fetch, flash errors on the relevant fields.
+function formErrorScript(formId: string): string {
+	return `
+	<script>
+	(function() {
+		var form = document.getElementById('${formId}');
+		if (!form) return;
+
+		form.addEventListener('submit', function(e) {
+			e.preventDefault();
+			// Clear previous errors
+			form.querySelectorAll('.field-error').forEach(function(el) { el.textContent = ''; });
+			form.querySelectorAll('.input-error').forEach(function(el) { el.classList.remove('input-error'); });
+
+			fetch(form.action, {
+				method: 'POST',
+				body: new FormData(form),
+				redirect: 'follow',
+			}).then(function(res) {
+				if (res.ok) {
+					window.location.href = '/dashboard';
+					return null;
+				}
+				return res.json();
+			}).then(function(data) {
+				if (!data || !data.errors) return;
+				var errors = data.errors;
+
+				// Form-level error (not tied to a field)
+				if (errors._form) {
+					var slot = form.querySelector('.field-error[data-for="_form"]');
+					if (slot) slot.textContent = errors._form;
+				}
+
+				Object.keys(errors).forEach(function(field) {
+					if (field === '_form') return;
+					var input = form.querySelector('[name="' + field + '"]');
+					if (!input) return;
+					input.classList.add('input-error');
+
+					var slot = form.querySelector('.field-error[data-for="' + field + '"]');
+					if (slot) slot.textContent = errors[field];
+
+					input.addEventListener('input', function handler() {
+						input.classList.remove('input-error');
+						if (slot) slot.textContent = '';
+						input.removeEventListener('input', handler);
+					});
+				});
+			});
+		});
+	})();
+	</script>`;
 }
