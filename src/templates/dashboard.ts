@@ -18,9 +18,9 @@ const SUGGESTED_CLAUSES = [
 
 function authedNav(user: User): string {
 	return `
-		<span style="color: var(--muted); font-size: 0.9rem;">${escapeHtml(user.github_username)}</span>
+		<span class="text-muted text-sm">${escapeHtml(user.github_username)}</span>
 		<a href="/dashboard" class="btn btn-secondary">Dashboard</a>
-		<a href="/logout" style="color: var(--muted); font-size: 0.9rem;">Log out</a>
+		<a href="/logout" class="text-muted text-sm">Log out</a>
 	`;
 }
 
@@ -29,20 +29,20 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number): str
 
 	const pageRows = pages.length > 0
 		? pages.map(p => pageRow(p)).join('')
-		: '<p style="color: var(--muted); text-align: center; padding: 2rem;">No disclaimer pages yet. Create your first one.</p>';
+		: '<p class="text-muted text-center" style="padding: 2rem;">No disclaimer pages yet. Create your first one.</p>';
 
 	return layout('Dashboard', `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
-			<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+			<div class="mb-8" style="display: flex; justify-content: space-between; align-items: center;">
 				<h1 style="font-size: 1.8rem;">Your Pages</h1>
-				<span style="color: var(--muted); font-size: 0.9rem;">${pageCount} / ${MAX_PAGES} used</span>
+				<span class="text-muted text-sm">${pageCount} / ${MAX_PAGES} used</span>
 			</div>
 
 			${pageRows}
 
 			${canCreate ? createForm() : `
-				<div class="card" style="text-align: center; margin-top: 1.5rem; color: var(--muted);">
+				<div class="card text-center text-muted" style="margin-top: 1.5rem;">
 					<p>You've used all ${MAX_PAGES} pages. Choose wisely. Or don't. We're not your parents.</p>
 				</div>
 			`}
@@ -58,18 +58,18 @@ function pageRow(page: Page): string {
 	const url = `https://${slug}.atyourownri.sk`;
 
 	return `
-	<div class="card" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+	<div class="card mb-4" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
 		<div>
 			<strong>${name}</strong>
-			<span style="color: var(--muted); font-size: 0.85rem; margin-left: 0.5rem;">${tone}</span>
+			<span class="text-muted text-xs" style="margin-left: 0.5rem;">${tone}</span>
 			<br>
-			<a href="${url}" style="font-size: 0.85rem;">${slug}.atyourownri.sk</a>
+			<a href="${url}" class="text-xs">${slug}.atyourownri.sk</a>
 		</div>
 		<div style="display: flex; gap: 0.5rem;">
-			<a href="/dashboard/${page.id}/edit" class="btn btn-ghost" style="font-size: 0.8rem;">Edit</a>
+			<a href="/dashboard/${page.id}/edit" class="btn btn-ghost text-xxs">Edit</a>
 			<form method="POST" action="/dashboard/${page.id}/delete" style="display: inline;"
 				onsubmit="return confirm('Delete this disclaimer page?')">
-				<button type="submit" class="btn btn-ghost" style="font-size: 0.8rem; color: var(--accent);">Delete</button>
+				<button type="submit" class="btn btn-ghost text-xxs text-accent">Delete</button>
 			</form>
 		</div>
 	</div>`;
@@ -78,67 +78,66 @@ function pageRow(page: Page): string {
 function createForm(): string {
 	const clauseCheckboxes = SUGGESTED_CLAUSES
 		.map(c => `
-			<label style="display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 1rem; margin-bottom: 0.5rem; font-size: 0.9rem;">
+			<label class="clause-option">
 				<input type="checkbox" name="clauses" value="${escapeHtml(c)}"> ${escapeHtml(c)}
 			</label>`)
 		.join('');
 
 	return `
 	<div class="card" style="margin-top: 2rem;">
-		<h2 style="font-size: 1.3rem; margin-bottom: 1.5rem;">New Disclaimer Page</h2>
+		<h2 style="font-size: 1.3rem;" class="mb-6">New Disclaimer Page</h2>
 		<form method="POST" action="/dashboard/create">
-			<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+			<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 				<div>
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Slug</label>
+					<label class="label">Slug</label>
 					<input name="slug" type="text" required placeholder="my-thing"
 						pattern="[a-z0-9][a-z0-9-]*[a-z0-9]"
 						title="Lowercase letters, numbers, and hyphens"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
-					<span style="font-size: 0.75rem; color: var(--muted);">{slug}.atyourownri.sk</span>
+						class="input">
+					<span class="text-muted" style="font-size: 0.75rem;">{slug}.atyourownri.sk</span>
 				</div>
 				<div>
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Name</label>
+					<label class="label">Name</label>
 					<input name="name" type="text" required placeholder="My Thing"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						class="input">
 				</div>
 			</div>
 
-			<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+			<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 				<div>
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Tone</label>
-					<select name="tone"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+					<label class="label">Tone</label>
+					<select name="tone" class="input">
 						<option value="deadpan">Deadpan</option>
 						<option value="legalese">Legalese</option>
 					</select>
 				</div>
 				<div>
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+					<label class="label">
 						Action verb
 					</label>
 					<input name="verb" type="text" value="use" placeholder="use / read / consume / deploy"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						class="input">
 				</div>
 			</div>
 
-			<div style="margin-bottom: 1rem;">
-				<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
-					Tagline <span style="color: var(--muted); font-weight: 400;">(optional)</span>
+			<div class="mb-4">
+				<label class="label">
+					Tagline <span class="text-muted" style="font-weight: 400;">(optional)</span>
 				</label>
 				<input name="tagline" type="text" placeholder="A short description of your thing"
-					style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+					class="input">
 			</div>
 
-			<div style="margin-bottom: 1rem;">
-				<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
-					URL <span style="color: var(--muted); font-weight: 400;">(optional, links back to your thing)</span>
+			<div class="mb-4">
+				<label class="label">
+					URL <span class="text-muted" style="font-weight: 400;">(optional, links back to your thing)</span>
 				</label>
 				<input name="url" type="url" placeholder="https://..."
-					style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+					class="input">
 			</div>
 
-			<div style="margin-bottom: 1.5rem;">
-				<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">
+			<div class="mb-6">
+				<label class="label" style="margin-bottom: 0.5rem;">
 					Risk clauses
 				</label>
 				<div style="display: flex; flex-wrap: wrap;">
@@ -146,7 +145,7 @@ function createForm(): string {
 				</div>
 				<div style="margin-top: 0.5rem;">
 					<input name="custom_clause" type="text" placeholder="Add a custom clause"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						class="input">
 				</div>
 			</div>
 
@@ -162,7 +161,7 @@ export function editPage(user: User, page: Page): string {
 		.map(c => {
 			const checked = clauses.includes(c) ? 'checked' : '';
 			return `
-			<label style="display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 1rem; margin-bottom: 0.5rem; font-size: 0.9rem;">
+			<label class="clause-option">
 				<input type="checkbox" name="clauses" value="${escapeHtml(c)}" ${checked}> ${escapeHtml(c)}
 			</label>`;
 		})
@@ -174,48 +173,47 @@ export function editPage(user: User, page: Page): string {
 	return layout(`Edit ${page.name}`, `
 	<section style="padding: 3rem 2rem;">
 		<div class="container" style="max-width: 700px;">
-			<h1 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Edit: ${escapeHtml(page.name)}</h1>
+			<h1 style="font-size: 1.8rem;" class="mb-6">Edit: ${escapeHtml(page.name)}</h1>
 			<form method="POST" action="/dashboard/${page.id}/edit" class="card">
-				<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+				<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 					<div>
-						<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Name</label>
+						<label class="label">Name</label>
 						<input name="name" type="text" required value="${escapeHtml(page.name)}"
-							style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+							class="input">
 					</div>
 					<div>
-						<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">Tone</label>
-						<select name="tone"
-							style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						<label class="label">Tone</label>
+						<select name="tone" class="input">
 							<option value="deadpan" ${page.tone === 'deadpan' ? 'selected' : ''}>Deadpan</option>
 							<option value="legalese" ${page.tone === 'legalese' ? 'selected' : ''}>Legalese</option>
 						</select>
 					</div>
 				</div>
 
-				<div style="margin-bottom: 1rem;">
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+				<div class="mb-4">
+					<label class="label">
 						Action verb
 					</label>
 					<input name="verb" type="text" value="${escapeHtml(page.verb)}"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						class="input">
 				</div>
 
-				<div style="margin-bottom: 1rem;">
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">
+				<div class="mb-4">
+					<label class="label">
 						Tagline
 					</label>
 					<input name="tagline" type="text" value="${escapeHtml(page.tagline ?? '')}"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						class="input">
 				</div>
 
-				<div style="margin-bottom: 1rem;">
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem;">URL</label>
+				<div class="mb-4">
+					<label class="label">URL</label>
 					<input name="url" type="url" value="${escapeHtml(page.url ?? '')}"
-						style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+						class="input">
 				</div>
 
-				<div style="margin-bottom: 1.5rem;">
-					<label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem;">
+				<div class="mb-6">
+					<label class="label" style="margin-bottom: 0.5rem;">
 						Risk clauses
 					</label>
 					<div style="display: flex; flex-wrap: wrap;">
@@ -224,7 +222,7 @@ export function editPage(user: User, page: Page): string {
 					<div style="margin-top: 0.5rem;">
 						<input name="custom_clause" type="text" placeholder="Add a custom clause"
 							value="${escapeHtml(customClauses.join(', '))}"
-							style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: var(--radius); font-size: 0.9rem;">
+							class="input">
 					</div>
 				</div>
 
