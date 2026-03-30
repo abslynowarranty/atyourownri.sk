@@ -195,9 +195,11 @@ export function editPage(user: User, page: Page): string {
 
 	return layout(`Edit ${page.name}`, `
 	<section style="padding: 3rem 2rem;">
-		<div class="container" style="max-width: 700px;">
+		<div class="container">
 			<h1 style="font-size: 1.8rem;" class="mb-6">Edit: ${escapeHtml(page.name)}</h1>
-			<form id="edit-form" method="POST" action="/dashboard/${page.id}/edit" class="card">
+			<div class="form-preview">
+				<div>
+					<form id="edit-form" method="POST" action="/dashboard/${page.id}/edit" class="card">
 				<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 					<div>
 						<label class="label">Name</label>
@@ -254,9 +256,15 @@ export function editPage(user: User, page: Page): string {
 					<a href="/dashboard" class="btn btn-ghost">Cancel</a>
 				</div>
 			</form>
-			${formErrorScript('edit-form')}
+					${formErrorScript('edit-form')}
+				</div>
+				<div class="preview-column">
+					<iframe class="preview-frame" id="edit-preview" sandbox="allow-same-origin"></iframe>
+				</div>
+			</div>
 		</div>
 	</section>
+	${previewScript('edit-form', 'edit-preview')}
 	`, { navHtml: authedNav(user) });
 }
 
