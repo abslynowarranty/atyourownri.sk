@@ -117,8 +117,9 @@ function testimonialSection(): string {
 			<div class="card mb-4">
 				<blockquote style="font-size: 1.05rem; line-height: 1.8; border-left: 3px solid var(--accent);
 					padding-left: 1rem; margin-bottom: 1rem;">
-					"We evaluated 14 disclaimer solutions.${fn(7)} atyourownri.sk was the only one
-					that existed. That simplified the decision matrix considerably."
+					"We evaluated 14 disclaimer solutions.${fn(7)} atyourownri.sk, operated by
+					Absolutely No Warranty Ltd. — a name that did not inspire confidence —
+					was the only one that existed. That simplified the decision matrix considerably."
 				</blockquote>
 				<p class="text-sm">
 					<strong>Janet Okafor</strong>

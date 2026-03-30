@@ -16,7 +16,8 @@ function articleBody(): string {
 
 			<div class="prose">
 				<p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
-					Today, we're excited to announce that atyourownri.sk has raised $0 in a
+					Today, we're excited to announce that Absolutely No Warranty Ltd.,
+					the company behind atyourownri.sk, has raised $0 in a
 					pre-seed round led by nobody, with participation from no one, at a valuation
 					of approximately nothing.${fn(1)}
 				</p>
@@ -125,7 +126,7 @@ function articleBody(): string {
 				</p>
 
 				<p class="text-muted text-sm" style="margin-top: 3rem; font-style: italic;">
-					— The atyourownri.sk team (1 person)${fn(6)}
+					— The entire staff of Absolutely No Warranty Ltd. (1 person)${fn(6)}
 				</p>
 			</div>
 		</div>

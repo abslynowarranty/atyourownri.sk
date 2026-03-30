@@ -44,7 +44,7 @@ const incidents: Incident[] = [
 		title: 'Legalese tone briefly produced a legally binding document',
 		status: 'resolved',
 		duration: '12 minutes',
-		body: 'Due to an upstream dependency update, the Legalese template generator accidentally output a valid limitation of liability clause recognized under Delaware corporate law. The clause was quarantined and replaced with the phrase "WHEREAS vibes." Our legal team (which does not exist) has been consulted.',
+		body: 'Due to an upstream dependency update, the Legalese template generator accidentally output a valid limitation of liability clause recognized under Delaware corporate law. The clause was quarantined and replaced with the phrase "WHEREAS vibes." The legal department of Absolutely No Warranty Ltd. (which does not exist) has been consulted.',
 	},
 	{
 		date: 'December 3, 2025',
@@ -58,7 +58,7 @@ const incidents: Incident[] = [
 		title: 'Global outage: All disclaimers replaced with "lol"',
 		status: 'resolved',
 		duration: '2 minutes',
-		body: 'A deployment error caused every disclaimer page to render only the text "lol." While some users reported this was the most accurate disclaimer they had ever read, it did not meet our quality standards. Service was restored to full inaccuracy within 2 minutes.',
+		body: 'A deployment error caused every disclaimer page to render only the text "lol." While some users reported this was the most accurate disclaimer they had ever read, it did not meet the quality standards of Absolutely No Warranty Ltd. — standards which, admittedly, we are defining in real time. Service was restored to full inaccuracy within 2 minutes.',
 	},
 ];
 

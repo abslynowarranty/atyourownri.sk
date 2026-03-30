@@ -73,6 +73,7 @@ export function termsPage(): string {
 export function privacyPage(): string {
 	return legalPage('Privacy Policy', 'just now, probably', `
 		<h3>1. Information We Collect</h3>
+		<p>Absolutely No Warranty Ltd. ("we," "us," "the Company," "that one website") operates atyourownri.sk. This Privacy Policy describes how we handle your information. "Handle" is a strong word. "Briefly touch and then leave alone" is more accurate.</p>
 		<p>When you sign in with GitHub, we receive your GitHub user ID and username. We store these so we know which disclaimer pages belong to you. We did not design a more elaborate data collection scheme because we could not think of a reason to, and also because building forms is tedious.</p>
 
 		<h3>2. Information We Don't Collect</h3>
@@ -118,7 +119,7 @@ export function privacyPage(): string {
 export function cookiePage(): string {
 	return legalPage('Cookie Policy', 'reluctantly', `
 		<h3>Overview</h3>
-		<p>This Cookie Policy explains how atyourownri.sk ("we," "us," "our") uses cookies. We use one cookie. This policy could have been one sentence, but convention demands more, and we are nothing if not conventional.</p>
+		<p>This Cookie Policy explains how Absolutely No Warranty Ltd., operating as atyourownri.sk ("we," "us," "our," "the cookie people"), uses cookies. We use one cookie. This policy could have been one sentence, but convention demands more, and we are nothing if not conventional.</p>
 
 		<h3>What Are Cookies</h3>
 		<p>Cookies are small text files stored on your device by your web browser. They are used by websites for a variety of purposes, including keeping you logged in, tracking your behavior across the internet, building detailed advertising profiles about you, and slowly eroding your sense of online privacy. We use them for the first purpose only.</p>
