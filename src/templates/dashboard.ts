@@ -100,7 +100,12 @@ export function editPage(user: User, page: Page): string {
 	return layout(`Edit ${page.name}`, `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
-			<h1 style="font-size: 1.8rem;" class="mb-6">Edit: ${escapeHtml(page.name)}</h1>
+			<div style="display: flex; justify-content: space-between; align-items: center;" class="mb-6">
+				<h1 style="font-size: 1.8rem;">Edit: ${escapeHtml(page.name)}</h1>
+				<a href="https://${escapeHtml(page.slug)}.atyourownri.sk" class="btn btn-ghost text-xs" target="_blank">
+					Open Page &rarr;
+				</a>
+			</div>
 			<div class="form-preview">
 				<div>
 					${pageForm('edit-form', `/dashboard/${page.id}/edit`, page)}
