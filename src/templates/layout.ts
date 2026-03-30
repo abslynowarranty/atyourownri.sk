@@ -91,7 +91,7 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 		<a href="/" class="logo">atyourownri.sk</a>
 		<div class="nav-links">
 			<a href="/#pricing">Pricing</a>
-			<a href="/#faq">F.A.Q.</a>
+			<a href="/#faq">FAQ.</a>
 			${options?.navHtml ?? '<a href="/login" class="btn btn-primary">Sign in with GitHub</a>'}
 		</div>
 	</nav>
