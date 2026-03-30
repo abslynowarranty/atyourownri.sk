@@ -1,0 +1,35 @@
+import { Env } from '../env';
+import { getPageBySlug } from '../db/queries';
+import { deadpanDisclaimer } from '../templates/deadpan';
+import { legaleseDisclaimer } from '../templates/legalese';
+import { layout } from '../templates/layout';
+
+export async function handleDisclaimer(_request: Request, env: Env, slug: string): Promise<Response> {
+	const page = await getPageBySlug(env.DB, slug);
+
+	if (!page) {
+		return new Response(
+			layout('Not Found', `
+				<section style="text-align: center; padding: 6rem 2rem;">
+					<h1 style="font-size: 4rem; font-weight: 800;">404</h1>
+					<p style="color: var(--muted); font-size: 1.1rem; margin-top: 0.5rem;">
+						No disclaimer exists for <strong>${slug}</strong>.<br>
+						Which is ironic, because everything should come with one.
+					</p>
+					<a href="https://atyourownri.sk" class="btn btn-primary" style="margin-top: 2rem;">
+						Create One
+					</a>
+				</section>
+			`),
+			{ status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+		);
+	}
+
+	const html = page.tone === 'legalese'
+		? legaleseDisclaimer(page)
+		: deadpanDisclaimer(page);
+
+	return new Response(html, {
+		headers: { 'Content-Type': 'text/html; charset=utf-8' },
+	});
+}
