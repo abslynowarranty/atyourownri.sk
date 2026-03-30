@@ -1,6 +1,8 @@
 import { layout, escapeHtml } from './layout';
 
-export function heroSection(): string {
+const fn = (n: number) => `<sup><a href="#fn${n}" style="color: var(--muted); text-decoration: none; font-size: 0.7em;">${n}</a></sup>`;
+
+function heroSection(): string {
 	return `
 	<section style="text-align: center; padding: 6rem 2rem 4rem;">
 		<h1 style="font-size: 3rem; font-weight: 800; margin-bottom: 0.5rem;">
@@ -10,15 +12,12 @@ export function heroSection(): string {
 			<em>Disclaimer pages for things that probably don't need them. This is satire. Obviously.</em>
 		</p>
 		<a href="/login" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">
-			Get Started &mdash; It's Free*
+			Get Started &mdash; It's Free${fn(1)}
 		</a>
-		<p style="color: var(--muted); font-size: 0.75rem; margin-top: 0.5rem;">
-			*and always will be, because we can't figure out how to charge you
-		</p>
 	</section>`;
 }
 
-export function howItWorksSection(): string {
+function howItWorksSection(): string {
 	return `
 	<section style="padding: 3rem 2rem; text-align: center;">
 		<div class="container">
@@ -27,7 +26,7 @@ export function howItWorksSection(): string {
 				<div class="card">
 					<div style="font-size: 2rem; margin-bottom: 0.5rem;">1.</div>
 					<h3>Sign in</h3>
-					<p style="color: var(--muted); font-size: 0.9rem;">With GitHub, because every SaaS needs OAuth.</p>
+					<p style="color: var(--muted); font-size: 0.9rem;">With GitHub, because every SaaS needs OAuth.${fn(2)}</p>
 				</div>
 				<div class="card">
 					<div style="font-size: 2rem; margin-bottom: 0.5rem;">2.</div>
@@ -38,7 +37,7 @@ export function howItWorksSection(): string {
 					<div style="font-size: 2rem; margin-bottom: 0.5rem;">3.</div>
 					<h3>Share it</h3>
 					<p style="color: var(--muted); font-size: 0.9rem;">
-						Link to your disclaimer page. Nobody will read it. That's the point.
+						Link to your disclaimer page. Nobody will read it.${fn(3)} That's the point.
 					</p>
 				</div>
 			</div>
@@ -51,13 +50,18 @@ function pricingSection(): string {
 	<section style="padding: 4rem 2rem; text-align: center;" id="pricing">
 		<div class="container">
 			<h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Pricing</h2>
-			<p style="color: var(--muted); margin-bottom: 2rem;">Simple, transparent, and largely fictional.</p>
+			<p style="color: var(--muted); margin-bottom: 2rem;">Simple, transparent, and largely fictional.${fn(4)}</p>
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
 				${pricingCard(
 					'Free',
 					'$0',
 					'forever',
-					['5 disclaimer pages', 'Both tones (deadpan & legalese)', 'Custom clauses', 'Unlimited visitors'],
+					[
+						'5 disclaimer pages',
+						'Both tones (deadpan &amp; legalese)',
+						'Custom clauses',
+						`Unlimited visitors${fn(5)}`,
+					],
 					'<a href="/login" class="btn btn-primary" style="width: 100%;">Get Started</a>'
 				)}
 				${pricingCard(
@@ -66,9 +70,9 @@ function pricingSection(): string {
 					'/mo',
 					[
 						'Everything in Free',
-						'Unlimited pages',
-						'Priority disclaimer rendering',
-						'Custom CSS (coming never)',
+						`Unlimited pages${fn(6)}`,
+						`Priority disclaimer rendering${fn(7)}`,
+						`Custom CSS${fn(8)}`,
 					],
 					'<span class="btn btn-disabled" style="width: 100%; display: block; text-align: center;">Coming Eventually&trade;</span>'
 				)}
@@ -78,10 +82,10 @@ function pricingSection(): string {
 					'',
 					[
 						'Everything in Pro',
-						'Dedicated disclaimer engineer',
-						'SLA (Satire Level Agreement)',
-						'SOC 2 (Satire of Compliance)',
-						'24/7 support (we will think about your problem)',
+						`Dedicated disclaimer engineer${fn(9)}`,
+						`SLA${fn(10)}`,
+						`SOC 2${fn(11)}`,
+						`24/7 support${fn(12)}`,
 					],
 					'<a href="mailto:no@atyourownri.sk" class="btn btn-ghost" style="width: 100%;">Contact Sales</a>'
 				)}
@@ -91,7 +95,8 @@ function pricingSection(): string {
 }
 
 function pricingCard(name: string, price: string, period: string, features: string[], button: string): string {
-	const featureList = features.map(f => `<li style="padding: 0.3rem 0;">${escapeHtml(f)}</li>`).join('');
+	// Features may contain footnote HTML, so no escaping
+	const featureList = features.map(f => `<li style="padding: 0.3rem 0;">${f}</li>`).join('');
 	return `
 	<div class="card" style="text-align: left;">
 		<h3 style="font-size: 1.2rem; margin-bottom: 0.5rem;">${escapeHtml(name)}</h3>
@@ -136,6 +141,39 @@ function faqSection(): string {
 				Fundamentally Ambiguous Quantifications
 			</p>
 			${items}
+		</div>
+	</section>`;
+}
+
+function footnotesSection(): string {
+	const notes: [number, string][] = [
+		[1, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
+		[2, 'We are not affiliated with, endorsed by, or even acknowledged by GitHub, Inc. They do not know we exist, and we intend to keep it that way. The use of GitHub OAuth does not imply a partnership, sponsorship, or any form of relationship beyond "we read their docs."'],
+		[3, 'Based on internal projections. Actual readership of disclaimer pages across the internet is estimated at 0.003%, which is lower than the percentage of people who read software license agreements, which is itself lower than the percentage of people who read terms of service, which is itself lower than the percentage of people who read footnotes like this one. You are statistically remarkable.'],
+		[4, '"Largely fictional" should not be interpreted as "entirely fictional." The Free tier is real. The prices listed for other tiers are real numbers that we made up. The distinction is important to no one.'],
+		[5, '"Unlimited" is limited by the physical constraints of the observable universe, the capacity of Cloudflare\'s global network, and the number of people who would voluntarily visit a disclaimer page. In practice, the latter is the binding constraint.'],
+		[6, 'The Pro tier does not exist. The "unlimited pages" feature therefore also does not exist. We are describing a hypothetical capability of a hypothetical product at a hypothetical price point. This is, in retrospect, how most SaaS pricing pages work.'],
+		[7, '"Priority disclaimer rendering" means your disclaimer page would be rendered with the same priority as every other disclaimer page, but we would feel better about it.'],
+		[8, 'Custom CSS support is not currently in development, not on our roadmap, not in our backlog, and not in our thoughts. If this changes, we will update this footnote. Do not check back.'],
+		[9, 'A "dedicated disclaimer engineer" is a person (hypothetical) whose full-time job is writing disclaimers for your things. We have not hired this person. We have not posted the job listing. We have not written the job description. We have not created the role. The org chart does not exist. The org does not exist.'],
+		[10, 'SLA stands for "Satire Level Agreement." Under this agreement, we guarantee a minimum satire uptime of 99.9%. In the event of a satire outage — defined as a period during which our content is accidentally helpful or sincere — affected customers will receive a formal written apology and a 0% credit on their next invoice of $0.00.'],
+		[11, 'SOC 2 stands for "Satire of Compliance, Second Edition." Our SOC 2 report is available upon request and consists of a single page that reads "We tried." The auditor was a rubber duck. The rubber duck found no issues.'],
+		[12, '"24/7 support" means that at any hour of the day, on any day of the week, we will think about your problem. We will not necessarily do anything about it. But we will think about it. Sincerely. With furrowed brows. A response is not guaranteed, implied, or particularly likely. Average response time: heat death of the universe, plus or minus.'],
+	];
+
+	const items = notes
+		.map(([n, text]) =>
+			`<p id="fn${n}" style="margin-bottom: 0.6rem; text-indent: -1.2rem; padding-left: 1.2rem;"><sup>${n}</sup> ${text}</p>`
+		)
+		.join('\n\t\t\t');
+
+	return `
+	<section style="padding: 3rem 2rem; border-top: 1px solid var(--border);">
+		<div class="container" style="max-width: 700px;">
+			<div style="font-size: 0.7rem; color: #a8a29e; line-height: 1.5;">
+			${items}
+			<p style="margin-top: 1rem;">All rights reserved. No rights exercised. Some rights imagined. Product may contain traces of irony. Void where prohibited, which is hopefully nowhere because we really don't want to deal with that. By reading this footnote section in its entirety, you have agreed to nothing, gained nothing, and lost approximately 90 seconds you will never get back. We are sorry. We are not sorry. Both of these statements are true simultaneously, in a manner consistent with our SOC 2${fn(11)} certification.</p>
+			</div>
 		</div>
 	</section>`;
 }
@@ -209,5 +247,6 @@ export function landingPage(): string {
 		${howItWorksSection()}
 		${pricingSection()}
 		${faqSection()}
+		${footnotesSection()}
 	`);
 }
