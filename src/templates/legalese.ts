@@ -1,7 +1,7 @@
 import { escapeHtml } from './layout';
 import { Page, parseClauses } from '../db/queries';
 
-// Legalese tone: over-the-top fake legal document
+// Legalese tone: looks like a real SaaS terms page, reads like nonsense
 export function legaleseDisclaimer(page: Page): string {
 	const name = escapeHtml(page.name);
 	const verb = escapeHtml(page.verb);
@@ -18,121 +18,133 @@ export function legaleseDisclaimer(page: Page): string {
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>${name} — DISCLAIMER AND GENERAL WAIVER</title>
+	<title>${name} — Disclaimer</title>
 	<style>
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		body {
-			font-family: "Times New Roman", "Garamond", serif;
-			background: #fffef7;
-			color: #1a1a1a;
-			line-height: 1.8;
-			padding: 3rem 2rem;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+			background: #fafaf9;
+			color: #292524;
+			line-height: 1.7;
+			padding: 4rem 2rem;
 		}
 		.document {
-			max-width: 700px;
+			max-width: 680px;
 			margin: 0 auto;
-			border: 2px solid #1a1a1a;
-			padding: 3rem;
 		}
 		h1 {
-			font-size: 1.1rem;
-			text-align: center;
-			text-transform: uppercase;
-			letter-spacing: 0.15em;
+			font-size: 1.5rem;
+			font-weight: 700;
+			margin-bottom: 0.5rem;
+		}
+		.subtitle {
+			color: #78716c;
+			font-size: 0.9rem;
+			margin-bottom: 2.5rem;
+			padding-bottom: 1.5rem;
+			border-bottom: 1px solid #e7e5e4;
+		}
+		.section {
 			margin-bottom: 2rem;
-			line-height: 1.6;
 		}
-		.whereas { margin-bottom: 1rem; text-indent: 2rem; }
-		.whereas strong { font-variant: small-caps; }
-		.section { margin-top: 1.5rem; }
-		.signature {
-			margin-top: 3rem;
-			padding-top: 1rem;
-			border-top: 1px solid #1a1a1a;
-			font-style: italic;
-			color: #666;
-			text-align: right;
-		}
-		.footer {
-			margin-top: 2rem;
-			text-align: center;
+		.section-title {
 			font-size: 0.8rem;
-			color: #999;
-			font-family: -apple-system, sans-serif;
+			font-weight: 600;
+			text-transform: uppercase;
+			letter-spacing: 0.06em;
+			color: #78716c;
+			margin-bottom: 0.75rem;
 		}
-		.footer a { color: #999; }
-		.footer a:hover { color: #666; }
+		.section p {
+			margin-bottom: 0.75rem;
+			font-size: 0.95rem;
+			color: #44403c;
+		}
+		.proceed {
+			display: inline-block;
+			margin-top: 1rem;
+			padding: 0.6rem 1.5rem;
+			background: #292524;
+			color: #fff;
+			border-radius: 6px;
+			text-decoration: none;
+			font-size: 0.9rem;
+			font-weight: 500;
+		}
+		.proceed:hover { background: #1c1917; }
+		.footer {
+			margin-top: 3rem;
+			padding-top: 1.5rem;
+			border-top: 1px solid #e7e5e4;
+			font-size: 0.8rem;
+			color: #a8a29e;
+		}
+		.footer a { color: #a8a29e; text-decoration: underline; }
+		.footer a:hover { color: #78716c; }
 	</style>
 </head>
 <body>
 	<div class="document">
-		<h1>
-			Disclaimer and General Waiver<br>
-			of All Known and Unknown Liabilities<br>
-			Pertaining to the Entity Hereinafter<br>
-			Referred to as &ldquo;${name}&rdquo;
-		</h1>
-
-		${tagline ? `<p style="text-align: center; font-style: italic; margin-bottom: 2rem;">&ldquo;${tagline}&rdquo;</p>` : ''}
-
-		<p class="whereas">
-			<strong>Whereas</strong> the User (&ldquo;You&rdquo;, &ldquo;Your Person&rdquo;,
-			&ldquo;The Unfortunate Party&rdquo;) has elected, of their own volition and without
-			duress (probably), to ${verb} the entity known as <strong>&ldquo;${name}&rdquo;</strong>;
-		</p>
-
-		<p class="whereas">
-			<strong>Whereas</strong> ${name} makes no warranties, express, implied, imagined,
-			hallucinated, or retroactively invented;
-		</p>
-
-		<p class="whereas">
-			<strong>Whereas</strong> the concept of &ldquo;fitness for a particular purpose&rdquo;
-			presupposes that ${name} has a purpose, which remains unverified;
+		<h1>Disclaimer &mdash; ${name}</h1>
+		<p class="subtitle">
+			${tagline ?? `General waiver of all known and unknown liabilities pertaining to ${name}.`}
 		</p>
 
 		<div class="section">
+			<p class="section-title">1. Acceptance of Terms</p>
 			<p>
-				<strong>Now Therefore</strong>, be it known to all parties, witnesses, and anyone who
-				accidentally clicked this link, that You hereby assume all risk associated with ${name},
-				including but not limited to: <em>${riskList}</em> damages.
+				By electing to ${verb} <strong>${name}</strong>, You (&ldquo;the User&rdquo;,
+				&ldquo;Your Person&rdquo;, &ldquo;the Unfortunate Party&rdquo;) acknowledge
+				that You have done so of Your own volition and without duress (probably).
 			</p>
 		</div>
 
 		<div class="section">
+			<p class="section-title">2. No Warranties</p>
 			<p>
-				<strong>Furthermore</strong>, You agree that any negative outcomes arising from your
-				decision to ${verb} ${name} are entirely your own fault, and that no amount of
-				complaining, tweeting, posting, or filing of grievances shall alter this fact.
+				${name} is provided &ldquo;as is&rdquo; and &ldquo;as available&rdquo;, which is to say:
+				no warranties, express, implied, imagined, hallucinated, or retroactively invented.
+				The concept of &ldquo;fitness for a particular purpose&rdquo; presupposes that ${name}
+				has a purpose, which remains unverified.
 			</p>
 		</div>
 
 		<div class="section">
+			<p class="section-title">3. Assumption of Risk</p>
 			<p>
-				<strong>In Witness Whereof</strong>, this disclaimer has been generated automatically
-				by a computer program, which is itself provided at your own risk.
+				You hereby assume all risk associated with ${name}, including but not limited to:
+				<em>${riskList}</em> damages. This list is non-exhaustive. The universe is creative.
+			</p>
+		</div>
+
+		<div class="section">
+			<p class="section-title">4. Limitation of Remedies</p>
+			<p>
+				Any negative outcomes arising from Your decision to ${verb} ${name} are entirely
+				Your own fault. No amount of complaining, tweeting, posting, or filing of grievances
+				shall alter this fact.
+			</p>
+		</div>
+
+		<div class="section">
+			<p class="section-title">5. Governing Law</p>
+			<p>
+				This disclaimer is governed by the laws of nowhere in particular. Disputes shall be
+				resolved by a coin flip, the outcome of which is also provided at Your own risk.
 			</p>
 		</div>
 
 		${url ? `
-		<div class="section" style="text-align: center; margin-top: 2rem;">
-			<p>
-				If, having read the foregoing, You still wish to proceed:<br>
-				<a href="${escapeHtml(url)}" style="color: #1a1a1a; font-weight: bold;">
-					${verb} ${name} &rarr;
-				</a>
-			</p>
+		<div class="section" style="text-align: center; padding: 1rem 0;">
+			<p style="color: #78716c;">If, having read the foregoing, You still wish to proceed:</p>
+			<a href="${escapeHtml(url)}" class="proceed">${verb} ${name} &rarr;</a>
 		</div>` : ''}
 
-		<div class="signature">
-			Signed,<br>
-			Nobody. That's the whole point.
+		<div class="footer">
+			This disclaimer was generated automatically by a computer program, which is itself
+			provided at your own risk.
+			&mdash; <a href="https://atyourownri.sk">atyourownri.sk</a>
 		</div>
-	</div>
-
-	<div class="footer">
-		Generated by <a href="https://atyourownri.sk">atyourownri.sk</a> &mdash;
-		at your own risk as a service
 	</div>
 </body>
 </html>`;
