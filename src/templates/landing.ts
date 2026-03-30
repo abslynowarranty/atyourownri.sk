@@ -36,7 +36,7 @@ function heroSection(): string {
 			Use atyourownri.sk at your own risk. <em>This is satire. Obviously.</em>
 		</p>
 		<div class="flex-center" style="gap: 1rem;">
-			<a href="/login" class="btn btn-primary btn-lg">
+			<a href="/dashboard" class="btn btn-primary btn-lg">
 				Get Started &mdash; It's Free<sup style="font-size: 0.6em;">2</sup>
 			</a>
 			<a href="/pricing" class="btn btn-ghost btn-lg">

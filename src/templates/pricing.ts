@@ -71,7 +71,7 @@ function tiersSection(): string {
 						`1,000 visitors/mo${fn(2)}`,
 						`Community support${fn(3)}`,
 					],
-					'<a href="/login" class="btn btn-primary btn-block">Get Started</a>'
+					'<a href="/dashboard" class="btn btn-primary btn-block">Get Started</a>'
 				)}
 				${pricingCard(
 					'Pro',
@@ -228,7 +228,7 @@ function ctaSection(): string {
 				That's fine. We weren't either. But it's free, it takes 30 seconds,
 				and you'll have a disclaimer page before you finish reading this sentence.
 			</p>
-			<a href="/login" class="btn btn-primary btn-lg">
+			<a href="/dashboard" class="btn btn-primary btn-lg">
 				Get Started for Free
 			</a>
 			<p class="text-muted" style="font-size: 0.75rem; margin-top: 0.5rem;">
