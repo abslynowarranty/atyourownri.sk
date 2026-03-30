@@ -31,23 +31,42 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number): str
 		? pages.map(p => pageRow(p)).join('')
 		: '<p class="text-muted text-center" style="padding: 2rem;">No disclaimer pages yet. Create your first one.</p>';
 
+	const createTab = canCreate
+		? `<button class="tab" data-tab="create">Create New</button>`
+		: '';
+
+	const createPanel = canCreate ? `
+		<div class="tab-panel" id="tab-create">
+			<div class="form-preview">
+				<div>
+					${createForm()}
+				</div>
+				<div class="preview-column">
+					<iframe class="preview-frame" id="create-preview" sandbox="allow-same-origin"></iframe>
+				</div>
+			</div>
+		</div>` : '';
+
 	return layout('Dashboard', `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
-			<div class="mb-8" style="display: flex; justify-content: space-between; align-items: center;">
-				<h1 style="font-size: 1.8rem;">Your Pages</h1>
-				<span class="text-muted text-sm">${pageCount} / ${MAX_PAGES} used</span>
+			<div class="tabs">
+				<button class="tab active" data-tab="pages">Your Pages</button>
+				${createTab}
 			</div>
 
-			${pageRows}
-
-			${canCreate ? createForm() : `
-				<div class="card text-center text-muted" style="margin-top: 1.5rem;">
-					<p>You've used all ${MAX_PAGES} pages. Choose wisely. Or don't. We're not your parents.</p>
+			<div class="tab-panel active" id="tab-pages">
+				<div class="mb-4" style="display: flex; justify-content: flex-end;">
+					<span class="text-muted text-sm">${pageCount} / ${MAX_PAGES} used</span>
 				</div>
-			`}
+				${pageRows}
+			</div>
+
+			${createPanel}
 		</div>
 	</section>
+	${tabScript()}
+	${canCreate ? previewScript('create-form', 'create-preview') : ''}
 	`, { navHtml: authedNav(user) });
 }
 
@@ -84,8 +103,7 @@ function createForm(): string {
 		.join('');
 
 	return `
-	<div class="card" style="margin-top: 2rem;">
-		<h2 style="font-size: 1.3rem;" class="mb-6">New Disclaimer Page</h2>
+	<div class="card">
 		<form id="create-form" method="POST" action="/dashboard/create">
 			<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 				<div>
@@ -293,6 +311,54 @@ function formErrorScript(formId: string): string {
 				});
 			});
 		});
+	})();
+	</script>`;
+}
+
+function tabScript(): string {
+	return `
+	<script>
+	(function() {
+		var tabs = document.querySelectorAll('.tab');
+		var panels = document.querySelectorAll('.tab-panel');
+		tabs.forEach(function(btn) {
+			btn.addEventListener('click', function() {
+				tabs.forEach(function(t) { t.classList.remove('active'); });
+				panels.forEach(function(p) { p.classList.remove('active'); });
+				btn.classList.add('active');
+				var panel = document.getElementById('tab-' + btn.dataset.tab);
+				if (panel) panel.classList.add('active');
+			});
+		});
+	})();
+	</script>`;
+}
+
+function previewScript(formId: string, iframeId: string): string {
+	return `
+	<script>
+	(function() {
+		var form = document.getElementById('${formId}');
+		var iframe = document.getElementById('${iframeId}');
+		if (!form || !iframe) return;
+
+		var timer;
+		function update() {
+			fetch('/dashboard/preview', { method: 'POST', body: new FormData(form) })
+				.then(function(res) { return res.text(); })
+				.then(function(html) { iframe.srcdoc = html; });
+		}
+
+		form.addEventListener('input', function() {
+			clearTimeout(timer);
+			timer = setTimeout(update, 400);
+		});
+		form.addEventListener('change', function() {
+			clearTimeout(timer);
+			timer = setTimeout(update, 400);
+		});
+
+		update();
 	})();
 	</script>`;
 }
