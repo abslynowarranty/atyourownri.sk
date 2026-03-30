@@ -154,6 +154,39 @@ function blogFootnotes(): string {
 	</section>`;
 }
 
+export function blogIndexPage(): string {
+	return layout('Blog', `
+		<section class="section">
+			<div class="container" style="max-width: 680px;">
+				<p class="kicker mb-4">Blog</p>
+				<h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+					Dispatches from the frontier of disclaimer infrastructure
+				</h1>
+				<p class="text-muted mb-10" style="max-width: 560px;">
+					Occasional thoughts from a team of one. Updated whenever inspiration
+					strikes, which is to say: rarely.
+				</p>
+				<a href="/blog/why-we-raised-zero-dollars" class="card" style="display: block; text-decoration: none; color: inherit;">
+					<p class="kicker mb-2" style="font-size: 0.75rem;">March 31, 2026</p>
+					<h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">
+						Why We Raised $0 to Disrupt the $0 Disclaimer Market
+					</h2>
+					<p class="text-muted text-sm">
+						Today we're excited to announce that atyourownri.sk has raised $0 in a
+						pre-seed round led by nobody, with participation from no one.
+					</p>
+				</a>
+			</div>
+		</section>
+	`, {
+		meta: {
+			description: 'Occasional thoughts from the frontier of disclaimer infrastructure.',
+			ogTitle: 'Blog — atyourownri.sk',
+			ogDescription: 'Dispatches from a team of one. Updated rarely.',
+		},
+	});
+}
+
 export function blogPostPage(): string {
 	return layout('Why We Raised $0', `
 		${articleBody()}
