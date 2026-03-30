@@ -321,7 +321,9 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 		<a href="/" class="logo">atyourownri.sk</a>
 		<div class="nav-links">
 			<a href="/pricing">Pricing</a>
-			<a href="/#faq">FAQ</a>
+			<a href="/changelog">Changelog</a>
+			<a href="/status">Status</a>
+			<a href="/blog/why-we-raised-zero-dollars">Blog</a>
 			${options?.navHtml ?? '<a href="/dashboard" class="btn btn-primary">Sign in</a>'}
 		</div>
 	</nav>
@@ -333,8 +335,6 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			<a href="/terms" style="color: var(--muted); margin: 0 0.75rem;">Terms</a>
 			<a href="/privacy" style="color: var(--muted); margin: 0 0.75rem;">Privacy</a>
 			<a href="/cookies" style="color: var(--muted); margin: 0 0.75rem;">Cookies</a>
-			<a href="/status" style="color: var(--muted); margin: 0 0.75rem;">Status</a>
-			<a href="/changelog" style="color: var(--muted); margin: 0 0.75rem;">Changelog</a>
 		</div>
 		&copy; 2026 <a href="https://absolutelynowarranty.com" style="color: var(--muted);">Absolutely No Warranty Ltd.</a> &mdash; a service nobody asked for
 	</footer>
