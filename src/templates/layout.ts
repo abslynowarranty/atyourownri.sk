@@ -237,6 +237,11 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 		${body}
 	</main>
 	<footer>
+		<div style="margin-bottom: 0.5rem;">
+			<a href="/terms" style="color: var(--muted); margin: 0 0.75rem;">Terms</a>
+			<a href="/privacy" style="color: var(--muted); margin: 0 0.75rem;">Privacy</a>
+			<a href="/cookies" style="color: var(--muted); margin: 0 0.75rem;">Cookies</a>
+		</div>
 		&copy; 2026 Absolutely No Warranty Ltd. &mdash; a service nobody asked for
 	</footer>
 </body>

@@ -1,6 +1,7 @@
 import { Env } from '../env';
-import { landingPage, termsPage, privacyPage } from '../templates/landing';
+import { landingPage } from '../templates/landing';
 import { pricingPage } from '../templates/pricing';
+import { termsPage, privacyPage, cookiePage } from '../templates/legal';
 import { layout } from '../templates/layout';
 
 export async function handleRootDomain(_request: Request, _env: Env, path: string): Promise<Response> {
@@ -13,6 +14,8 @@ export async function handleRootDomain(_request: Request, _env: Env, path: strin
 			return html(termsPage());
 		case '/privacy':
 			return html(privacyPage());
+		case '/cookies':
+			return html(cookiePage());
 		default:
 			return notFound();
 	}

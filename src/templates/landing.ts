@@ -284,69 +284,6 @@ function footnotesSection(): string {
 	</section>`;
 }
 
-export function termsPage(): string {
-	return layout('Terms of Service', `
-	<section class="section">
-		<div class="container" style="max-width: 700px;">
-			<h1 style="font-size: 2rem;" class="mb-4">Terms of Service</h1>
-			<p class="text-muted mb-8"><em>Last updated: when we felt like it</em></p>
-
-			<div class="prose">
-				<h3>1. Acceptance</h3>
-				<p>By using this service, you accept these terms. If you do not accept these terms, you may close this tab. We won't know. We have no analytics.</p>
-
-				<h3>2. The Service</h3>
-				<p>atyourownri.sk provides disclaimer pages. That's it. That's the service. We're not sure why you need us to spell this out, but here we are.</p>
-
-				<h3>3. Your Account</h3>
-				<p>You get one. It comes with ${MAX_PAGES} pages. Guard them wisely, for they are all you shall receive.</p>
-
-				<h3>4. Prohibited Uses</h3>
-				<p>Don't use this service for anything illegal. Also, don't use it for anything legal that you should probably handle with an actual lawyer. We are not lawyers. This is a website that makes joke disclaimer pages.</p>
-
-				<h3>5. Limitation of Liability</h3>
-				<p>Our liability is limited to exactly $0.00, which coincidentally is what you paid us.</p>
-
-				<h3>6. Changes</h3>
-				<p>We may change these terms at any time. We will not notify you because we don't have your email. We only have your GitHub username, and we're not going to open an issue on your repos.</p>
-
-				<h3>7. Governing Law</h3>
-				<p>These terms are governed by the law of common sense, and the vibe of the universe.</p>
-			</div>
-		</div>
-	</section>`);
-}
-
-export function privacyPage(): string {
-	return layout('Privacy Policy', `
-	<section class="section">
-		<div class="container" style="max-width: 700px;">
-			<h1 style="font-size: 2rem;" class="mb-4">Privacy Policy</h1>
-			<p class="text-muted mb-8"><em>Last updated: just now, probably</em></p>
-
-			<div class="prose">
-				<h3>What we collect</h3>
-				<p>Your GitHub username and user ID. That's it. We didn't even want that much, but OAuth requires it.</p>
-
-				<h3>What we don't collect</h3>
-				<p>Your email, your location, your browsing habits, your hopes, your dreams, your fears, your shopping preferences, or your mother's maiden name.</p>
-
-				<h3>Cookies</h3>
-				<p>We use one (1) cookie. It's a session cookie. It keeps you logged in. It is not tracking you. It does not know where you live. It is just a cookie.</p>
-
-				<h3>Third parties</h3>
-				<p>We use GitHub for login and Cloudflare for hosting. Both of those companies have privacy policies that are longer than this entire website. Go read those if you want a real scare.</p>
-
-				<h3>Data retention</h3>
-				<p>We keep your data for as long as your account exists. If you delete your account, we delete your data. Revolutionary, we know.</p>
-
-				<h3>Contact</h3>
-				<p>If you have privacy concerns, you may contact us at <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a>. We will read your email and nod thoughtfully.</p>
-			</div>
-		</div>
-	</section>`);
-}
-
 export function landingPage(): string {
 	return layout('At Your Own Risk as a Service', `
 		${heroSection()}
