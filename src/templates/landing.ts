@@ -23,8 +23,8 @@ function heroSection(): string {
 			<a href="/login" class="btn btn-primary btn-lg">
 				Get Started &mdash; It's Free<sup style="font-size: 0.6em;">1</sup>
 			</a>
-			<a href="#how-it-works" class="btn btn-ghost btn-lg">
-				See How It Works
+			<a href="/pricing" class="btn btn-ghost btn-lg">
+				Pricing
 			</a>
 		</div>
 	</section>`;
