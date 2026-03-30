@@ -176,6 +176,26 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			font-size: 0.9rem;
 		}
 
+		/* Pricing grid — cards flush with vertical dividers */
+		.pricing-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+			background: var(--card-bg);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			overflow: hidden;
+		}
+		.pricing-grid > .card {
+			border: none;
+			border-radius: 0;
+			border-right: 1px solid var(--border);
+		}
+		.pricing-grid > .card:last-child { border-right: none; }
+		@media (max-width: 540px) {
+			.pricing-grid > .card { border-right: none; border-bottom: 1px solid var(--border); }
+			.pricing-grid > .card:last-child { border-bottom: none; }
+		}
+
 		/* Pricing card feature list */
 		.feature-list { list-style: none; margin-bottom: 1.5rem; color: var(--muted); font-size: 0.9rem; }
 		.feature-list li { padding: 0.4rem 0; border-bottom: 1px solid var(--border); }

@@ -5,15 +5,15 @@ const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`
 
 function pricingCard(name: string, price: string, period: string, features: string[], button: string, highlight = false): string {
 	const featureList = features.map(f => `<li>${f}</li>`).join('');
-	const border = highlight ? 'border: 2px solid var(--accent);' : '';
-	const badge = highlight ? '<div style="background: var(--accent); color: white; font-size: 0.7rem; font-weight: 700; padding: 0.25rem 0.75rem; border-radius: 99px; position: absolute; top: -0.75rem; left: 50%; transform: translateX(-50%); white-space: nowrap;">MOST POPULAR</div>' : '';
+	const tier = name.toLowerCase();
+	const border = highlight ? 'box-shadow: inset 0 2px 0 var(--accent);' : '';
+	const badge = highlight ? ' <span style="background: var(--accent); color: white; font-size: 0.6rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 99px; vertical-align: middle;">MOST POPULAR</span>' : '';
 	return `
-	<div class="card text-left" style="position: relative; display: flex; flex-direction: column; ${border}">
-		${badge}
-		<h3 style="font-size: 1.2rem;" class="mb-2">${escapeHtml(name)}</h3>
+	<div class="card text-left" data-tier="${tier}" style="position: relative; display: flex; flex-direction: column; ${border}">
+		<h3 style="font-size: 1.2rem;" class="mb-2">${escapeHtml(name)}${badge}</h3>
 		<div class="mb-2">
-			<span class="font-extrabold" style="font-size: 2.5rem;">${escapeHtml(price)}</span>
-			<span class="text-muted">${escapeHtml(period)}</span>
+			<span class="tier-price font-extrabold" style="font-size: 2.5rem;">${escapeHtml(price)}</span>
+			<span class="tier-period text-muted">${escapeHtml(period)}</span>
 		</div>
 		<p class="text-muted text-xxs mb-4" style="min-height: 2.4rem;">${featureTagline(name)}</p>
 		<ul class="feature-list" style="flex: 1;">
@@ -39,17 +39,19 @@ function heroSection(): string {
 		<h1 class="font-extrabold mb-2" style="font-size: 2.8rem;">
 			Simple, transparent pricing.${fn(1)}
 		</h1>
-		<p class="text-muted" style="font-size: 1.1rem; max-width: 520px; margin: 0 auto 1rem;">
+		<p id="pricing-subtitle" class="text-muted" style="font-size: 1.1rem; max-width: 520px; margin: 0 auto 1rem;">
 			One plan that works. Three plans that don't. Choose wisely.
 		</p>
-		<div class="flex-center mb-2" style="gap: 0.5rem;">
-			<span class="btn btn-secondary text-xs" style="padding: 0.4rem 1rem; cursor: default;">Monthly</span>
-			<span class="btn btn-ghost text-xs" style="padding: 0.4rem 1rem; cursor: not-allowed; opacity: 0.5;"
-				title="Annual billing requires payment, which requires a payment system, which we do not have.">
-				Annual <span class="text-accent" style="font-size: 0.7rem;">Save 20%</span>
-			</span>
+		<div class="flex-center mb-2">
+			<div style="display: inline-flex; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;">
+				<button id="btn-monthly" class="btn btn-secondary text-xs" style="padding: 0.4rem 1rem; border-radius: 0;">Monthly</button>
+				<button id="btn-annual" class="btn btn-ghost text-xs" style="padding: 0.4rem 1rem; border-radius: 0; border-left: 1px solid var(--border);">
+					Annual <span class="text-accent" style="font-size: 0.7rem;">Save 20%</span>
+				</button>
+			</div>
 		</div>
-		<p class="text-muted" style="font-size: 0.7rem;">Annual billing is not available.${fn(2)}</p>
+		<div id="billing-note" style="display: none; margin-top: 0.75rem; padding: 0.5rem 1.25rem; background: var(--accent); color: white; border-radius: var(--radius); font-size: 0.8rem; font-weight: 600; max-width: 480px; margin-left: auto; margin-right: auto;">
+		</div>
 	</section>`;
 }
 
@@ -57,7 +59,7 @@ function tiersSection(): string {
 	return `
 	<section style="padding: 0 2rem 4rem;">
 		<div class="container">
-			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem;">
+			<div class="pricing-grid">
 				${pricingCard(
 					'Free',
 					'$0',
@@ -66,8 +68,8 @@ function tiersSection(): string {
 						`${MAX_PAGES} disclaimer pages`,
 						'2 tones (deadpan &amp; legalese)',
 						'5 custom clauses per page',
-						`1,000 visitors/mo${fn(3)}`,
-						`Community support${fn(4)}`,
+						`1,000 visitors/mo${fn(2)}`,
+						`Community support${fn(3)}`,
 					],
 					'<a href="/login" class="btn btn-primary btn-block">Get Started</a>'
 				)}
@@ -76,13 +78,13 @@ function tiersSection(): string {
 					'$9',
 					'/mo',
 					[
-						`25 disclaimer pages${fn(5)}`,
-						`2 tones + 3 upcoming${fn(6)}`,
+						`25 disclaimer pages${fn(4)}`,
+						`2 tones + 3 upcoming${fn(5)}`,
 						'Unlimited custom clauses',
-						`50,000 visitors/mo${fn(3)}`,
-						`Analytics dashboard${fn(7)}`,
-						`Priority rendering${fn(8)}`,
-						`Custom CSS${fn(9)}`,
+						`50,000 visitors/mo${fn(2)}`,
+						`Analytics dashboard${fn(6)}`,
+						`Priority rendering${fn(7)}`,
+						`Custom CSS${fn(8)}`,
 					],
 					'<span class="btn btn-disabled btn-block">Coming Eventually&trade;</span>',
 					true
@@ -92,15 +94,15 @@ function tiersSection(): string {
 					'$29',
 					'/mo per seat',
 					[
-						`100 disclaimer pages${fn(5)}`,
+						`100 disclaimer pages${fn(4)}`,
 						'All tones (current &amp; future)',
 						'Unlimited custom clauses',
-						`500,000 visitors/mo${fn(3)}`,
-						`Up to 25 seats${fn(10)}`,
-						`Shared disclaimer workspace${fn(11)}`,
-						`Audit log${fn(12)}`,
-						`SAML SSO${fn(13)}`,
-						`Custom subdomain CNAME${fn(14)}`,
+						`500,000 visitors/mo${fn(2)}`,
+						`Up to 25 seats${fn(9)}`,
+						`Shared disclaimer workspace${fn(10)}`,
+						`Audit log${fn(11)}`,
+						`SAML SSO${fn(12)}`,
+						`Custom subdomain CNAME${fn(13)}`,
 					],
 					'<span class="btn btn-disabled btn-block">Requires 3 Business Days&trade;</span>'
 				)}
@@ -109,16 +111,16 @@ function tiersSection(): string {
 					'Contact us',
 					'',
 					[
-						`Unlimited disclaimer pages${fn(5)}`,
+						`Unlimited disclaimer pages${fn(4)}`,
 						'All tones (current &amp; future)',
 						'Unlimited custom clauses',
-						`Unlimited visitors${fn(3)}`,
-						`Unlimited seats${fn(10)}`,
-						`Dedicated disclaimer engineer${fn(15)}`,
-						`99.9% SLA${fn(16)}`,
-						`SOC 2${fn(17)}`,
-						`24/7 support${fn(18)}`,
-						`Custom contract${fn(19)}`,
+						`Unlimited visitors${fn(2)}`,
+						`Unlimited seats${fn(9)}`,
+						`Dedicated disclaimer engineer${fn(14)}`,
+						`99.9% SLA${fn(15)}`,
+						`SOC 2${fn(16)}`,
+						`24/7 support${fn(17)}`,
+						`Custom contract${fn(18)}`,
 					],
 					'<a href="mailto:no@atyourownri.sk" class="btn btn-ghost btn-block">Contact Sales</a>'
 				)}
@@ -166,7 +168,7 @@ function comparisonTable(): string {
 		<div class="container">
 			<h2 class="section-title">Compare plans</h2>
 			<p class="section-subtitle text-sm">
-				A detailed breakdown of features you may or may not ever use.${fn(20)}
+				A detailed breakdown of features you may or may not ever use.${fn(19)}
 			</p>
 			<div style="overflow-x: auto;">
 				<table class="cmp-table">
@@ -239,25 +241,24 @@ function ctaSection(): string {
 function pricingFootnotes(): string {
 	const notes: [number, string][] = [
 		[1, '"Simple" and "transparent" are relative terms. Compared to most SaaS pricing pages, which require a PhD in Applied Mathematics and a ouija board to decode, ours is simple. Compared to a glass of water, it is not transparent. It is a web page.'],
-		[2, 'Annual billing would require us to (a) build a payment system, (b) remember to charge you, and (c) exist as a company for an entire year. None of these prerequisites have been met. The "Save 20%" claim is technically accurate — 20% of $0 is $0, so you would save $0 annually, which is a real discount that we are genuinely offering.'],
-		[3, 'Visitor limits are measured in "page views," which we define as "the number of times a browser requests your disclaimer page." We do not currently count page views. We do not have analytics. The limits listed are therefore theoretical maximums of a measurement system that does not exist, applied to traffic volumes we will almost certainly never reach.'],
-		[4, '"Community support" means you can open a GitHub issue and wait. The community is you. You are the community. Support each other.'],
-		[5, 'Page limits for paid tiers (25, 100, Unlimited) are aspirational. Since none of the paid tiers can be purchased, the actual page limit for all users is ${MAX_PAGES}. We have listed higher numbers because higher numbers make more expensive tiers look more valuable. This is standard SaaS practice. We learned it from watching.'],
-		[6, 'The 3 upcoming tones are: Passive-Aggressive, Corporate Synergy, and Haiku. None of these are in development. "Passive-Aggressive" would require emotional intelligence we do not possess. "Corporate Synergy" would require us to understand what synergy means. "Haiku" would require us to count syllables, which is a form of math.'],
-		[7, 'The analytics dashboard would show you how many people viewed your disclaimer page (few), how many read it (fewer), and how many were emotionally impacted by it (unknowable). Since the dashboard does not exist, all three numbers are simultaneously zero and infinite, in the quantum sense.'],
-		[8, '"Priority disclaimer rendering" means your disclaimer page would be rendered with the same priority as every other disclaimer page, but we would feel better about it. There is no queue. There has never been a queue. If there were a queue, everyone would be first in it.'],
-		[9, 'Custom CSS support is not currently in development, not on our roadmap, not in our backlog, and not in our thoughts. If this changes, we will update this footnote. Do not check back.'],
-		[10, 'Seat limits are per-workspace. A "seat" is defined as one authenticated GitHub user. The concept of a "workspace" is defined in footnote 11. The concept of a "team" presupposes that multiple people would voluntarily coordinate their disclaimer-writing efforts, which is a scenario we find both unlikely and deeply moving.'],
-		[11, 'A "shared disclaimer workspace" is a conceptual space in which multiple members of your team can collaboratively disclaim things. We have not built this. We have not designed this. We are not entirely sure what it means. But it tested well in focus groups (the focus group was one person, and that person was us, and we were not focused).'],
-		[12, 'The audit log records every action taken on your disclaimers: who created them, who edited them, who read them (nobody), and who was emotionally affected by them (unknown). The audit log does not exist. If it did, it would be empty.'],
-		[13, 'SAML SSO integration allows your team to sign in using your corporate identity provider, adding an enterprise-grade authentication layer to your joke disclaimer pages. This feature is not available because we do not know what SAML is. We have been told it involves XML. We have chosen not to investigate further.'],
-		[14, 'Custom subdomain CNAME support would let you point your own domain at your disclaimer page, e.g. disclaimer.yourcompany.com. This would require DNS configuration, which is the leading cause of engineers saying "it works on my machine" while staring into the void. We have elected not to offer this.'],
-		[15, 'A "dedicated disclaimer engineer" is a person (hypothetical) whose full-time job is writing disclaimers for your things. We have not hired this person. We have not posted the job listing. We have not written the job description. We have not created the role. The org chart does not exist. The org does not exist.'],
-		[16, 'SLA stands for "Satire Level Agreement." Under this agreement, we guarantee a minimum satire uptime of 99.9%. In the event of a satire outage — defined as a period during which our content is accidentally helpful or sincere — affected customers will receive a formal written apology and a 0% credit on their next invoice of $0.00. The 0.1% downtime allowance works out to approximately 8.7 hours per year during which we are permitted to be accidentally useful. We have never come close.'],
-		[17, 'SOC 2 stands for "Satire of Compliance, Second Edition." Our SOC 2 report is available upon request and consists of a single page that reads "We tried." The auditor was a rubber duck. The rubber duck found no issues.'],
-		[18, '"24/7 support" means that at any hour of the day, on any day of the week, we will think about your problem. We will not necessarily do anything about it. But we will think about it. Sincerely. With furrowed brows. A response is not guaranteed, implied, or particularly likely. Average response time: heat death of the universe, plus or minus.'],
-		[19, 'A "custom contract" is a legal document tailored to your organization\'s specific disclaimer needs. It would be drafted by our legal team, which does not exist, reviewed by your legal team, which presumably does, and signed by both parties, neither of whom would read it. The custom contract is not available because we do not have a legal team, a contracting process, or a pen.'],
-		[20, 'This comparison table exists because every SaaS pricing page has one. It allows you to see at a glance which features you cannot access on which plan you cannot purchase. The checkmarks are decorative. The dashes are aspirational. The numbers are escalating. The table itself is load-bearing — if removed, the page would feel empty, and we would feel like we hadn\'t tried hard enough.'],
+		[2, 'Visitor limits are measured in "page views," which we define as "the number of times a browser requests your disclaimer page." We do not currently count page views. We do not have analytics. The limits listed are therefore theoretical maximums of a measurement system that does not exist, applied to traffic volumes we will almost certainly never reach.'],
+		[3, '"Community support" means you can open a GitHub issue and wait. The community is you. You are the community. Support each other.'],
+		[4, 'Page limits for paid tiers (25, 100, Unlimited) are aspirational. Since none of the paid tiers can be purchased, the actual page limit for all users is ${MAX_PAGES}. We have listed higher numbers because higher numbers make more expensive tiers look more valuable. This is standard SaaS practice. We learned it from watching.'],
+		[5, 'The 3 upcoming tones are: Passive-Aggressive, Corporate Synergy, and Haiku. None of these are in development. "Passive-Aggressive" would require emotional intelligence we do not possess. "Corporate Synergy" would require us to understand what synergy means. "Haiku" would require us to count syllables, which is a form of math.'],
+		[6, 'The analytics dashboard would show you how many people viewed your disclaimer page (few), how many read it (fewer), and how many were emotionally impacted by it (unknowable). Since the dashboard does not exist, all three numbers are simultaneously zero and infinite, in the quantum sense.'],
+		[7, '"Priority disclaimer rendering" means your disclaimer page would be rendered with the same priority as every other disclaimer page, but we would feel better about it. There is no queue. There has never been a queue. If there were a queue, everyone would be first in it.'],
+		[8, 'Custom CSS support is not currently in development, not on our roadmap, not in our backlog, and not in our thoughts. If this changes, we will update this footnote. Do not check back.'],
+		[9, 'Seat limits are per-workspace. A "seat" is defined as one authenticated GitHub user. The concept of a "workspace" is defined in footnote 10. The concept of a "team" presupposes that multiple people would voluntarily coordinate their disclaimer-writing efforts, which is a scenario we find both unlikely and deeply moving.'],
+		[10, 'A "shared disclaimer workspace" is a conceptual space in which multiple members of your team can collaboratively disclaim things. We have not built this. We have not designed this. We are not entirely sure what it means. But it tested well in focus groups (the focus group was one person, and that person was us, and we were not focused).'],
+		[11, 'The audit log records every action taken on your disclaimers: who created them, who edited them, who read them (nobody), and who was emotionally affected by them (unknown). The audit log does not exist. If it did, it would be empty.'],
+		[12, 'SAML SSO integration allows your team to sign in using your corporate identity provider, adding an enterprise-grade authentication layer to your joke disclaimer pages. This feature is not available because we do not know what SAML is. We have been told it involves XML. We have chosen not to investigate further.'],
+		[13, 'Custom subdomain CNAME support would let you point your own domain at your disclaimer page, e.g. disclaimer.yourcompany.com. This would require DNS configuration, which is the leading cause of engineers saying "it works on my machine" while staring into the void. We have elected not to offer this.'],
+		[14, 'A "dedicated disclaimer engineer" is a person (hypothetical) whose full-time job is writing disclaimers for your things. We have not hired this person. We have not posted the job listing. We have not written the job description. We have not created the role. The org chart does not exist. The org does not exist.'],
+		[15, 'SLA stands for "Satire Level Agreement." Under this agreement, we guarantee a minimum satire uptime of 99.9%. In the event of a satire outage — defined as a period during which our content is accidentally helpful or sincere — affected customers will receive a formal written apology and a 0% credit on their next invoice of $0.00. The 0.1% downtime allowance works out to approximately 8.7 hours per year during which we are permitted to be accidentally useful. We have never come close.'],
+		[16, 'SOC 2 stands for "Satire of Compliance, Second Edition." Our SOC 2 report is available upon request and consists of a single page that reads "We tried." The auditor was a rubber duck. The rubber duck found no issues.'],
+		[17, '"24/7 support" means that at any hour of the day, on any day of the week, we will think about your problem. We will not necessarily do anything about it. But we will think about it. Sincerely. With furrowed brows. A response is not guaranteed, implied, or particularly likely. Average response time: heat death of the universe, plus or minus.'],
+		[18, 'A "custom contract" is a legal document tailored to your organization\'s specific disclaimer needs. It would be drafted by our legal team, which does not exist, reviewed by your legal team, which presumably does, and signed by both parties, neither of whom would read it. The custom contract is not available because we do not have a legal team, a contracting process, or a pen.'],
+		[19, 'This comparison table exists because every SaaS pricing page has one. It allows you to see at a glance which features you cannot access on which plan you cannot purchase. The checkmarks are decorative. The dashes are aspirational. The numbers are escalating. The table itself is load-bearing — if removed, the page would feel empty, and we would feel like we hadn\'t tried hard enough.'],
 	];
 
 	const items = notes
@@ -275,6 +276,80 @@ function pricingFootnotes(): string {
 	</section>`;
 }
 
+function annualToggleScript(): string {
+	return `
+	<script>
+	(function() {
+		var monthly = document.getElementById('btn-monthly');
+		var annual = document.getElementById('btn-annual');
+		var banner = document.getElementById('billing-note');
+		var subtitle = document.getElementById('pricing-subtitle');
+
+		var tiers = {
+			free:       { price: '$0',  period: 'forever',      annual: '$0',                   aPeriod: 'forever',       savings: 'You save $0.00/yr' },
+			pro:        { price: '$9',  period: '/mo',           annual: '$86.40',               aPeriod: '/yr',           savings: 'You save $21.60/yr' },
+			team:       { price: '$29', period: '/mo per seat',  annual: '$278.40',              aPeriod: '/yr per seat',  savings: 'You save $69.60/yr per seat' },
+			enterprise: { price: 'Contact us', period: '',       annual: 'Contact us annually',  aPeriod: '',              savings: 'You save an undisclosed amount' }
+		};
+
+		var messages = [
+			'\\u{1f389} You are saving $0.00/yr on the Free plan! That\\u2019s $0.00 more than you were saving before!',
+			'\\u{1f4b8} Annual savings applied. Total savings across all plans: $0.00. We are thrilled for you.',
+			'\\u{1f3c6} You\\u2019ve unlocked annual pricing. The prices are different numbers now. The amount you owe remains $0.',
+			'\\u{2728} Annual billing: same price, bigger number, longer commitment to a product you are not paying for.',
+			'\\u{1f4c9} Fun fact: your annual savings of $0.00, invested at 7% over 30 years, would be worth $0.00.',
+		];
+		var msgIndex = 0;
+
+		function setMode(isAnnual) {
+			monthly.className = isAnnual ? 'btn btn-ghost text-xs' : 'btn btn-secondary text-xs';
+			monthly.style.borderRadius = '0';
+			annual.className = isAnnual ? 'btn btn-secondary text-xs' : 'btn btn-ghost text-xs';
+			annual.style.borderRadius = '0';
+
+			var cards = document.querySelectorAll('[data-tier]');
+			for (var i = 0; i < cards.length; i++) {
+				var card = cards[i];
+				var data = tiers[card.getAttribute('data-tier')];
+				if (!data) continue;
+
+				var priceEl = card.querySelector('.tier-price');
+				var periodEl = card.querySelector('.tier-period');
+				var existingSavings = card.querySelector('.tier-savings');
+				if (existingSavings) existingSavings.remove();
+
+				if (isAnnual) {
+					priceEl.innerHTML = '<span style="text-decoration: line-through; opacity: 0.4; font-size: 1.4rem;">'
+						+ data.price + '<\\/span> ' + data.annual;
+					periodEl.textContent = data.aPeriod;
+					var badge = document.createElement('p');
+					badge.className = 'tier-savings';
+					badge.style.cssText = 'color: var(--accent); font-size: 0.75rem; font-weight: 600; margin-top: 0.25rem;';
+					badge.textContent = data.savings;
+					periodEl.parentNode.insertBefore(badge, periodEl.nextSibling);
+				} else {
+					priceEl.textContent = data.price;
+					periodEl.textContent = data.period;
+				}
+			}
+
+			if (isAnnual) {
+				banner.textContent = messages[msgIndex % messages.length];
+				banner.style.display = 'block';
+				msgIndex++;
+				subtitle.textContent = 'One plan that works. Three plans that still don\\u2019t. But annually.';
+			} else {
+				banner.style.display = 'none';
+				subtitle.textContent = 'One plan that works. Three plans that don\\u2019t. Choose wisely.';
+			}
+		}
+
+		monthly.addEventListener('click', function() { setMode(false); });
+		annual.addEventListener('click', function() { setMode(true); });
+	})();
+	</script>`;
+}
+
 export function pricingPage(): string {
 	return layout('Pricing', `
 		${heroSection()}
@@ -283,5 +358,6 @@ export function pricingPage(): string {
 		${pricingFaqSection()}
 		${ctaSection()}
 		${pricingFootnotes()}
+		${annualToggleScript()}
 	`);
 }
