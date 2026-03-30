@@ -11,6 +11,7 @@ import { generateOgImage, deleteOgImage } from '../og/generate';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
+const ALLOWED_URL_SCHEMES = /^https?:\/\//i;
 
 export async function handleDashboard(request: Request, env: Env): Promise<Response> {
 	const url = new URL(request.url);
@@ -50,12 +51,14 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 			if (!page) return redirectDashboard(origin);
 			return html(editPage(user, page));
 		}
+
+		// GET dashboard (list)
+		const pages = await getPagesByUser(env.DB, user.id);
+		const count = await countUserPages(env.DB, user.id);
+		return html(dashboardPage(user, pages, count));
 	}
 
-	// GET dashboard (list)
-	const pages = await getPagesByUser(env.DB, user.id);
-	const count = await countUserPages(env.DB, user.id);
-	return html(dashboardPage(user, pages, count));
+	return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, POST' } });
 }
 
 async function handleCreate(
@@ -79,6 +82,7 @@ async function handleCreate(
 	}
 	if (!SLUG_PATTERN.test(slug)) return errorJson({ slug: 'Lowercase alphanumeric with hyphens, at least 2 characters.' });
 	if (RESERVED_SLUGS.has(slug)) return errorJson({ slug: 'That slug is reserved.' });
+	if (url && !ALLOWED_URL_SCHEMES.test(url)) return errorJson({ url: 'URL must start with http:// or https://.' });
 
 	const count = await countUserPages(env.DB, userId);
 	if (count >= MAX_PAGES) return errorJson({ _form: `You have reached the maximum of ${MAX_PAGES} pages.` });
@@ -112,6 +116,7 @@ async function handleEdit(
 	const verb = (form.get('verb') as string ?? '').trim();
 	const tagline = (form.get('tagline') as string ?? '').trim();
 	const url = (form.get('url') as string ?? '').trim();
+	if (url && !ALLOWED_URL_SCHEMES.test(url)) return errorJson({ url: 'URL must start with http:// or https://.' });
 	const clauses = collectClauses(form);
 
 	await updatePage(env.DB, pageId, userId, {

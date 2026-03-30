@@ -46,7 +46,7 @@ function routeRootDomain(request: Request, env: Env, url: URL): Promise<Response
 	// Auth routes
 	if (path === '/login') return handleLogin(request, env);
 	if (path === '/auth/callback') return handleCallback(request, env);
-	if (path === '/logout') return handleLogout();
+	if (path === '/logout') return handleLogout(request, env);
 
 	// OG image assets
 	if (path.startsWith('/og/')) return handleOgImage(env, path);

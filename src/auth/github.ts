@@ -1,6 +1,6 @@
 import { Env } from '../env';
-import { upsertUser, createSession } from '../db/queries';
-import { sessionCookie, clearSessionCookie } from './session';
+import { upsertUser, createSession, deleteSession } from '../db/queries';
+import { getSessionId, sessionCookie, clearSessionCookie } from './session';
 
 const GITHUB_AUTHORIZE_URL = 'https://github.com/login/oauth/authorize';
 const GITHUB_TOKEN_URL = 'https://github.com/login/oauth/access_token';
@@ -79,15 +79,20 @@ export async function handleCallback(request: Request, env: Env): Promise<Respon
 
 	return new Response(null, {
 		status: 302,
-		headers: {
-			Location: '/dashboard',
-			'Set-Cookie': sessionCookie(sessionId),
-		},
+		headers: [
+			['Location', '/dashboard'],
+			['Set-Cookie', sessionCookie(sessionId)],
+			// Clear the one-time OAuth state cookie
+			['Set-Cookie', 'oauth_state=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0'],
+		],
 	});
 }
 
-// Clear session and redirect home
-export async function handleLogout(): Promise<Response> {
+// Invalidate session server-side and clear the cookie
+export async function handleLogout(request: Request, env: Env): Promise<Response> {
+	const sessionId = getSessionId(request);
+	if (sessionId) await deleteSession(env.DB, sessionId);
+
 	return new Response(null, {
 		status: 302,
 		headers: {
