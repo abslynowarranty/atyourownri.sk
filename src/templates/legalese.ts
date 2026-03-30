@@ -1,6 +1,10 @@
 import { escapeHtml } from './layout';
 import { Page, parseClauses } from '../db/queries';
 
+function titleCase(s: string): string {
+	return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 // Legalese tone: looks like a real SaaS terms page, reads like nonsense
 export function legaleseDisclaimer(page: Page): string {
 	const name = escapeHtml(page.name);
@@ -137,7 +141,7 @@ export function legaleseDisclaimer(page: Page): string {
 		${url ? `
 		<div class="section" style="text-align: center; padding: 1rem 0;">
 			<p style="color: #78716c;">If, having read the foregoing, You still wish to proceed:</p>
-			<a href="${escapeHtml(url)}" class="proceed">${verb} ${name} &rarr;</a>
+			<a href="${escapeHtml(url)}" class="proceed">${titleCase(verb)} ${name} &rarr;</a>
 		</div>` : ''}
 
 		<div class="footer">
