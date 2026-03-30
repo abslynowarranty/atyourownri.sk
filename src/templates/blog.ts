@@ -1,0 +1,168 @@
+import { layout } from './layout';
+
+const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
+
+function articleBody(): string {
+	return `
+	<section style="padding: 4rem 2rem 0;">
+		<div class="container" style="max-width: 680px;">
+			<p class="kicker mb-4">Blog</p>
+			<h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; line-height: 1.25;">
+				Why We Raised $0 to Disrupt the $0 Disclaimer Market
+			</h1>
+			<p class="text-muted text-sm mb-8">
+				March 31, 2026 · 8 min read · No investors were harmed
+			</p>
+
+			<div class="prose">
+				<p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+					Today, we're excited to announce that atyourownri.sk has raised $0 in a
+					pre-seed round led by nobody, with participation from no one, at a valuation
+					of approximately nothing.${fn(1)}
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					The problem
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Every day, millions of side projects, weekend experiments, and questionable
+					life choices go un-disclaimed. The average developer deploys to production
+					with zero disclaimer pages — a staggering gap in what we call the
+					"accountability stack."${fn(2)}
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					We saw this gap and thought: someone should fill it. Then we thought: but
+					not us, surely. Then we built it anyway. That's the startup journey in three
+					sentences.
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					Why we didn't raise money
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					To be clear: we did try. Below is a representative sample of investor responses.
+				</p>
+
+				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
+					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
+						"I've been in venture capital for 22 years and this is the first pitch
+						where I genuinely could not tell if the founders were serious."
+					</p>
+					<p class="text-muted text-xs">— Partner, Redacted Capital</p>
+				</div>
+				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
+					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
+						"Your TAM slide just says '$0' in 200pt font. Is that intentional?"
+					</p>
+					<p class="text-muted text-xs">— Associate, Greycroft West</p>
+				</div>
+				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
+					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
+						"I actually love this. Unfortunately, our fund thesis requires that portfolio
+						companies have a revenue model. Or at least the intention of one."
+					</p>
+					<p class="text-muted text-xs">— Managing Director, Abstraction Ventures${fn(3)}</p>
+				</div>
+				<div class="card mb-6" style="border-left: 3px solid var(--border); background: var(--bg);">
+					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
+						"No."
+					</p>
+					<p class="text-muted text-xs">— Everyone else</p>
+				</div>
+
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					After these conversations, we decided that not having investors was actually
+					a feature. No board meetings. No quarterly reviews. No one asking us about
+					"the path to monetization." We are free. Spiritually, financially, and in
+					terms of our pricing model.
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					Traction
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1rem;">
+					We are proud to share the following metrics:${fn(4)}
+				</p>
+				<ul style="line-height: 2; margin-bottom: 1.5rem; padding-left: 1.5rem;">
+					<li><strong>Users:</strong> Some</li>
+					<li><strong>Revenue:</strong> $0 (target: $0 — we are on track)</li>
+					<li><strong>Disclaimers generated:</strong> More than zero</li>
+					<li><strong>Disclaimers read:</strong> Statistically indistinguishable from zero</li>
+					<li><strong>Legal threats received:</strong> 0 (though we expect this to change after this blog post)</li>
+					<li><strong>Burn rate:</strong> ~$0.04/month (Cloudflare Workers free tier + a domain name)</li>
+				</ul>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					Our vision
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					We believe in a world where every thing — every app, every recipe, every
+					houseplant, every sourdough starter, every strongly-held opinion — has a
+					dedicated disclaimer page. Not because it's needed. Because it's possible.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Some will call this unnecessary. They're right. We're building it anyway.
+					That's what makes it a startup.${fn(5)}
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					What's next
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					We have a roadmap. It contains exactly one item: "keep going." We will
+					continue to build features nobody asked for, write changelogs nobody will
+					read, and maintain a status page for infrastructure that has never gone down
+					in a way that matters.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					If you'd like to join us on this journey — and we cannot stress enough that
+					there is no reason to — you can
+					<a href="/dashboard">sign up for free</a>.
+					It will always be free. We don't know how to make it not free.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Use it at your own risk.
+				</p>
+
+				<p class="text-muted text-sm" style="margin-top: 3rem; font-style: italic;">
+					— The atyourownri.sk team (1 person)${fn(6)}
+				</p>
+			</div>
+		</div>
+	</section>`;
+}
+
+function blogFootnotes(): string {
+	const notes: [number, string][] = [
+		[1, 'This is technically a post-money valuation. Our pre-money valuation was also nothing. The round was oversubscribed by no one. We did not issue a press release. This blog post is the press release. You are reading it. We are sorry.'],
+		[2, '"Accountability stack" is a term we made up for this blog post. If it catches on in the enterprise software community, we will be deeply disappointed in everyone.'],
+		[3, 'Abstraction Ventures is not a real firm. All VC firm names in this post are fictional. If there is a real firm called "Abstraction Ventures," we apologize. Also, we have a pitch deck if you\'re interested.'],
+		[4, 'These metrics are real, which is the saddest part of this blog post.'],
+		[5, 'This is not, by any reasonable definition, what makes something a startup. A startup typically involves venture capital, growth metrics, and the slow erosion of the founders\' mental health. We have only one of these three.'],
+		[6, '"Team" is a generous term for one person with a text editor and an unhealthy relationship with template literals. If you are reading this and would like to contribute, the codebase is on GitHub. Please lower your expectations before contributing.'],
+	];
+
+	const items = notes
+		.map(([n, text]) => `<p id="fn${n}" class="fn-item"><sup>${n}</sup> ${text}</p>`)
+		.join('\n\t\t\t');
+
+	return `
+	<section class="fn-section" style="background: var(--bg);">
+		<div>
+			${items}
+		</div>
+	</section>`;
+}
+
+export function blogPostPage(): string {
+	return layout('Why We Raised $0', `
+		${articleBody()}
+		${blogFootnotes()}
+	`, {
+		meta: {
+			description: 'Why we raised $0 to disrupt the $0 disclaimer market. A founder\'s journey.',
+			ogTitle: 'Why We Raised $0 to Disrupt the $0 Disclaimer Market',
+			ogDescription: 'Today we\'re excited to announce that atyourownri.sk has raised $0 in a pre-seed round led by nobody.',
+		},
+	});
+}
