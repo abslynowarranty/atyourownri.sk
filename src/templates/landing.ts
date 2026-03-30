@@ -13,7 +13,7 @@ function heroSection(): string {
 			Every thing deserves a disclaimer.
 		</h1>
 		<p class="text-muted" style="font-size: 1.15rem; max-width: 560px; margin: 0 auto 1rem;">
-			The industry-leading${fn(13)} platform for generating disclaimer pages
+			The industry-leading${fn(1)} platform for generating disclaimer pages
 			for things that probably don't need them.
 		</p>
 		<p class="text-muted" style="font-size: 0.95rem; max-width: 480px; margin: 0 auto 2.5rem;">
@@ -21,7 +21,7 @@ function heroSection(): string {
 		</p>
 		<div class="flex-center" style="gap: 1rem;">
 			<a href="/login" class="btn btn-primary btn-lg">
-				Get Started &mdash; It's Free<sup style="font-size: 0.6em;">1</sup>
+				Get Started &mdash; It's Free<sup style="font-size: 0.6em;">2</sup>
 			</a>
 			<a href="/pricing" class="btn btn-ghost btn-lg">
 				Pricing
@@ -35,7 +35,7 @@ function socialProofSection(): string {
 	<section class="text-center" style="padding: 2rem 2rem 3rem; border-top: 1px solid var(--border);">
 		<div class="container">
 			<p class="text-muted text-xxs" style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem;">
-				Trusted by literally dozens${fn(14)} of people
+				Trusted by literally dozens${fn(3)} of people
 			</p>
 			<div class="flex-center font-bold" style="gap: 3rem; color: var(--border); font-size: 1.1rem; letter-spacing: 0.05em;">
 				<span style="opacity: 0.5;">ACME Corp</span>
@@ -55,19 +55,19 @@ function metricsSection(): string {
 			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem;">
 				<div>
 					<div class="metric-value">99.9%</div>
-					<p class="metric-label">Satire uptime${fn(15)}</p>
+					<p class="metric-label">Satire uptime${fn(4)}</p>
 				</div>
 				<div>
 					<div class="metric-value">&lt;50ms</div>
-					<p class="metric-label">Disclaimer delivery${fn(16)}</p>
+					<p class="metric-label">Disclaimer delivery${fn(5)}</p>
 				</div>
 				<div>
 					<div class="metric-value">0</div>
-					<p class="metric-label">Lawsuits prevented${fn(17)}</p>
+					<p class="metric-label">Lawsuits prevented${fn(6)}</p>
 				</div>
 				<div>
 					<div class="metric-value">100%</div>
-					<p class="metric-label">Organic, free-range HTML${fn(18)}</p>
+					<p class="metric-label">Organic, free-range HTML${fn(7)}</p>
 				</div>
 			</div>
 		</div>
@@ -84,21 +84,21 @@ function howItWorksSection(): string {
 				<div class="card">
 					<div class="step-number">1.</div>
 					<h3>Sign in</h3>
-					<p class="text-muted text-sm">With GitHub, because every SaaS needs OAuth.${fn(2)}</p>
+					<p class="text-muted text-sm">With GitHub, because every SaaS needs OAuth.${fn(8)}</p>
 				</div>
 				<div class="card">
 					<div class="step-number">2.</div>
 					<h3>Pick a slug</h3>
 					<p class="text-muted text-sm">
 						Your thing gets its own subdomain. Very professional.
-						Very enterprise-ready.${fn(19)}
+						Very enterprise-ready.${fn(9)}
 					</p>
 				</div>
 				<div class="card">
 					<div class="step-number">3.</div>
 					<h3>Share it</h3>
 					<p class="text-muted text-sm">
-						Link to your disclaimer page. Nobody will read it.${fn(3)} That's the point.
+						Link to your disclaimer page. Nobody will read it.${fn(10)} That's the point.
 					</p>
 				</div>
 			</div>
@@ -135,7 +135,7 @@ function valuePropSection(): string {
 				<div class="card">
 					<h3 class="mb-2">Global edge network</h3>
 					<p class="text-muted text-sm">
-						Your disclaimers are served from Cloudflare's global network across 300+ cities.${fn(20)}
+						Your disclaimers are served from Cloudflare's global network across 300+ cities.${fn(11)}
 						Because when someone ignores your disclaimer, they should be able to do it fast.
 					</p>
 				</div>
@@ -151,7 +151,7 @@ function valuePropSection(): string {
 					<h3 class="mb-2">Zero dependencies</h3>
 					<p class="text-muted text-sm">
 						No JavaScript frameworks. No build step. No cookie banners.
-						Just HTML, delivered to a browser, the way the founders intended.${fn(18)}
+						Just HTML, delivered to a browser, the way the founders intended.${fn(7)}
 					</p>
 				</div>
 				<div class="card">
@@ -207,7 +207,7 @@ function testimonialsSection(): string {
 	<section class="section">
 		<div class="container">
 			<h2 class="section-title">
-				What people are saying${fn(21)}
+				What people are saying${fn(12)}
 			</h2>
 			<p class="section-subtitle text-sm" style="margin-bottom: 2.5rem;">
 				Real quotes from real people. Realness not guaranteed.
@@ -255,18 +255,18 @@ function faqSection(): string {
 
 function footnotesSection(): string {
 	const notes: [number, string][] = [
-		[1, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
-		[2, 'We are not affiliated with, endorsed by, or even acknowledged by GitHub, Inc. They do not know we exist, and we intend to keep it that way. The use of GitHub OAuth does not imply a partnership, sponsorship, or any form of relationship beyond "we read their docs."'],
-		[3, 'Based on internal projections. Actual readership of disclaimer pages across the internet is estimated at 0.003%, which is lower than the percentage of people who read software license agreements, which is itself lower than the percentage of people who read terms of service, which is itself lower than the percentage of people who read footnotes like this one. You are statistically remarkable.'],
-		[13, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
-		[14, '"Dozens" is an approximation. Actual user count may be lower. Actual user count may be zero. None of the companies listed in the trust bar are real customers. Most of them are not real companies. Umbrella Corp is fictional and also evil. We do not endorse fictional evil.'],
-		[15, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
-		[16, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
-		[17, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
-		[18, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners, and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
-		[19, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
-		[20, 'Cloudflare operates in 300+ cities as of their last count. We have not independently verified this. We are trusting their website, which, if you think about it, means we are trusting a company\'s marketing page — the very thing our product exists to satirize. The irony is not lost on us. It is, however, stored on their edge network.'],
-		[21, 'None of these people exist. All testimonials are fictional. Any resemblance to actual persons, living or dead, or actual opinions, held or unheld, is purely coincidental. The sourdough starter, however, is real, and does deserve a disclaimer. If you are a real person who would like to provide a real testimonial, please be aware that we will almost certainly make it worse.'],
+		[1, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
+		[2, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
+		[3, '"Dozens" is an approximation. Actual user count may be lower. Actual user count may be zero. None of the companies listed in the trust bar are real customers. Most of them are not real companies. Umbrella Corp is fictional and also evil. We do not endorse fictional evil.'],
+		[4, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
+		[5, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
+		[6, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
+		[7, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners, and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
+		[8, 'We are not affiliated with, endorsed by, or even acknowledged by GitHub, Inc. They do not know we exist, and we intend to keep it that way. The use of GitHub OAuth does not imply a partnership, sponsorship, or any form of relationship beyond "we read their docs."'],
+		[9, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
+		[10, 'Based on internal projections. Actual readership of disclaimer pages across the internet is estimated at 0.003%, which is lower than the percentage of people who read software license agreements, which is itself lower than the percentage of people who read terms of service, which is itself lower than the percentage of people who read footnotes like this one. You are statistically remarkable.'],
+		[11, 'Cloudflare operates in 300+ cities as of their last count. We have not independently verified this. We are trusting their website, which, if you think about it, means we are trusting a company\'s marketing page — the very thing our product exists to satirize. The irony is not lost on us. It is, however, stored on their edge network.'],
+		[12, 'None of these people exist. All testimonials are fictional. Any resemblance to actual persons, living or dead, or actual opinions, held or unheld, is purely coincidental. The sourdough starter, however, is real, and does deserve a disclaimer. If you are a real person who would like to provide a real testimonial, please be aware that we will almost certainly make it worse.'],
 	];
 
 	const items = notes
