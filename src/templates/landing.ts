@@ -12,7 +12,7 @@ function heroSection(): string {
 			<em>Disclaimer pages for things that probably don't need them. This is satire. Obviously.</em>
 		</p>
 		<a href="/login" class="btn btn-primary" style="font-size: 1rem; padding: 0.8rem 2rem;">
-			Get Started &mdash; It's Free${fn(1)}
+			Get Started &mdash; It's Free<sup style="font-size: 0.6em;">1</sup>
 		</a>
 	</section>`;
 }
