@@ -176,6 +176,51 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			font-size: 0.9rem;
 		}
 
+		/* Tabs */
+		.tabs {
+			display: flex;
+			gap: 0;
+			border-bottom: 2px solid var(--border);
+			margin-bottom: 1.5rem;
+		}
+		.tab {
+			padding: 0.6rem 1.5rem;
+			border: none;
+			background: none;
+			cursor: pointer;
+			border-bottom: 2px solid transparent;
+			margin-bottom: -2px;
+			font: inherit;
+			font-size: 0.95rem;
+			color: var(--muted);
+			transition: color 0.15s, border-color 0.15s;
+		}
+		.tab:hover { color: var(--fg); }
+		.tab.active { color: var(--fg); font-weight: 600; border-bottom-color: var(--fg); }
+		.tab-panel { display: none; }
+		.tab-panel.active { display: block; }
+
+		/* Form + preview side-by-side */
+		.form-preview {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 1.5rem;
+			align-items: start;
+		}
+		.preview-column { position: sticky; top: 1rem; }
+		.preview-frame {
+			width: 100%;
+			height: 80vh;
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			background: #fff;
+		}
+		@media (max-width: 768px) {
+			.form-preview { grid-template-columns: 1fr; }
+			.preview-column { position: static; }
+			.preview-frame { height: 50vh; }
+		}
+
 		/* Pricing grid — cards flush with vertical dividers */
 		.pricing-grid {
 			display: grid;
