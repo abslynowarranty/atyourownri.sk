@@ -140,6 +140,7 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 			padding: 2.5rem 2rem;
 			border-top: 1px solid var(--border);
 		}
+		.fn-section a { text-decoration: underline; }
 		.fn-section > div {
 			max-width: 1200px;
 			margin: 0 auto;
@@ -206,7 +207,7 @@ export function layout(title: string, body: string, options?: { navHtml?: string
 		<div class="nav-links">
 			<a href="/pricing">Pricing</a>
 			<a href="/#faq">FAQ</a>
-			${options?.navHtml ?? '<a href="/login" class="btn btn-primary">Sign in with GitHub</a>'}
+			${options?.navHtml ?? '<a href="/login" class="btn btn-primary">Sign in</a>'}
 		</div>
 	</nav>
 	<main>
