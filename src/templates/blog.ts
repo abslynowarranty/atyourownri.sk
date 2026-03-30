@@ -4,7 +4,7 @@ const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`
 
 function articleBody(): string {
 	return `
-	<section style="padding: 4rem 2rem 0;">
+	<section style="padding: 4rem 2rem;">
 		<div class="container" style="max-width: 680px;">
 			<p class="kicker mb-4">Blog</p>
 			<h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; line-height: 1.25;">
