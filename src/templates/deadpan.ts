@@ -10,7 +10,7 @@ export function deadpanDisclaimer(page: Page): string {
 	const url = page.url;
 
 	const clauseLines = clauses.length > 0
-		? clauses.map(c => `<li>${escapeHtml(c)}.</li>`).join('\n\t\t\t\t')
+		? clauses.map(c => `<li>You may experience ${escapeHtml(c)}.</li>`).join('\n\t\t\t\t')
 		: `<li>Whatever happens, happens.</li>`;
 
 	return disclaimerShell(name, `
