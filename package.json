@@ -5,7 +5,7 @@
 	"scripts": {
 		"dev": "wrangler dev --config wrangler.dev.toml",
 		"deploy": "wrangler deploy",
-		"db:migrate": "wrangler d1 execute atyourownrisk-db --file=src/db/schema.sql"
+		"db:migrate": "wrangler d1 execute atyourownrisk --file=src/db/schema.sql"
 	},
 	"devDependencies": {
 		"@cloudflare/workers-types": "^4.20250327.0",

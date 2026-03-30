@@ -4,17 +4,20 @@ compatibility_date = "2025-03-27"
 
 [[rules]]
 type = "Data"
-globs = ["**/*.ttf"]
+globs = [ "**/*.ttf" ]
 
-routes = [
-	{ pattern = "atyourownri.sk/*", zone_name = "atyourownri.sk" },
-	{ pattern = "*.atyourownri.sk/*", zone_name = "atyourownri.sk" },
-]
+[[rules.routes]]
+pattern = "atyourownri.sk/*"
+zone_name = "atyourownri.sk"
+
+[[rules.routes]]
+pattern = "*.atyourownri.sk/*"
+zone_name = "atyourownri.sk"
 
 [[d1_databases]]
-binding = "DB"
-database_name = "atyourownrisk-db"
-database_id = "placeholder-replace-after-creation"
+binding = "atyourownrisk"
+database_name = "atyourownrisk"
+database_id = "c6fb60e1-7dbb-4f3b-96d9-205b1e296bdc"
 
 [[r2_buckets]]
 binding = "OG_IMAGES"
