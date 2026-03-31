@@ -78,7 +78,12 @@ export function termsPage(): string {
 		<h3>5. User Content</h3>
 		<p>You retain ownership of the disclaimer pages you create. We claim no intellectual property rights over your content, primarily because we do not have a legal team to enforce such a claim, but also because we genuinely do not want it. Your disclaimers are yours. Please take them with you if you leave.</p>
 
-		<h3>6. Prohibited Uses</h3>
+		<h3>6. User-Generated Content &amp; Subdomains</h3>
+		<p>Disclaimer pages are created by you, hosted by us, and read by no one. Each page lives on a subdomain you chose, contains text you wrote, and expresses sentiments that are entirely yours. We are the infrastructure. You are the author. The distinction matters.</p>
+		<p>We do not pre-screen, monitor, edit, or endorse user content. We do not exercise editorial control over your disclaimers, and we do not review them before they go live. We have neither the staff nor the inclination. This is by design, not by oversight.</p>
+		<p>If you believe a disclaimer page hosted on our platform contains content that is unlawful or infringes your rights, contact <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a> with the subdomain in question and the nature of your concern. We will review it promptly. We may remove it. We reserve the right to also remove content that violates these Terms, though we will not go looking for it. We built a tool. What you do with it is between you and your conscience.</p>
+
+		<h3>7. Prohibited Uses</h3>
 		<p>You may not use the Service to:</p>
 		<ul style="margin: 0.5rem 0 1rem 1.5rem; list-style: disc;">
 			<li>Create disclaimers for anything illegal</li>
@@ -90,34 +95,34 @@ export function termsPage(): string {
 		</ul>
 		<p>Violation of these terms may result in account termination, which, given our lack of monitoring infrastructure, would require you to report yourself.</p>
 
-		<h3>7. Intellectual Property</h3>
+		<h3>8. Intellectual Property</h3>
 		<p>The Service, its original content, features, and functionality are owned by Absolutely No Warranty Ltd. This name is not a joke. It is the name we chose. It is also, coincidentally, an accurate description of what we offer.</p>
 
-		<h3>8. Limitation of Liability</h3>
+		<h3>9. Limitation of Liability</h3>
 		<p>To the maximum extent permitted by applicable law, Absolutely No Warranty Ltd. shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of the Service. Our total liability is limited to the amount you paid us, which is $0.00. We acknowledge that this is not a generous cap. It is the only cap available to us.</p>
 
-		<h3>9. Indemnification</h3>
+		<h3>10. Indemnification</h3>
 		<p>You agree to indemnify and hold harmless Absolutely No Warranty Ltd. from any claims, damages, or expenses arising from your use of the Service. In practice, this means that if someone sues us because of something you did, we would like you to feel bad about it. Beyond that, our enforcement capabilities are limited.</p>
 
-		<h3>10. Termination</h3>
+		<h3>11. Termination</h3>
 		<p>We may terminate or suspend your account at any time, for any reason, without notice. You may also terminate your account at any time by deleting it. Either way, your disclaimer pages will cease to exist. They were, in the end, temporary — much like everything else.</p>
 
-		<h3>11. Business Continuity</h3>
+		<h3>12. Business Continuity</h3>
 		<p>Our bus factor is 1. Our truck factor is also 1. Our "slightly inconvenient traffic" factor is 1. We are aware this is not ideal. In the event that the sole employee of Absolutely No Warranty Ltd. is unavailable, the service will continue to run because it is a Cloudflare Worker and does not know or care whether we are alive. The all-hands meeting will be cancelled. This will save 0 minutes, because the all-hands meeting is one person staring at a wall.</p>
 
-		<h3>12. Changes to Terms</h3>
+		<h3>13. Changes to Terms</h3>
 		<p>We reserve the right to modify these Terms at any time. We will not notify you of changes because we do not have your email address. We have your GitHub username, but we are not going to open an issue on your repositories. If you are concerned about changes, we recommend bookmarking this page and checking it periodically. You will not do this. Nobody does this.</p>
 
-		<h3>13. Governing Law</h3>
+		<h3>14. Governing Law</h3>
 		<p>These Terms shall be governed by the laws of the jurisdiction in which you are reading them, unless that jurisdiction has laws that would make our service illegal, in which case these Terms shall be governed by the law of common sense and the general vibe of the situation.</p>
 
-		<h3>14. Severability</h3>
+		<h3>15. Severability</h3>
 		<p>If any provision of these Terms is found to be unenforceable, the remaining provisions shall continue in full force and effect. Given that none of these provisions have ever been tested in court, and we sincerely hope they never will be, this clause is purely decorative.</p>
 
-		<h3>15. Entire Agreement</h3>
+		<h3>16. Entire Agreement</h3>
 		<p>These Terms constitute the entire agreement between you and Absolutely No Warranty Ltd. regarding the Service. There are no side agreements, verbal understandings, or secret handshakes. If there were a secret handshake, we would have put it in the README.</p>
 
-		<h3>16. Contact</h3>
+		<h3>17. Contact</h3>
 		<p>Questions about these Terms may be directed to <a href="${mailto('no@atyourownri.sk', pick(TERMS_MAILTO))}">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
 	`);
 }

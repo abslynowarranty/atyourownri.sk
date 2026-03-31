@@ -11,7 +11,7 @@ import { generateOgImage, deleteOgImage } from '../og/generate';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
 
-type SlugCategory = 'infra' | 'route' | 'admin' | 'brand' | 'profanity';
+type SlugCategory = 'infra' | 'route' | 'admin' | 'brand';
 
 // Pool of rejection messages per category — one is picked at random
 const CATEGORY_MESSAGES: Record<SlugCategory, string[]> = {
@@ -37,15 +37,6 @@ const CATEGORY_MESSAGES: Record<SlugCategory, string[]> = {
 		"We're flattered, but that one's ours.",
 		'That slug is part of our brand identity, such as it is.',
 		"We need that one. For reasons. Don't worry about it.",
-	],
-	profanity: [
-		'No.',
-		"Let's not.",
-		'Denied.',
-		'That slug is not available. You know why.',
-		"We checked with HR. We don't have HR, but if we did, they'd say no.",
-		'Our content policy is short: not that.',
-		"That's a no from us.",
 	],
 };
 
@@ -80,15 +71,6 @@ const RESERVED_SLUGS: Record<string, SlugCategory> = {
 	'settings': 'admin', 'account': 'admin', 'root': 'admin', 'postmaster': 'admin',
 	// Brand / meta
 	'atyourownrisk': 'brand', 'warranty': 'brand',
-	// Profanity / slurs
-	'ass': 'profanity', 'asshole': 'profanity', 'bastard': 'profanity', 'bitch': 'profanity',
-	'bollocks': 'profanity', 'cock': 'profanity', 'cunt': 'profanity', 'damn': 'profanity',
-	'dick': 'profanity', 'dildo': 'profanity', 'fuck': 'profanity', 'motherfucker': 'profanity',
-	'nigger': 'profanity', 'nigga': 'profanity', 'piss': 'profanity', 'prick': 'profanity',
-	'pussy': 'profanity', 'shit': 'profanity', 'slut': 'profanity', 'twat': 'profanity',
-	'wanker': 'profanity', 'whore': 'profanity', 'retard': 'profanity', 'fag': 'profanity',
-	'faggot': 'profanity', 'tranny': 'profanity', 'kike': 'profanity', 'spic': 'profanity',
-	'chink': 'profanity', 'gook': 'profanity',
 };
 
 /** Returns a rejection message if the slug is reserved, or undefined if it's available. */
