@@ -53,7 +53,7 @@ const CATEGORY_MESSAGES: Record<SlugCategory, string[]> = {
 const SLUG_MESSAGES: Record<string, string> = {
 	'admin': "Nice try. Every bot on the internet is also looking for /admin. You're in crowded company.",
 	'warranty': 'Absolutely not. The irony would collapse into a singularity.',
-	'disclaimer': 'A disclaimer for a disclaimer? We admire the recursion, but no.',
+	'disclaimer': "We already have one. It disclaims itself. Adding yours would create a paradox we've only just recovered from.",
 	'atyourownrisk': "That's literally us. You can't disclaim us on our own platform. That's a paradox we're not equipped to handle.",
 	'login': "If we let you have this, nobody could log in. Including you.",
 	'dashboard': 'Then where would you go to manage it? Exactly.',
@@ -73,13 +73,13 @@ const RESERVED_SLUGS: Record<string, SlugCategory> = {
 	'static': 'infra', 'media': 'infra',
 	// Site routes
 	'login': 'route', 'logout': 'route', 'auth': 'route', 'dashboard': 'route', 'og': 'route',
-	'pricing': 'route', 'terms': 'route', 'privacy': 'route', 'cookies': 'route', 'demo': 'route',
+	'pricing': 'route', 'terms': 'route', 'privacy': 'route', 'cookies': 'route', 'demo': 'route', 'disclaimer': 'route',
 	'changelog': 'route', 'status': 'route', 'case-study': 'route', 'blog': 'route',
 	// Administrative
 	'admin': 'admin', 'help': 'admin', 'support': 'admin', 'abuse': 'admin', 'billing': 'admin',
 	'settings': 'admin', 'account': 'admin', 'root': 'admin', 'postmaster': 'admin',
 	// Brand / meta
-	'atyourownrisk': 'brand', 'disclaimer': 'brand', 'warranty': 'brand',
+	'atyourownrisk': 'brand', 'warranty': 'brand',
 	// Profanity / slurs
 	'ass': 'profanity', 'asshole': 'profanity', 'bastard': 'profanity', 'bitch': 'profanity',
 	'bollocks': 'profanity', 'cock': 'profanity', 'cunt': 'profanity', 'damn': 'profanity',

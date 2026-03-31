@@ -382,6 +382,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			<a href="/terms" style="color: var(--muted); margin: 0 0.75rem;">Terms</a>
 			<a href="/privacy" style="color: var(--muted); margin: 0 0.75rem;">Privacy</a>
 			<a href="/cookies" style="color: var(--muted); margin: 0 0.75rem;">Cookies</a>
+			<a href="/disclaimer" style="color: var(--muted); margin: 0 0.75rem;">Disclaimer</a>
 		</div>
 		<div style="margin-bottom: 0.25rem; font-size: 0.75rem; color: #a8a29e;">An <a href="https://absolutelynowarranty.com" style="color: #a8a29e;">Absolutely No Warranty</a> company</div>
 		&copy; 2026 atyourownri.sk <span style="color: var(--accent); font-weight: 800;">!</span>

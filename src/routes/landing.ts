@@ -1,7 +1,7 @@
 import { Env } from '../env';
 import { landingPage } from '../templates/landing';
 import { pricingPage, demoPage } from '../templates/pricing';
-import { termsPage, privacyPage, cookiePage } from '../templates/legal';
+import { termsPage, privacyPage, cookiePage, disclaimerPage } from '../templates/legal';
 import { changelogPage } from '../templates/changelog';
 import { statusPage } from '../templates/status';
 import { caseStudyPage } from '../templates/case-study';
@@ -22,6 +22,8 @@ export async function handleRootDomain(_request: Request, _env: Env, path: strin
 			return html(privacyPage());
 		case '/cookies':
 			return html(cookiePage());
+		case '/disclaimer':
+			return html(disclaimerPage());
 		case '/changelog':
 			return html(changelogPage());
 		case '/status':

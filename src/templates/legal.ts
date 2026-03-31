@@ -271,3 +271,28 @@ export function cookiePage(): string {
 		<p>If you have questions about our cookie, you may contact <a href="${mailto('no@atyourownri.sk', pick(COOKIE_MAILTO))}">no@atyourownri.sk</a>. Please include the word "cookie" in the subject line so we can distinguish your email from the other emails we do not read.</p>
 	`);
 }
+
+export function disclaimerPage(): string {
+	return legalPage('Disclaimer', 'continuously', `
+		<h3>1. What This Is</h3>
+		<p>This is a disclaimer for a disclaimer generator. If you were looking for a disclaimer about something else, you are in the wrong place, but you are welcome to stay. By reading this, you acknowledge that you are reading a disclaimer about a service that makes disclaimers, and that this is a sentence you have now read with your own eyes.</p>
+
+		<h3>2. What This Is Not</h3>
+		<p>This is not a legal document. This is not legal advice. This is not a contract, a warranty, a guarantee, a promise, a pinky swear, or a binding resolution of any kind. If you are relying on this disclaimer for legal protection, you are relying on a satirical website's disclaimer about itself, and we would gently suggest reconsidering the chain of decisions that brought you here.</p>
+
+		<h3>3. The Product</h3>
+		<p>atyourownri.sk generates disclaimer pages. These pages are satirical. They carry no legal weight. They are funny — or at least they are intended to be funny. Whether they succeed is between you and your sense of humor. We cannot be held liable for jokes that do not land.</p>
+
+		<h3>4. Fitness for Purpose</h3>
+		<p>This product is not fit for any particular purpose. It is not fit for general purposes either. It exists in a state of purposelessness that we have chosen to interpret as freedom. If you find a purpose for it, that is your business. We hope it brings you joy, or at minimum, a subdomain.</p>
+
+		<h3>5. Accuracy</h3>
+		<p>Nothing on this website should be interpreted as fact, advice, or a statement of intent. The pricing page quotes prices for products that cannot be purchased. The status page monitors systems that are named after feelings. The case study is about a fictional company from a 1999 film. The blog announced a fundraising round of $0. If any content on this website is accidentally accurate, we apologize and will correct it promptly.</p>
+
+		<h3>6. Recursion</h3>
+		<p>You are reading a disclaimer on a disclaimer generator. The disclaimer generator can also generate a disclaimer for the disclaimer you are currently reading, which would itself require a disclaimer, which we could also generate. We have chosen to stop here. The recursion ends at this paragraph. You are safe. Probably.</p>
+
+		<h3>7. Use at Your Own Risk</h3>
+		<p>atyourownri.sk is provided at your own risk. This is not a new development. The risk is in the domain name. It has been in the domain name this entire time. We cannot make this any clearer without registering a second domain, and we have already exceeded our ambition budget for the year.</p>
+	`);
+}
