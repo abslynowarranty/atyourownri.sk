@@ -58,7 +58,7 @@ const SLUG_MESSAGES: Record<string, string> = {
 	'login': "If we let you have this, nobody could log in. Including you.",
 	'dashboard': 'Then where would you go to manage it? Exactly.',
 	'status': 'This is where we pretend to monitor things. It stays.',
-	'blog': 'Our blog has one post. It deserves its subdomain.',
+	'blog': 'Our blog has two posts. Both deserve their subdomain.',
 	'support': "We don't offer support. Making a page about it would just raise expectations.",
 	'billing': 'There is no billing. There has never been billing. This slug is a monument to that fact.',
 	'pricing': "Our pricing page already says $0 in several creative ways. We can't let you outdo it.",

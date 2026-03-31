@@ -147,7 +147,7 @@ function comparisonTable(): string {
 		['Disclaimer pages' + fn(4),        `${MAX_PAGES}`, '25',         '100',        'Unlimited'],
 		['Visitors/mo' + fn(2),             '1,000',        '50,000',     '500,000',    'Unlimited'],
 		['Tones' + fn(5),                   '2',            '5',          'All',        'All'],
-		['Custom clauses per page', '5',            'Unlimited',  'Unlimited',  'Unlimited'],
+		['Clauses per page', '5',            'Unlimited',  'Unlimited',  'Unlimited'],
 		['Seats' + fn(9),                   '1',            '1',          '25',         'Unlimited'],
 		['Subdomain',               '\u2713',       '\u2713',     '\u2713',     '\u2713'],
 		['Custom verb',             '\u2713',       '\u2713',     '\u2713',     '\u2713'],
