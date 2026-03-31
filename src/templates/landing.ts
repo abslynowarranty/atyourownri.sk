@@ -3,7 +3,7 @@ import { MAX_PAGES } from '../env';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function heroSection(): string {
+function heroSection(host: string): string {
 	return `
 	<section class="text-center" style="padding: 6rem 2rem 3rem;">
 		<p class="kicker mb-4">
@@ -17,7 +17,7 @@ function heroSection(): string {
 			for things that probably don't need them.
 		</p>
 		<p class="text-muted" style="font-size: 0.95rem; max-width: 480px; margin: 0 auto 2.5rem;">
-			Use atyourownri.sk at your own risk. <em>This is satire. Obviously.</em>
+			Use ${host} at your own risk. <em>This is satire. Obviously.</em>
 		</p>
 		<div class="flex-center" style="gap: 1rem;">
 			<a href="/dashboard" class="btn btn-primary btn-lg">
@@ -106,12 +106,12 @@ function howItWorksSection(): string {
 	</section>`;
 }
 
-function valuePropSection(): string {
+function valuePropSection(host: string): string {
 	return `
 	<section class="section">
 		<div class="container">
 			<h2 class="section-title">
-				Why atyourownri.sk?
+				Why ${host}?
 			</h2>
 			<p class="section-subtitle" style="margin-bottom: 2.5rem;">
 				Because the world needed one more SaaS product. Here it is.
@@ -142,7 +142,7 @@ function valuePropSection(): string {
 				<div class="card">
 					<h3 class="mb-2">Subdomain vanity</h3>
 					<p class="text-muted text-sm">
-						Every disclaimer gets its own subdomain. <code>your-thing.atyourownri.sk</code>.
+						Every disclaimer gets its own subdomain. <code>your-thing.${host}</code>.
 						Put it in your README. Put it in your email signature. Put it on your resume.
 						We won't judge.
 					</p>
@@ -166,7 +166,7 @@ function valuePropSection(): string {
 	</section>`;
 }
 
-function testimonialsSection(): string {
+function testimonialsSection(host: string): string {
 	const testimonials: [string, string, string][] = [
 		[
 			'I added a disclaimer page to my weekend project and now it feels like a real product. It isn\'t. But it feels like one.',
@@ -179,7 +179,7 @@ function testimonialsSection(): string {
 			'Head of Compliance, [Stealth Mode]',
 		],
 		[
-			'I put my sourdough starter on atyourownri.sk. It now has more legal protection than most npm packages.',
+			'I put my sourdough starter on ' + host + '. It now has more legal protection than most npm packages.',
 			'Priya V.',
 			'SRE Lead, A Series B Company',
 		],
@@ -256,14 +256,14 @@ function faqSection(): string {
 	</section>`;
 }
 
-function footnotesSection(): string {
+function footnotesSection(host: string): string {
 	const notes: [number, string][] = [
 		[1, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
 		[2, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
 		[3, 'None of the companies listed are real customers. Some of them are not real companies. The rest are real companies that no longer exist, which, if anything, strengthens the case for disclaimer infrastructure. We are not saying a disclaimer page would have saved them. We are saying it couldn\'t have hurt. Hooli is fictional, but the point stands.'],
 		[4, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
 		[5, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
-		[6, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
+		[6, 'The number of lawsuits prevented by ' + host + ' is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
 		[7, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners (well, one, but it does not collect consent and it cannot be dismissed, so we are counting it as decoration), and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
 		[8, 'We are not affiliated with, endorsed by, or even acknowledged by GitHub, Inc. They do not know we exist, and we intend to keep it that way. The use of GitHub OAuth does not imply a partnership, sponsorship, or any form of relationship beyond "we read their docs."'],
 		[9, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
@@ -287,20 +287,21 @@ function footnotesSection(): string {
 	</section>`;
 }
 
-export function landingPage(): string {
+export function landingPage(host: string): string {
 	return layout('At Your Own Risk as a Service', `
-		${heroSection()}
+		${heroSection(host)}
 		${socialProofSection()}
 		${metricsSection()}
 		${howItWorksSection()}
-		${valuePropSection()}
-		${testimonialsSection()}
+		${valuePropSection(host)}
+		${testimonialsSection(host)}
 		${faqSection()}
-		${footnotesSection()}
+		${footnotesSection(host)}
 	`, {
+		host,
 		meta: {
 			description: 'The industry-leading platform for generating disclaimer pages for things that probably don\'t need them.',
-			ogTitle: 'atyourownri.sk — Disclaimer Infrastructure for the Modern Web™',
+			ogTitle: `${host} — Disclaimer Infrastructure for the Modern Web™`,
 			ogDescription: 'Every thing deserves a disclaimer. Generate one in seconds. Use it at your own risk.',
 		},
 	});

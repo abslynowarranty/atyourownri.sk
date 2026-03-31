@@ -163,7 +163,7 @@ function incidentLog(): string {
 	${items}`;
 }
 
-export function statusPage(): string {
+export function statusPage(host: string): string {
 	return layout('Status', `
 		<section class="section">
 			<div class="container" style="max-width: 740px;">
@@ -181,9 +181,10 @@ export function statusPage(): string {
 			</div>
 		</section>
 	`, {
+		host,
 		meta: {
 			description: 'Real-time monitoring of our disclaimer infrastructure. Everything is probably fine.',
-			ogTitle: 'Status — atyourownri.sk',
+			ogTitle: `Status — ${host}`,
 			ogDescription: 'All systems operational. Uptime: 99.97% (measured in dog years).',
 		},
 	});

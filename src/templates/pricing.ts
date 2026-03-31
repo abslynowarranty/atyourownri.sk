@@ -401,7 +401,7 @@ function badgeScript(): string {
 	</script>`;
 }
 
-export function pricingPage(): string {
+export function pricingPage(host: string): string {
 	return layout('Pricing', `
 		${heroSection()}
 		${tiersSection()}
@@ -412,15 +412,16 @@ export function pricingPage(): string {
 		${badgeScript()}
 		${annualToggleScript()}
 	`, {
+		host,
 		meta: {
 			description: 'Free forever. No credit card, no catch, no revenue model. All tiers are identical.',
-			ogTitle: 'Pricing — atyourownri.sk',
+			ogTitle: `Pricing — ${host}`,
 			ogDescription: 'Three pricing tiers, all free, all identical. Enterprise inquiries welcome.',
 		},
 	});
 }
 
-export function demoPage(): string {
+export function demoPage(host: string): string {
 	return layout('Book a Demo', `
 		<section class="section">
 			<div class="container" style="max-width: 640px;">
@@ -438,7 +439,7 @@ export function demoPage(): string {
 						A Solutions Engineer joins a 30-minute Zoom call, shares their screen, navigates
 						to the landing page you just came from, reads it to you, and then asks if you
 						have any questions. You do not. The call could have been a link. The link is
-						<a href="/" style="color: var(--accent);">atyourownri.sk</a>. You are already here.
+						<a href="/" style="color: var(--accent);">${host}</a>. You are already here.
 					</p>
 					<p class="text-muted text-sm" style="line-height: 1.8;">
 						The Solutions Engineer does not exist. We do not have Solutions Engineers. We do
@@ -493,9 +494,10 @@ export function demoPage(): string {
 			</div>
 		</section>
 	`, {
+		host,
 		meta: {
 			description: 'Book a 30-minute call where we show you the website you are already on.',
-			ogTitle: 'Book a Demo — atyourownri.sk',
+			ogTitle: `Book a Demo — ${host}`,
 			ogDescription: 'The demo is the product. You are already using it.',
 		},
 	});

@@ -2,7 +2,7 @@ import { layout } from './layout';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function changelogEntries(): string {
+function changelogEntries(host: string): string {
 	const entries: { version: string; date: string; title: string; body: string }[] = [
 		{
 			version: 'v2.5.0',
@@ -68,13 +68,13 @@ function changelogEntries(): string {
 			version: 'v1.1.0',
 			date: 'November 10, 2025',
 			title: 'Subdomain support',
-			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.atyourownri.sk</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony. Zero external dependencies were added.${fn(2)}`,
+			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.${host}</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony. Zero external dependencies were added.${fn(2)}`,
 		},
 		{
 			version: 'v1.0.0',
 			date: 'October 1, 2025',
 			title: 'Initial launch',
-			body: `atyourownri.sk is live. Lawyers consulted: 0. Frameworks used: 0. Regrets: TBD. We built a platform for generating disclaimer pages for things that don't need them. The market demand for this product is unverified. The product exists regardless.${fn(1)}`,
+			body: `${host} is live. Lawyers consulted: 0. Frameworks used: 0. Regrets: TBD. We built a platform for generating disclaimer pages for things that don't need them. The market demand for this product is unverified. The product exists regardless.${fn(1)}`,
 		},
 	];
 
@@ -115,7 +115,7 @@ function changelogFootnotes(): string {
 	</section>`;
 }
 
-export function changelogPage(): string {
+export function changelogPage(host: string): string {
 	return layout('Changelog', `
 		<section class="section">
 			<div class="container" style="max-width: 740px;">
@@ -127,14 +127,15 @@ export function changelogPage(): string {
 					A chronological record of features added, bugs introduced, and warranties voided.
 					Subscribe to our RSS feed. Just kidding, we don't have one.
 				</p>
-				${changelogEntries()}
+				${changelogEntries(host)}
 			</div>
 		</section>
 		${changelogFootnotes()}
 	`, {
+		host,
 		meta: {
 			description: 'A chronological record of features added, bugs introduced, and warranties voided.',
-			ogTitle: 'Changelog — atyourownri.sk',
+			ogTitle: `Changelog — ${host}`,
 			ogDescription: 'What\'s new and what we broke. Follow the evolution of disclaimer infrastructure.',
 		},
 	});

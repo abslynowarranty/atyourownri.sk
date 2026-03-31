@@ -50,7 +50,7 @@ const COOKIE_MAILTO: MailtoTemplate[] = [
 	{ subject: 'Cookie complaint', body: 'Dear cookie department,\n\nOne cookie is not enough. I would like more cookies. Chocolate chip, if possible.\n\n' },
 ];
 
-function legalPage(title: string, updated: string, body: string): string {
+function legalPage(title: string, updated: string, body: string, host: string): string {
 	return layout(title, `
 	<section class="section">
 		<div class="container" style="max-width: 700px;">
@@ -58,13 +58,13 @@ function legalPage(title: string, updated: string, body: string): string {
 			<p class="text-muted mb-8"><em>Last updated: ${updated}</em></p>
 			<div class="prose">${body}</div>
 		</div>
-	</section>`);
+	</section>`, { host });
 }
 
-export function termsPage(): string {
+export function termsPage(host: string): string {
 	return legalPage('Terms of Service', 'when we felt like it', `
 		<h3>1. Acceptance of Terms</h3>
-		<p>By accessing or using atyourownri.sk ("the Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may close this tab. We will not know you were here. We have no analytics. Your departure will be unrecorded and unmourned.</p>
+		<p>By accessing or using ${host} ("the Service"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, you may close this tab. We will not know you were here. We have no analytics. Your departure will be unrecorded and unmourned.</p>
 
 		<h3>2. Description of Service</h3>
 		<p>The Service allows you to create disclaimer pages for your projects, products, events, and miscellaneous endeavours. These disclaimer pages are satirical in nature and carry no legal weight whatsoever. If you are relying on this service for actual legal protection, you have made a series of decisions that we cannot help you with.</p>
@@ -125,13 +125,13 @@ export function termsPage(): string {
 
 		<h3>17. Contact</h3>
 		<p>Questions about these Terms may be directed to <a href="${mailto('no@atyourownri.sk', pick(TERMS_MAILTO))}">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
-	`);
+	`, host);
 }
 
-export function privacyPage(): string {
+export function privacyPage(host: string): string {
 	return legalPage('Privacy Policy', 'just now, probably', `
 		<h3>1. Information We Collect</h3>
-		<p>Absolutely No Warranty Ltd. ("we," "us," "the Company," "that one website") operates atyourownri.sk. This Privacy Policy describes how we handle your information. "Handle" is a strong word. "Briefly touch and then leave alone" is more accurate.</p>
+		<p>Absolutely No Warranty Ltd. ("we," "us," "the Company," "that one website") operates ${host}. This Privacy Policy describes how we handle your information. "Handle" is a strong word. "Briefly touch and then leave alone" is more accurate.</p>
 		<p>When you sign in with GitHub, we receive your GitHub user ID and username. We store these so we know which disclaimer pages belong to you. We did not design a more elaborate data collection scheme because we could not think of a reason to, and also because building forms is tedious.</p>
 
 		<h3>2. Information We Don't Collect</h3>
@@ -172,13 +172,13 @@ export function privacyPage(): string {
 
 		<h3>12. Contact</h3>
 		<p>For privacy-related inquiries, contact <a href="${mailto('no@atyourownri.sk', pick(PRIVACY_CONTACT_MAILTO))}">no@atyourownri.sk</a>. We will read your email, nod thoughtfully, and respond within a timeframe best described as "when we get to it."</p>
-	`);
+	`, host);
 }
 
-export function cookiePage(): string {
+export function cookiePage(host: string): string {
 	return legalPage('Cookie Policy', 'reluctantly', `
 		<h3>Overview</h3>
-		<p>This Cookie Policy explains how Absolutely No Warranty Ltd., operating as atyourownri.sk ("we," "us," "our," "the cookie people"), uses cookies. We use one cookie. This policy could have been one sentence, but convention demands more, and we are nothing if not conventional.</p>
+		<p>This Cookie Policy explains how Absolutely No Warranty Ltd., operating as ${host} ("we," "us," "our," "the cookie people"), uses cookies. We use one cookie. This policy could have been one sentence, but convention demands more, and we are nothing if not conventional.</p>
 
 		<h3>What Are Cookies</h3>
 		<p>Cookies are small text files stored on your device by your web browser. They are used by websites for a variety of purposes, including keeping you logged in, tracking your behavior across the internet, building detailed advertising profiles about you, and slowly eroding your sense of online privacy. We use them for the first purpose only.</p>
@@ -275,10 +275,10 @@ export function cookiePage(): string {
 
 		<h3>Contact</h3>
 		<p>If you have questions about our cookie, you may contact <a href="${mailto('no@atyourownri.sk', pick(COOKIE_MAILTO))}">no@atyourownri.sk</a>. Please include the word "cookie" in the subject line so we can distinguish your email from the other emails we do not read.</p>
-	`);
+	`, host);
 }
 
-export function disclaimerPage(): string {
+export function disclaimerPage(host: string): string {
 	return legalPage('Disclaimer', 'continuously', `
 		<h3>1. What This Is</h3>
 		<p>This is a disclaimer for a disclaimer generator. If you were looking for a disclaimer about something else, you are in the wrong place, but you are welcome to stay. By reading this, you acknowledge that you are reading a disclaimer about a service that makes disclaimers, and that this is a sentence you have now read with your own eyes.</p>
@@ -287,7 +287,7 @@ export function disclaimerPage(): string {
 		<p>This is not a legal document. This is not legal advice. This is not a contract, a warranty, a guarantee, a promise, a pinky swear, or a binding resolution of any kind. If you are relying on this disclaimer for legal protection, you are relying on a satirical website's disclaimer about itself, and we would gently suggest reconsidering the chain of decisions that brought you here.</p>
 
 		<h3>3. The Product</h3>
-		<p>atyourownri.sk generates disclaimer pages. These pages are satirical. They carry no legal weight. They are funny — or at least they are intended to be funny. Whether they succeed is between you and your sense of humor. We cannot be held liable for jokes that do not land.</p>
+		<p>${host} generates disclaimer pages. These pages are satirical. They carry no legal weight. They are funny — or at least they are intended to be funny. Whether they succeed is between you and your sense of humor. We cannot be held liable for jokes that do not land.</p>
 
 		<h3>4. Fitness for Purpose</h3>
 		<p>This product is not fit for any particular purpose. It is not fit for general purposes either. It exists in a state of purposelessness that we have chosen to interpret as freedom. If you find a purpose for it, that is your business. We hope it brings you joy, or at minimum, a subdomain.</p>
@@ -299,10 +299,10 @@ export function disclaimerPage(): string {
 		<p>You are reading a disclaimer on a disclaimer generator. The disclaimer generator can also generate a disclaimer for the disclaimer you are currently reading, which would itself require a disclaimer, which we could also generate. We have chosen to stop here. The recursion ends at this paragraph. You are safe. Probably.</p>
 
 		<h3>7. Use at Your Own Risk</h3>
-		<p>atyourownri.sk is provided at your own risk. This is not a new development. The risk is in the domain name. It has been in the domain name this entire time. We cannot make this any clearer without registering a second domain, and we have already exceeded our ambition budget for the year.</p>
+		<p>${host} is provided at your own risk. This is not a new development. The risk is in the domain name. It has been in the domain name this entire time. We cannot make this any clearer without registering a second domain, and we have already exceeded our ambition budget for the year.</p>
 
 		<h3 id="ugc">8. User-Generated Pages</h3>
-		<p>Disclaimer pages on subdomains of atyourownri.sk (e.g. <code>something.atyourownri.sk</code>) are created by users, not by us. We provide the templates and the infrastructure. Users provide the words. We do not review, approve, or endorse any of it. If a disclaimer page says something objectionable, inaccurate, or confusing, that is between its author and the consequences of their choices.</p>
+		<p>Disclaimer pages on subdomains of ${host} (e.g. <code>something.${host}</code>) are created by users, not by us. We provide the templates and the infrastructure. Users provide the words. We do not review, approve, or endorse any of it. If a disclaimer page says something objectionable, inaccurate, or confusing, that is between its author and the consequences of their choices.</p>
 		<p>No disclaimer page generated by this service is a legal document, regardless of how convincing it looks. The legalese tone is especially good at looking convincing. It is not. If you arrived at a disclaimer page expecting legal protection, you have been misled — not by us, but by the general concept of taking a satirical website at face value.</p>
-	`);
+	`, host);
 }

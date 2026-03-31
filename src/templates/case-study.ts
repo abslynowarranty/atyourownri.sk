@@ -2,13 +2,13 @@ import { layout } from './layout';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function heroSection(): string {
+function heroSection(host: string): string {
 	return `
 	<section style="padding: 4rem 2rem 2rem;">
 		<div class="container" style="max-width: 740px;">
 			<p class="kicker mb-4">Case Study</p>
 			<h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; line-height: 1.2;">
-				How Initech Reduced Liability Anxiety by 340%${fn(1)} with atyourownri.sk
+				How Initech Reduced Liability Anxiety by 340%${fn(1)} with ${host}
 			</h1>
 			<p class="text-muted mb-6" style="max-width: 560px;">
 				A deep dive into how one enterprise customer${fn(2)} transformed their disclaimer
@@ -43,14 +43,14 @@ function companyOverview(): string {
 	</section>`;
 }
 
-function challengeSection(): string {
+function challengeSection(host: string): string {
 	return `
 	<section style="padding: 0 2rem 3rem;">
 		<div class="container" style="max-width: 740px;">
 			<h2 style="font-size: 1.3rem; margin-bottom: 1rem;">The Challenge</h2>
 			<div class="card mb-6">
 				<p class="text-muted text-sm" style="line-height: 1.8; margin-bottom: 1rem;">
-					Before atyourownri.sk, Initech's disclaimer situation was dire. Their legal team
+					Before ${host}, Initech's disclaimer situation was dire. Their legal team
 					had been drafting disclaimers by hand — each one taking an average of 4.7 business
 					days${fn(4)} and requiring sign-off from three departments, none of which could
 					agree on the Oxford comma.
@@ -96,7 +96,7 @@ function metricsSection(): string {
 	</section>`;
 }
 
-function testimonialSection(): string {
+function testimonialSection(host: string): string {
 	return `
 	<section style="padding: 0 2rem 3rem;">
 		<div class="container" style="max-width: 740px;">
@@ -104,7 +104,7 @@ function testimonialSection(): string {
 			<div class="card mb-4">
 				<blockquote style="font-size: 1.05rem; line-height: 1.8; border-left: 3px solid var(--accent);
 					padding-left: 1rem; margin-bottom: 1rem;">
-					"Before atyourownri.sk, I spent 40% of my week worrying about liability exposure
+					"Before ${host}, I spent 40% of my week worrying about liability exposure
 					for our internal Slack bot. Now I spend that time worrying about other things.
 					The net worry is the same, but it's distributed across more domains, which feels
 					like progress."
@@ -117,7 +117,7 @@ function testimonialSection(): string {
 			<div class="card mb-4">
 				<blockquote style="font-size: 1.05rem; line-height: 1.8; border-left: 3px solid var(--accent);
 					padding-left: 1rem; margin-bottom: 1rem;">
-					"We evaluated 14 disclaimer solutions.${fn(7)} atyourownri.sk, operated by
+					"We evaluated 14 disclaimer solutions.${fn(7)} ${host}, operated by
 					Absolutely No Warranty Ltd. — a name that did not inspire confidence —
 					was the only one that existed. That simplified the decision matrix considerably."
 				</blockquote>
@@ -145,7 +145,7 @@ function ctaSection(): string {
 	</section>`;
 }
 
-function caseStudyFootnotes(): string {
+function caseStudyFootnotes(host: string): string {
 	const notes: [number, string][] = [
 		[1, '"340%" is a metric we invited Derek to self-report. He chose this number because it "felt right." We did not verify it. Verification would require a baseline measurement of "liability anxiety," a concept that does not have a unit of measurement. Yet.'],
 		[2, 'Initech is not a real company. You may recognize the name from the 1999 film "Office Space." We chose it because it sounded enterprise-y and because our legal team (which does not exist) confirmed we cannot be sued by a fictional corporation. Probably.'],
@@ -153,7 +153,7 @@ function caseStudyFootnotes(): string {
 		[4, '4.7 business days is an average. The longest disclaimer took 11 weeks because it got stuck in a review cycle between Legal, Compliance, and a product manager who was on paternity leave but still approving Jira tickets from his phone.'],
 		[5, '"VP of Internal Friction" is Derek\'s actual title. He chose it himself. His manager approved it because she didn\'t read the request. This is, coincidentally, the same reason most disclaimers go unread.'],
 		[6, 'None of these results have been independently verified, peer-reviewed, or subjected to statistical analysis of any kind. They are presented here because they look good in a grid layout.'],
-		[7, 'The 14 solutions evaluated included: a Google Doc, a Notion page, a Confluence space, a README section, a Post-it note, a Slack message, an email draft, a Word document on a shared drive, a text file on Derek\'s desktop, a Trello card (the missing one from 2021 — they found it), a whiteboard photo, a napkin, and two solutions that were just links to other companies\' terms of service. atyourownri.sk was solution #15.'],
+		[7, 'The 14 solutions evaluated included: a Google Doc, a Notion page, a Confluence space, a README section, a Post-it note, a Slack message, an email draft, a Word document on a shared drive, a text file on Derek\'s desktop, a Trello card (the missing one from 2021 — they found it), a whiteboard photo, a napkin, and two solutions that were just links to other companies\' terms of service. ' + host + ' was solution #15.'],
 		[8, '"Dozens" is a generous estimate. Initech is fictional. The other companies are also fictional. The dozens are fictional. We like the word "dozens" because it sounds like more than it is, which is the entire premise of this case study.'],
 	];
 
@@ -169,19 +169,20 @@ function caseStudyFootnotes(): string {
 	</section>`;
 }
 
-export function caseStudyPage(): string {
+export function caseStudyPage(host: string): string {
 	return layout('Case Study: Initech', `
-		${heroSection()}
+		${heroSection(host)}
 		${companyOverview()}
-		${challengeSection()}
+		${challengeSection(host)}
 		${metricsSection()}
-		${testimonialSection()}
+		${testimonialSection(host)}
 		${ctaSection()}
-		${caseStudyFootnotes()}
+		${caseStudyFootnotes(host)}
 	`, {
+		host,
 		meta: {
-			description: 'How Initech reduced liability anxiety by 340% with atyourownri.sk. A case study.',
-			ogTitle: 'Case Study: Initech — atyourownri.sk',
+			description: `How Initech reduced liability anxiety by 340% with ${host}. A case study.`,
+			ogTitle: `Case Study: Initech — ${host}`,
 			ogDescription: 'How one enterprise customer transformed their disclaimer posture. Results not verified.',
 		},
 	});

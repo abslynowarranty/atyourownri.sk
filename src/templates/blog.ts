@@ -3,7 +3,7 @@ import { layout } from './layout';
 const fn = (n: number, prefix = '') =>
 	`<sup><a href="#${prefix}fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function fundraisingBody(): string {
+function fundraisingBody(host: string): string {
 	return `
 	<section style="padding: 4rem 2rem;">
 		<div class="container" style="max-width: 680px;">
@@ -18,7 +18,7 @@ function fundraisingBody(): string {
 			<div class="prose">
 				<p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
 					Today, we're excited to announce that Absolutely No Warranty Ltd.,
-					the company behind atyourownri.sk, has raised $0 in a
+					the company behind ${host}, has raised $0 in a
 					pre-seed round led by nobody, with participation from no one, at a valuation
 					of approximately nothing.${fn(1)}
 				</p>
@@ -176,7 +176,7 @@ function fundraisingFootnotes(): string {
 	</section>`;
 }
 
-export function blogIndexPage(): string {
+export function blogIndexPage(host: string): string {
 	return layout('Blog', `
 		<section class="section">
 			<div class="container" style="max-width: 680px;">
@@ -204,30 +204,32 @@ export function blogIndexPage(): string {
 						Why We Raised $0 to Disrupt the $0 Disclaimer Market
 					</h2>
 					<p class="text-muted text-sm">
-						Today we're excited to announce that atyourownri.sk has raised $0 in a
+						Today we're excited to announce that ${host} has raised $0 in a
 						pre-seed round led by nobody, with participation from no one.
 					</p>
 				</a>
 			</div>
 		</section>
 	`, {
+		host,
 		meta: {
 			description: 'Occasional thoughts from the frontier of disclaimer infrastructure.',
-			ogTitle: 'Blog — atyourownri.sk',
+			ogTitle: `Blog — ${host}`,
 			ogDescription: 'Dispatches from a team of one. Updated rarely.',
 		},
 	});
 }
 
-export function blogPostPage(): string {
+export function blogPostPage(host: string): string {
 	return layout('Why We Raised $0', `
-		${fundraisingBody()}
+		${fundraisingBody(host)}
 		${fundraisingFootnotes()}
 	`, {
+		host,
 		meta: {
 			description: 'Why we raised $0 to disrupt the $0 disclaimer market. A founder\'s journey.',
 			ogTitle: 'Why We Raised $0 to Disrupt the $0 Disclaimer Market',
-			ogDescription: 'Today we\'re excited to announce that atyourownri.sk has raised $0 in a pre-seed round led by nobody.',
+			ogDescription: `Today we're excited to announce that ${host} has raised $0 in a pre-seed round led by nobody.`,
 		},
 	});
 }
@@ -236,7 +238,7 @@ export function blogPostPage(): string {
 
 const ca = (n: number) => fn(n, 'ca-');
 
-function clauseAusterityBody(): string {
+function clauseAusterityBody(host: string): string {
 	return `
 	<section style="padding: 4rem 2rem;">
 		<div class="container" style="max-width: 680px;">
@@ -250,7 +252,7 @@ function clauseAusterityBody(): string {
 
 			<div class="prose">
 				<p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
-					We are writing to inform you of a change to how clauses work on atyourownri.sk.
+					We are writing to inform you of a change to how clauses work on ${host}.
 					Previously, disclaimer pages included built-in clauses from the tone template
 					<em>plus</em> up to 5 custom clauses of your own. Effective today, the limit is
 					5 clauses total.${ca(1)}
@@ -331,7 +333,7 @@ function clauseAusterityBody(): string {
 					leaner, and more meaningfully unhelpful as a result.
 				</p>
 				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
-					Thank you for continuing to use atyourownri.sk. As always, you do so at your
+					Thank you for continuing to use ${host}. As always, you do so at your
 					own risk.
 				</p>
 
@@ -365,14 +367,15 @@ function clauseAusterityFootnotes(): string {
 	</section>`;
 }
 
-export function clauseAusterityPostPage(): string {
+export function clauseAusterityPostPage(host: string): string {
 	return layout('Fewer Clauses, More Risk', `
-		${clauseAusterityBody()}
+		${clauseAusterityBody(host)}
 		${clauseAusterityFootnotes()}
 	`, {
+		host,
 		meta: {
 			description: 'We reduced the clause limit from "5 custom + built-in" to "5 total." A thorough explanation of a minor change.',
-			ogTitle: 'Fewer Clauses, More Risk — atyourownri.sk',
+			ogTitle: `Fewer Clauses, More Risk — ${host}`,
 			ogDescription: 'The clause limit is now 5 total. Your disclaimers will be shorter, vaguer, and less likely to accidentally protect anyone.',
 		},
 	});

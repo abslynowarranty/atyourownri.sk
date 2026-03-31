@@ -30,7 +30,7 @@ function truncate(str: string, maxChars: number): string {
 	return str.slice(0, maxChars - 1) + '…';
 }
 
-function buildSvg(page: Page): string {
+function buildSvg(page: Page, host: string): string {
 	const name = escapeXml(truncate(page.name, 40));
 	const slug = escapeXml(page.slug);
 	const subtitle = page.tagline
@@ -63,21 +63,21 @@ function buildSvg(page: Page): string {
 
 	<!-- Slug as subdomain -->
 	<text x="80" y="360" font-family="Inter, sans-serif" font-size="28" font-weight="400"
-		fill="#5a5a7a">${slug}.atyourownri.sk</text>
+		fill="#5a5a7a">${slug}.${host}</text>
 
 	<!-- Branding -->
 	<text x="80" y="540" font-family="Inter, sans-serif" font-size="22" font-weight="600"
-		fill="#4a4a6e">atyourownri.sk</text>
+		fill="#4a4a6e">${host}</text>
 	<text x="310" y="540" font-family="Inter, sans-serif" font-size="18" font-weight="400"
 		fill="#3a3a5e">Disclaimer Infrastructure for the Modern Web\u2122</text>
 </svg>`;
 }
 
 /** Generate an OG image for a page and store it in R2. */
-export async function generateOgImage(page: Page, bucket: R2Bucket): Promise<void> {
+export async function generateOgImage(page: Page, bucket: R2Bucket, host: string): Promise<void> {
 	await ensureWasm();
 
-	const svg = buildSvg(page);
+	const svg = buildSvg(page, host);
 	const resvg = new Resvg(svg, {
 		fitTo: { mode: 'width', value: 1200 },
 		font: {
