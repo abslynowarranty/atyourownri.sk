@@ -102,19 +102,22 @@ export function termsPage(): string {
 		<h3>10. Termination</h3>
 		<p>We may terminate or suspend your account at any time, for any reason, without notice. You may also terminate your account at any time by deleting it. Either way, your disclaimer pages will cease to exist. They were, in the end, temporary — much like everything else.</p>
 
-		<h3>11. Changes to Terms</h3>
+		<h3>11. Business Continuity</h3>
+		<p>Our bus factor is 1. Our truck factor is also 1. Our "slightly inconvenient traffic" factor is 1. We are aware this is not ideal. In the event that the sole employee of Absolutely No Warranty Ltd. is unavailable, the service will continue to run because it is a Cloudflare Worker and does not know or care whether we are alive. The all-hands meeting will be cancelled. This will save 0 minutes, because the all-hands meeting is one person staring at a wall.</p>
+
+		<h3>12. Changes to Terms</h3>
 		<p>We reserve the right to modify these Terms at any time. We will not notify you of changes because we do not have your email address. We have your GitHub username, but we are not going to open an issue on your repositories. If you are concerned about changes, we recommend bookmarking this page and checking it periodically. You will not do this. Nobody does this.</p>
 
-		<h3>12. Governing Law</h3>
+		<h3>13. Governing Law</h3>
 		<p>These Terms shall be governed by the laws of the jurisdiction in which you are reading them, unless that jurisdiction has laws that would make our service illegal, in which case these Terms shall be governed by the law of common sense and the general vibe of the situation.</p>
 
-		<h3>13. Severability</h3>
+		<h3>14. Severability</h3>
 		<p>If any provision of these Terms is found to be unenforceable, the remaining provisions shall continue in full force and effect. Given that none of these provisions have ever been tested in court, and we sincerely hope they never will be, this clause is purely decorative.</p>
 
-		<h3>14. Entire Agreement</h3>
+		<h3>15. Entire Agreement</h3>
 		<p>These Terms constitute the entire agreement between you and Absolutely No Warranty Ltd. regarding the Service. There are no side agreements, verbal understandings, or secret handshakes. If there were a secret handshake, we would have put it in the README.</p>
 
-		<h3>15. Contact</h3>
+		<h3>16. Contact</h3>
 		<p>Questions about these Terms may be directed to <a href="${mailto('no@atyourownri.sk', pick(TERMS_MAILTO))}">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
 	`);
 }
