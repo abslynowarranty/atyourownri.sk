@@ -2,9 +2,21 @@ name = "atyourownrisk"
 main = "src/index.ts"
 compatibility_date = "2025-03-27"
 
+workers_dev = false # custom domain
+preview_urls = false # local preview
+
+[[routes]]
+pattern = "atyourownri.sk"
+zone_name = "atyourownri.sk"
+custom_domain = true
+
+[vars]
+GITHUB_CLIENT_ID = "Ov23li85RnhIziOeV5OL"
+
 [[rules]]
 type = "Data"
 globs = [ "**/*.ttf" ]
+fallthrough = true
 
 [[rules.routes]]
 pattern = "atyourownri.sk/*"
@@ -15,7 +27,7 @@ pattern = "*.atyourownri.sk/*"
 zone_name = "atyourownri.sk"
 
 [[d1_databases]]
-binding = "atyourownrisk"
+binding = "DB"
 database_name = "atyourownrisk"
 database_id = "c6fb60e1-7dbb-4f3b-96d9-205b1e296bdc"
 
@@ -34,6 +46,6 @@ persist = true
 invocation_logs = true
 
 [observability.traces]
-enabled = false
+enabled = true
 persist = true
 head_sampling_rate = 1
