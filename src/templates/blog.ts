@@ -65,12 +65,30 @@ function fundraisingBody(): string {
 					</p>
 					<p class="text-muted text-xs">— Managing Director, Abstraction Ventures${fn(3)}</p>
 				</div>
+				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
+					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
+						"Does the product use AI?"
+					</p>
+					<p class="text-muted text-xs">— Every single one of them</p>
+				</div>
 				<div class="card mb-6" style="border-left: 3px solid var(--border); background: var(--bg);">
 					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
 						"No."
 					</p>
-					<p class="text-muted text-xs">— Everyone else</p>
+					<p class="text-muted text-xs">— Us, then also everyone else</p>
 				</div>
+
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					We briefly considered pivoting to AI. Specifically, we considered adding the
+					letters "AI" to our landing page. Our valuation would have remained $0,
+					but with more interest. We could have been an "AI-powered disclaimer
+					platform," which would have meant the same product but with a
+					gradient in the logo and a waitlist. We chose not to. The disclaimers
+					are written by a human, mostly. The human is also the CEO. The CEO is also the
+					person writing this blog post, with assistance from a language model that
+					is not legally a person and therefore cannot be held liable. There is no AI
+					in the product. There is AI in the process. There is barely any I.
+				</p>
 
 				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
 					After these conversations, we decided that not having investors was actually
