@@ -148,10 +148,10 @@ export function legaleseDisclaimer(page: Page, host: string, author?: string): s
 		</div>` : ''}
 
 		<div class="footer">
+			${author ? `<p style="margin-bottom: 0.75rem;">Prepared by ${escapeHtml(author)}, who accepts no responsibility for its contents, or for anything else.</p>` : ''}
 			<span style="font-style: italic;">Furnished</span>
 			<a href="https://${host}" style="color: #b91c1c; font-weight: 600;">${host}</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
-			${author ? `<span style="margin-left: 1rem;">Prepared by ${escapeHtml(author)}, who accepts no responsibility for its contents, or for anything else.</span>` : ''}
 			<span style="margin-left: 1rem;">
 				<a href="https://${host}/disclaimer#ugc">disclaimer on this disclaimer</a>
 			</span>
