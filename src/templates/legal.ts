@@ -45,7 +45,7 @@ const PRIVACY_CONTACT_MAILTO: MailtoTemplate[] = [
 const COOKIE_MAILTO: MailtoTemplate[] = [
 	{ subject: 'Cookie', body: 'You asked me to include the word "cookie" in the subject line. I have done so.\n\n' },
 	{ subject: 'RE: Your one (1) cookie', body: 'I have read your cookie policy in its entirety. I have questions. The main question is: why did I read the whole thing?\n\n' },
-	{ subject: 'Cookie inquiry', body: 'Hello,\n\nI am writing to inquire about ayors_session. We have been together for 30 days and I feel I deserve to know more.\n\n' },
+	{ subject: 'Cookie inquiry', body: 'Hello,\n\nI am writing to inquire about __Host-ayors_session. We have been together for 30 days and I feel I deserve to know more.\n\n' },
 	{ subject: 'I accept your cookie', body: 'I wanted you to know that I accept your cookie. Not because you asked. You explicitly did not ask.\n\n' },
 	{ subject: 'Cookie complaint', body: 'Dear cookie department,\n\nOne cookie is not enough. I would like more cookies. Chocolate chip, if possible.\n\n' },
 ];
@@ -189,7 +189,7 @@ export function cookiePage(): string {
 			</thead>
 			<tbody>
 				<tr>
-					<td><code>ayors_session</code></td>
+					<td><code>__Host-ayors_session</code></td>
 					<td>Keeps you logged in</td>
 					<td>30 days</td>
 					<td>Strictly necessary</td>

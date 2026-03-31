@@ -2,7 +2,7 @@ import { Env } from '../env';
 import { getUserFromSession } from '../db/queries';
 import type { User } from '../db/queries';
 
-const SESSION_COOKIE = 'ayors_session';
+const SESSION_COOKIE = '__Host-ayors_session';
 
 // Extract session cookie from request
 export function getSessionId(request: Request): string | null {
