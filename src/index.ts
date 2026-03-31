@@ -14,15 +14,16 @@ export default {
 
 		const url = new URL(request.url);
 		const hostname = url.hostname;
+		const host = rootDomain(hostname);
 
 		// Subdomain pages
 		const subdomain = extractSubdomain(hostname);
 		if (subdomain) {
-			return handleDisclaimer(request, env, subdomain);
+			return handleDisclaimer(request, env, subdomain, host);
 		}
 
 		// Root domain routing
-		return routeRootDomain(request, env, url);
+		return routeRootDomain(request, env, url, host);
 	},
 } satisfies ExportedHandler<Env>;
 
@@ -40,22 +41,32 @@ function extractSubdomain(hostname: string): string | null {
 	return null;
 }
 
-function routeRootDomain(request: Request, env: Env, url: URL): Promise<Response> {
+/** Resolve the root domain from a full hostname (strips subdomain prefix). */
+function rootDomain(hostname: string): string {
+	for (const root of ROOT_DOMAINS) {
+		if (hostname === root || hostname === `www.${root}` || hostname.endsWith(`.${root}`)) {
+			return root;
+		}
+	}
+	return hostname;
+}
+
+function routeRootDomain(request: Request, env: Env, url: URL, host: string): Promise<Response> {
 	const path = url.pathname;
 
 	// Auth routes
-	if (path === '/login') return handleLogin(request, env);
-	if (path === '/auth/callback') return handleCallback(request, env);
+	if (path === '/login') return handleLogin(request, env, host);
+	if (path === '/auth/callback') return handleCallback(request, env, host);
 	if (path === '/logout') return handleLogout(request, env);
 
 	// OG image assets
 	if (path.startsWith('/og/')) return handleOgImage(env, path);
 
 	// Dashboard routes
-	if (path.startsWith('/dashboard')) return handleDashboard(request, env);
+	if (path.startsWith('/dashboard')) return handleDashboard(request, env, host);
 
 	// Landing pages
-	return handleRootDomain(request, env, path);
+	return handleRootDomain(request, env, path, host);
 }
 
 // Rebuild request.url from proxy headers so downstream code sees the real

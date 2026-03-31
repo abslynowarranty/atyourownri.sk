@@ -8,36 +8,36 @@ import { caseStudyPage } from '../templates/case-study';
 import { blogIndexPage, blogPostPage, clauseAusterityPostPage } from '../templates/blog';
 import { layout } from '../templates/layout';
 
-export async function handleRootDomain(_request: Request, _env: Env, path: string): Promise<Response> {
+export async function handleRootDomain(_request: Request, _env: Env, path: string, host: string): Promise<Response> {
 	switch (path) {
 		case '/':
-			return html(landingPage());
+			return html(landingPage(host));
 		case '/pricing':
-			return html(pricingPage());
+			return html(pricingPage(host));
 		case '/demo':
-			return html(demoPage());
+			return html(demoPage(host));
 		case '/terms':
-			return html(termsPage());
+			return html(termsPage(host));
 		case '/privacy':
-			return html(privacyPage());
+			return html(privacyPage(host));
 		case '/cookies':
-			return html(cookiePage());
+			return html(cookiePage(host));
 		case '/disclaimer':
-			return html(disclaimerPage());
+			return html(disclaimerPage(host));
 		case '/changelog':
-			return html(changelogPage());
+			return html(changelogPage(host));
 		case '/status':
-			return html(statusPage());
+			return html(statusPage(host));
 		case '/case-study':
-			return html(caseStudyPage());
+			return html(caseStudyPage(host));
 		case '/blog':
-			return html(blogIndexPage());
+			return html(blogIndexPage(host));
 		case '/blog/why-we-raised-zero-dollars':
-			return html(blogPostPage());
+			return html(blogPostPage(host));
 		case '/blog/clause-austerity':
-			return html(clauseAusterityPostPage());
+			return html(clauseAusterityPostPage(host));
 		default:
-			return notFound();
+			return notFound(host);
 	}
 }
 
@@ -48,7 +48,7 @@ function html(body: string, status = 200): Response {
 	});
 }
 
-function notFound(): Response {
+function notFound(host: string): Response {
 	return html(layout('404', `
 		<section style="text-align: center; padding: 6rem 2rem;">
 			<h1 style="font-size: 4rem; font-weight: 800;">404</h1>
@@ -57,5 +57,5 @@ function notFound(): Response {
 			</p>
 			<a href="/" class="btn btn-primary" style="margin-top: 2rem;">Go Home</a>
 		</section>
-	`), 404);
+	`, { host }), 404);
 }

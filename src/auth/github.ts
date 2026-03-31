@@ -7,7 +7,7 @@ const GITHUB_TOKEN_URL = 'https://github.com/login/oauth/access_token';
 const GITHUB_USER_URL = 'https://api.github.com/user';
 
 // Redirect to GitHub OAuth
-export async function handleLogin(request: Request, env: Env): Promise<Response> {
+export async function handleLogin(request: Request, env: Env, _host: string): Promise<Response> {
 	const origin = new URL(request.url).origin;
 	const state = crypto.randomUUID();
 	const params = new URLSearchParams({
@@ -28,7 +28,7 @@ export async function handleLogin(request: Request, env: Env): Promise<Response>
 }
 
 // Handle the OAuth callback from GitHub
-export async function handleCallback(request: Request, env: Env): Promise<Response> {
+export async function handleCallback(request: Request, env: Env, host: string): Promise<Response> {
 	const url = new URL(request.url);
 	const code = url.searchParams.get('code');
 	const state = url.searchParams.get('state');
@@ -67,7 +67,7 @@ export async function handleCallback(request: Request, env: Env): Promise<Respon
 	const userResponse = await fetch(GITHUB_USER_URL, {
 		headers: {
 			Authorization: `Bearer ${tokenData.access_token}`,
-			'User-Agent': 'atyourownri.sk',
+			'User-Agent': host,
 		},
 	});
 

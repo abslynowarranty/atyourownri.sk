@@ -83,7 +83,7 @@ function reservedSlugMessage(slug: string): string | undefined {
 }
 const ALLOWED_URL_SCHEMES = /^https?:\/\//i;
 
-export async function handleDashboard(request: Request, env: Env): Promise<Response> {
+export async function handleDashboard(request: Request, env: Env, host: string): Promise<Response> {
 	const url = new URL(request.url);
 	const origin = url.origin;
 
@@ -97,11 +97,11 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 
 	// POST routes
 	if (method === 'POST') {
-		if (path === '/dashboard/preview') return handlePreview(request);
-		if (path === '/dashboard/create') return handleCreate(request, env, user.id, origin);
+		if (path === '/dashboard/preview') return handlePreview(request, host);
+		if (path === '/dashboard/create') return handleCreate(request, env, user.id, origin, host);
 
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
-		if (editMatch) return handleEdit(request, env, user.id, parseInt(editMatch[1]), origin);
+		if (editMatch) return handleEdit(request, env, user.id, parseInt(editMatch[1]), origin, host);
 
 		const deleteMatch = path.match(/^\/dashboard\/(\d+)\/delete$/);
 		if (deleteMatch) return handleDelete(env, user.id, parseInt(deleteMatch[1]), origin);
@@ -112,27 +112,27 @@ export async function handleDashboard(request: Request, env: Env): Promise<Respo
 		if (path === '/dashboard/new') {
 			const count = await countUserPages(env.DB, user.id);
 			if (count >= MAX_PAGES) return redirectDashboard(origin);
-			return html(createPageTemplate(user));
+			return html(createPageTemplate(user, host));
 		}
 
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
 		if (editMatch) {
 			const page = await getPageById(env.DB, parseInt(editMatch[1]), user.id);
 			if (!page) return redirectDashboard(origin);
-			return html(editPage(user, page));
+			return html(editPage(user, page, host));
 		}
 
 		// GET dashboard (list)
 		const pages = await getPagesByUser(env.DB, user.id);
 		const count = await countUserPages(env.DB, user.id);
-		return html(dashboardPage(user, pages, count));
+		return html(dashboardPage(user, pages, count, host));
 	}
 
 	return new Response('Method Not Allowed', { status: 405, headers: { Allow: 'GET, POST' } });
 }
 
 async function handleCreate(
-	request: Request, env: Env, userId: number, origin: string,
+	request: Request, env: Env, userId: number, origin: string, host: string,
 ): Promise<Response> {
 	const form = await request.formData();
 	const slug = (form.get('slug') as string ?? '').toLowerCase().trim();
@@ -164,7 +164,7 @@ async function handleCreate(
 			clauses: clauses.length > 0 ? clauses : undefined,
 			url,
 		});
-		await generateOgImage(page, env.OG_IMAGES);
+		await generateOgImage(page, env.OG_IMAGES, host);
 	} catch (e: unknown) {
 		if (e instanceof Error && e.message.includes('UNIQUE')) {
 			return errorJson({ slug: 'That slug is already taken.' });
@@ -176,7 +176,7 @@ async function handleCreate(
 }
 
 async function handleEdit(
-	request: Request, env: Env, userId: number, pageId: number, origin: string,
+	request: Request, env: Env, userId: number, pageId: number, origin: string, host: string,
 ): Promise<Response> {
 	const page = await getPageById(env.DB, pageId, userId);
 	if (!page) return redirectDashboard(origin);
@@ -201,7 +201,7 @@ async function handleEdit(
 
 	// Regenerate OG image with updated content
 	const updated = await getPageById(env.DB, pageId, userId);
-	if (updated) await generateOgImage(updated, env.OG_IMAGES);
+	if (updated) await generateOgImage(updated, env.OG_IMAGES, host);
 
 	return redirectDashboard(origin);
 }
@@ -214,7 +214,7 @@ async function handleDelete(env: Env, userId: number, pageId: number, origin: st
 }
 
 // Render a disclaimer preview from form data — no DB interaction
-async function handlePreview(request: Request): Promise<Response> {
+async function handlePreview(request: Request, host: string): Promise<Response> {
 	const form = await request.formData();
 	const clauses = collectClauses(form);
 
@@ -236,8 +236,8 @@ async function handlePreview(request: Request): Promise<Response> {
 	};
 
 	const rendered = page.tone === 'legalese'
-		? legaleseDisclaimer(page)
-		: deadpanDisclaimer(page);
+		? legaleseDisclaimer(page, host)
+		: deadpanDisclaimer(page, host);
 
 	return html(rendered);
 }

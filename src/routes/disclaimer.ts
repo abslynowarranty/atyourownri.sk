@@ -4,7 +4,7 @@ import { deadpanDisclaimer } from '../templates/deadpan';
 import { legaleseDisclaimer } from '../templates/legalese';
 import { layout, escapeHtml } from '../templates/layout';
 
-export async function handleDisclaimer(_request: Request, env: Env, slug: string): Promise<Response> {
+export async function handleDisclaimer(_request: Request, env: Env, slug: string, host: string): Promise<Response> {
 	const page = await getPageBySlug(env.DB, slug);
 
 	if (!page) {
@@ -16,18 +16,18 @@ export async function handleDisclaimer(_request: Request, env: Env, slug: string
 						No disclaimer exists for <strong>${escapeHtml(slug)}</strong>.<br>
 						Which is ironic, because everything should come with one.
 					</p>
-					<a href="https://atyourownri.sk" class="btn btn-primary" style="margin-top: 2rem;">
+					<a href="https://${host}" class="btn btn-primary" style="margin-top: 2rem;">
 						Create One
 					</a>
 				</section>
-			`),
+			`, { host }),
 			{ status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
 		);
 	}
 
 	const html = page.tone === 'legalese'
-		? legaleseDisclaimer(page)
-		: deadpanDisclaimer(page);
+		? legaleseDisclaimer(page, host)
+		: deadpanDisclaimer(page, host);
 
 	return new Response(html, {
 		headers: { 'Content-Type': 'text/html; charset=utf-8' },
