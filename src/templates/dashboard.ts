@@ -491,7 +491,7 @@ function clauseScript(formId: string): string {
 					: '<div class="clause-dropdown-empty">All suggestions in use.</div>';
 			} else {
 				dropdown.innerHTML = matches.map(function(s) {
-					return '<div class="clause-dropdown-item">' + s.replace(/</g, '&lt;') + '</div>';
+					return '<div class="clause-dropdown-item">' + s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;') + '</div>';
 				}).join('');
 			}
 		}

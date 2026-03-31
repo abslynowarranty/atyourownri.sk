@@ -218,6 +218,9 @@ async function handlePreview(request: Request): Promise<Response> {
 	const form = await request.formData();
 	const clauses = collectClauses(form);
 
+	const url = (form.get('url') as string ?? '').trim() || null;
+	if (url && !ALLOWED_URL_SCHEMES.test(url)) return errorJson({ url: 'URL must start with http:// or https://.' });
+
 	const page: Page = {
 		id: 0,
 		user_id: 0,
@@ -227,7 +230,7 @@ async function handlePreview(request: Request): Promise<Response> {
 		verb: (form.get('verb') as string ?? 'use').trim() || 'use',
 		tagline: (form.get('tagline') as string ?? '').trim() || null,
 		clauses: clauses.length > 0 ? JSON.stringify(clauses) : null,
-		url: (form.get('url') as string ?? '').trim() || null,
+		url,
 		created_at: new Date().toISOString(),
 		updated_at: new Date().toISOString(),
 	};
