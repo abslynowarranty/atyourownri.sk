@@ -88,7 +88,7 @@ function changelogFootnotes(): string {
 	const notes: [number, string][] = [
 		[1, 'We ran the numbers. The previous system allowed up to 8 rendered clause items per page in deadpan tone: 3 built-in + 5 custom. Eight is too many. Five is the correct number. We cannot explain why. It simply is.'],
 		[2, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
-		[3, 'We have not actually undergone a Satire of Compliance audit. We have read about SOC 2 audits on Wikipedia. We believe this qualifies us to reference them in a changelog. The auditor was a rubber duck. The rubber duck found no issues.'],
+		[3, 'We read about SOC 2 on Wikipedia. We then did not undergo a Satire of Compliance audit. The auditor was a rubber duck. The rubber duck found no issues.'],
 		[4, 'Clauses are shuffled using Math.random(), which is not cryptographically secure. If your threat model includes adversaries who can predict the order of your disclaimer clauses, you have larger problems than we can solve.'],
 		[5, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
 		[6, 'The initial commit message was "init." The second commit message was "actually make it work." The third was "oh no." We have since adopted conventional commits. This has not improved the product.'],
