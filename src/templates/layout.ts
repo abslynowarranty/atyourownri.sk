@@ -191,9 +191,9 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 		.metric-label { color: var(--muted); font-size: 0.85rem; }
 
 		/* FAQ */
-		.faq-item { margin-bottom: 0.75rem; cursor: pointer; }
-		.faq-item summary { font-weight: 600; padding: 0.25rem 0; }
-		.faq-item p { color: var(--muted); margin-top: 0.5rem; font-size: 0.95rem; }
+		.faq-item { margin-bottom: 0.75rem; cursor: pointer; padding: 0; }
+		.faq-item summary { font-weight: 600; padding: 1.5rem; }
+		.faq-item p { color: var(--muted); margin-top: -0.75rem; padding: 0 1.5rem 1.5rem; font-size: 0.95rem; }
 
 		/* Footnotes */
 		.fn-ref { color: var(--muted); text-decoration: none; font-size: 0.7em; }
