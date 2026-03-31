@@ -289,7 +289,9 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			background: #fff;
 		}
 		@media (max-width: 768px) {
-			nav { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 1rem; }
+			.container { padding: 0 0.5rem; }
+			.section { padding: 3rem 0.5rem; }
+			nav { flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0.5rem; }
 			nav .nav-links { gap: 0.75rem; flex-wrap: wrap; }
 			.dashboard-header { flex-direction: column; align-items: flex-start !important; gap: 0.75rem; }
 			.form-grid { grid-template-columns: 1fr !important; }
