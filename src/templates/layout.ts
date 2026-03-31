@@ -267,6 +267,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			nav .nav-links { gap: 0.75rem; flex-wrap: wrap; }
 			.dashboard-header { flex-direction: column; align-items: flex-start !important; gap: 0.75rem; }
 			.form-grid { grid-template-columns: 1fr !important; }
+			.testimonial-grid { grid-template-columns: 1fr !important; }
 			.form-preview { grid-template-columns: 1fr; }
 			.preview-column { position: static; }
 			.preview-frame { height: 50vh; }
