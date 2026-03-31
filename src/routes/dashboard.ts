@@ -97,7 +97,7 @@ export async function handleDashboard(request: Request, env: Env, host: string):
 
 	// POST routes
 	if (method === 'POST') {
-		if (path === '/dashboard/preview') return handlePreview(request, host);
+		if (path === '/dashboard/preview') return handlePreview(request, host, user.github_username);
 		if (path === '/dashboard/create') return handleCreate(request, env, user.id, origin, host);
 
 		const editMatch = path.match(/^\/dashboard\/(\d+)\/edit$/);
@@ -217,7 +217,7 @@ async function handleDelete(env: Env, userId: number, pageId: number, origin: st
 }
 
 // Render a disclaimer preview from form data — no DB interaction
-async function handlePreview(request: Request, host: string): Promise<Response> {
+async function handlePreview(request: Request, host: string, username: string): Promise<Response> {
 	const form = await request.formData();
 	const clauses = collectClauses(form);
 
@@ -239,7 +239,7 @@ async function handlePreview(request: Request, host: string): Promise<Response> 
 		updated_at: new Date().toISOString(),
 	};
 
-	const author = page.show_author ? '@preview-user' : undefined;
+	const author = page.show_author ? `@${username}` : undefined;
 	const rendered = page.tone === 'legalese'
 		? legaleseDisclaimer(page, host, author)
 		: deadpanDisclaimer(page, host, author);
