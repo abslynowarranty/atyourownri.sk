@@ -336,7 +336,11 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			<a href="/privacy" style="color: var(--muted); margin: 0 0.75rem;">Privacy</a>
 			<a href="/cookies" style="color: var(--muted); margin: 0 0.75rem;">Cookies</a>
 		</div>
-		&copy; 2026 <a href="https://absolutelynowarranty.com" style="color: var(--muted);">Absolutely No Warranty Ltd.</a> &mdash; a service nobody asked for
+		<div style="margin-bottom: 0.25rem; font-size: 0.75rem; color: #a8a29e;">An <a href="https://absolutelynowarranty.com" style="color: #a8a29e;">Absolutely No Warranty</a> company</div>
+		&copy; 2026 atyourownri.sk
+		<div style="margin-top: 0.25rem; font-size: 0.75rem; color: #a8a29e;">
+			Registered in the Free City of Noctis ad Marginem, company no. 0xC0FFEE42. Registered office: 716 Charter Street, Charter Hill, Watson, NC 77081.
+		</div>
 	</footer>
 </body>
 </html>`;
