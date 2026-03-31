@@ -10,6 +10,14 @@ pattern = "atyourownri.sk"
 zone_name = "atyourownri.sk"
 custom_domain = true
 
+[[routes]]
+pattern = "atyourownri.sk/*"
+zone_name = "atyourownri.sk"
+
+[[routes]]
+pattern = "*.atyourownri.sk/*"
+zone_name = "atyourownri.sk"
+
 [vars]
 GITHUB_CLIENT_ID = "Ov23li85RnhIziOeV5OL"
 
@@ -17,14 +25,6 @@ GITHUB_CLIENT_ID = "Ov23li85RnhIziOeV5OL"
 type = "Data"
 globs = [ "**/*.ttf" ]
 fallthrough = true
-
-[[rules.routes]]
-pattern = "atyourownri.sk/*"
-zone_name = "atyourownri.sk"
-
-[[rules.routes]]
-pattern = "*.atyourownri.sk/*"
-zone_name = "atyourownri.sk"
 
 [[d1_databases]]
 binding = "DB"
