@@ -150,7 +150,7 @@ function valuePropSection(): string {
 				<div class="card">
 					<h3 class="mb-2">Zero dependencies</h3>
 					<p class="text-muted text-sm">
-						No JavaScript frameworks. No build step. No cookie banners.
+						No JavaScript frameworks. No build step. No tracking scripts.
 						Just HTML, delivered to a browser, the way the founders intended.${fn(7)}
 					</p>
 				</div>
@@ -176,17 +176,17 @@ function testimonialsSection(): string {
 		[
 			'Our legal team reviewed the legalese template and said, and I quote, "this is not a legal document." Exactly the validation we needed.',
 			'Marcus T.',
-			'Head of Compliance, Coilhq',
+			'Head of Compliance, Dashwright',
 		],
 		[
 			'I put my sourdough starter on atyourownri.sk. It now has more legal protection than most npm packages.',
 			'Priya V.',
-			'SRE Lead, Observian',
+			'SRE Lead, Kubetrail',
 		],
 		[
 			'Finally, a SaaS product that does exactly what it says and nothing more. Revolutionary. Disruptive. Completely unnecessary.',
 			'James W.',
-			'Partner, Greycroft West',
+			'Partner, Holloway West',
 		],
 	];
 
@@ -264,7 +264,7 @@ function footnotesSection(): string {
 		[4, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
 		[5, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
 		[6, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
-		[7, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners, and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
+		[7, 'All HTML is hand-rendered at request time by a Cloudflare Worker. No frameworks were harmed in the making of this product. The HTML contains no tracking pixels, no analytics scripts, no cookie banners (well, one, but it does not collect consent and it cannot be dismissed, so we are counting it as decoration), and no AI-generated content, except in the sense that the person who wrote the templates used AI to write the templates. This footnote is getting uncomfortably meta.'],
 		[8, 'We are not affiliated with, endorsed by, or even acknowledged by GitHub, Inc. They do not know we exist, and we intend to keep it that way. The use of GitHub OAuth does not imply a partnership, sponsorship, or any form of relationship beyond "we read their docs."'],
 		[9, '"Enterprise-ready" in this context means the subdomain will resolve in a corporate network unless your IT department has blocked it, which, given the domain name, is a real possibility.'],
 		[10, 'Based on internal projections. Actual readership of disclaimer pages across the internet is estimated at 0.003%, which is lower than the percentage of people who read software license agreements, which is itself lower than the percentage of people who read terms of service, which is itself lower than the percentage of people who read footnotes like this one. You are statistically remarkable.'],

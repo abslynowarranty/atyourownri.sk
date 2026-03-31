@@ -56,7 +56,7 @@ function fundraisingBody(): string {
 					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
 						"Your TAM slide just says '$0' in 200pt font. Is that intentional?"
 					</p>
-					<p class="text-muted text-xs">— Associate, Greycroft West</p>
+					<p class="text-muted text-xs">— Associate, Holloway West</p>
 				</div>
 				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
 					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">

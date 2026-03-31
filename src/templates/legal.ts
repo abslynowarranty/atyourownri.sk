@@ -217,7 +217,7 @@ export function cookiePage(): string {
 			</thead>
 			<tbody>
 				<tr><td>Google Ads</td><td>Follow you across the internet like a lost puppy with a clipboard</td><td>4,200,000,000,000</td></tr>
-				<tr><td>Meta / Facebook</td><td>Know you're pregnant before you do</td><td>3,800,000,000,000</td></tr>
+				<tr><td>Meta / Facebook</td><td>Build a shadow profile of you using photos your friends uploaded</td><td>3,800,000,000,000</td></tr>
 				<tr><td>Amazon Advertising</td><td>Show you ads for the thing you already bought</td><td>1,700,000,000,000</td></tr>
 				<tr><td>DoubleClick</td><td>Google again, in a trench coat</td><td>2,100,000,000,000</td></tr>
 				<tr><td>Adobe Audience Manager</td><td>Sort you into a demographic you'd rather not know about</td><td>890,000,000,000</td></tr>
