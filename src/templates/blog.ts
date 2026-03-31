@@ -87,7 +87,7 @@ function fundraisingBody(): string {
 					are written by a human, mostly. The human is also the CEO. The CEO is also the
 					person writing this blog post, with assistance from a language model that
 					is not legally a person and therefore cannot be held liable. There is no AI
-					in the product. There is AI in the process. There is barely any I.
+					in the product.${fn(8)} There is barely any I.
 				</p>
 
 				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
@@ -161,6 +161,7 @@ function fundraisingFootnotes(): string {
 		[5, 'This is not, by any reasonable definition, what makes something a startup. A startup typically involves venture capital, growth metrics, and the slow erosion of the founders\' mental health. We have only one of these three.'],
 		[6, '"Team" is a generous term for one person with a text editor and an unhealthy relationship with template literals. If you are reading this and would like to contribute, the codebase is on GitHub. Please lower your expectations before contributing.'],
 		[7, 'If this post reaches the front page of Hacker News, the top comment will be about how we should have used Postgres instead of SQLite. The second comment will explain that the entire concept is trivial to implement over a weekend. The third will link to a similar project from 2009 that no longer exists. The fourth will be a mass of deleted comments. We have pre-written our responses to all of these. The responses are: "yes," "yes," "we know," and "we understand."'],
+		[8, 'This product is AI-free. It was, however, produced in a facility that processes AI. The copy, the templates, the footnotes, and this footnote were written with assistance from a language model, in the same way that a building is constructed "with assistance from" a crane. The final product contains no artificial intelligence. It may contain traces of artificial wit. Consumers with sensitivities to machine-generated irony should consult the source code before use.'],
 	];
 
 	const items = notes
