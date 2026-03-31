@@ -3,22 +3,6 @@ import { MAX_PAGES } from '../env';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function announcementPill(): string {
-	return `
-	<div class="text-center" style="padding: 1.5rem 2rem 0;">
-		<a href="/blog/why-we-raised-zero-dollars"
-			style="display: inline-flex; align-items: center; gap: 0.5rem;
-				padding: 0.35rem 1rem; border-radius: 999px; font-size: 0.8rem;
-				border: 1px solid var(--border); color: var(--muted);
-				text-decoration: none; transition: border-color 0.15s;">
-			<span style="background: var(--accent); color: white; font-weight: 600;
-				font-size: 0.7rem; padding: 0.1rem 0.5rem; border-radius: 999px;
-				text-transform: uppercase; letter-spacing: 0.05em;">New</span>
-			We raised $0 in a pre-seed round led by nobody &rarr;
-		</a>
-	</div>`;
-}
-
 function heroSection(): string {
 	return `
 	<section class="text-center" style="padding: 6rem 2rem 3rem;">
@@ -302,7 +286,6 @@ function footnotesSection(): string {
 
 export function landingPage(): string {
 	return layout('At Your Own Risk as a Service', `
-		${announcementPill()}
 		${heroSection()}
 		${socialProofSection()}
 		${metricsSection()}

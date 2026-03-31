@@ -352,6 +352,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 <body>
 	<nav>
 		<a href="/" class="logo">atyourownri.sk <span style="color: var(--accent); font-weight: 800;">!</span></a>
+		<a href="/blog/why-we-raised-zero-dollars" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0.75rem; border-radius: 999px; font-size: 0.7rem; border: 1px solid var(--border); color: var(--muted); text-decoration: none; white-space: nowrap;"><span style="background: var(--accent); color: white; font-weight: 600; font-size: 0.6rem; padding: 0.1rem 0.45rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;">New</span>We raised $0 in a pre-seed round led by nobody &rarr;</a>
 		<div class="nav-links">
 			<a href="/pricing">Pricing</a>
 			<a href="/changelog">Changelog</a>
