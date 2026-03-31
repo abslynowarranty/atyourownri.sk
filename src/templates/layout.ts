@@ -373,6 +373,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			<a href="/changelog">Changelog</a>
 			<a href="/status">Status</a>
 			<a href="/blog">Blog</a>
+			<a href="/support">Support</a>
 			${options?.navHtml ?? '<a href="/dashboard" class="btn btn-primary">Sign in</a>'}
 		</div>
 	</nav>

@@ -50,7 +50,7 @@ const SLUG_MESSAGES: Record<string, string> = {
 	'dashboard': 'Then where would you go to manage it? Exactly.',
 	'status': 'This is where we pretend to monitor things. It stays.',
 	'blog': 'Our blog has two posts. Both deserve their subdomain.',
-	'support': "We don't offer support. Making a page about it would just raise expectations.",
+	'support': "That's where we pretend to offer support. It stays.",
 	'billing': 'There is no billing. There has never been billing. This slug is a monument to that fact.',
 	'pricing': "Our pricing page already says $0 in several creative ways. We can't let you outdo it.",
 	'postmaster': 'The postmaster is busy not reading emails at no@atyourownri.sk.',
@@ -65,9 +65,9 @@ const RESERVED_SLUGS: Record<string, SlugCategory> = {
 	// Site routes
 	'login': 'route', 'logout': 'route', 'auth': 'route', 'dashboard': 'route', 'og': 'route',
 	'pricing': 'route', 'terms': 'route', 'privacy': 'route', 'cookies': 'route', 'demo': 'route', 'disclaimer': 'route',
-	'changelog': 'route', 'status': 'route', 'case-study': 'route', 'blog': 'route',
+	'changelog': 'route', 'status': 'route', 'support': 'route', 'case-study': 'route', 'blog': 'route',
 	// Administrative
-	'admin': 'admin', 'help': 'admin', 'support': 'admin', 'abuse': 'admin', 'billing': 'admin',
+	'admin': 'admin', 'help': 'admin', 'abuse': 'admin', 'billing': 'admin',
 	'settings': 'admin', 'account': 'admin', 'root': 'admin', 'postmaster': 'admin',
 	// Brand / meta
 	'atyourownrisk': 'brand', 'warranty': 'brand',

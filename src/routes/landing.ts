@@ -6,6 +6,7 @@ import { changelogPage } from '../templates/changelog';
 import { statusPage } from '../templates/status';
 import { caseStudyPage } from '../templates/case-study';
 import { blogIndexPage, blogPostPage, clauseAusterityPostPage } from '../templates/blog';
+import { supportPage } from '../templates/support';
 import { layout } from '../templates/layout';
 
 export async function handleRootDomain(_request: Request, _env: Env, path: string, host: string): Promise<Response> {
@@ -28,6 +29,8 @@ export async function handleRootDomain(_request: Request, _env: Env, path: strin
 			return html(changelogPage(host));
 		case '/status':
 			return html(statusPage(host));
+		case '/support':
+			return html(supportPage(host));
 		case '/case-study':
 			return html(caseStudyPage(host));
 		case '/blog':
