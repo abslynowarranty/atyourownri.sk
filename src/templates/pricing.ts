@@ -3,6 +3,22 @@ import { MAX_PAGES } from '../env';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
+interface MailtoTemplate { subject: string; body: string; }
+
+function pick<T>(arr: T[]): T { return arr[Math.floor(Math.random() * arr.length)]; }
+
+function mailto(email: string, t: MailtoTemplate): string {
+	return `mailto:${email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+}
+
+const SALES_MAILTO: MailtoTemplate[] = [
+	{ subject: 'I would like to speak with your sales team', body: 'Dear Sales Team,\n\nI understand you do not exist, but I am writing anyway.\n\n' },
+	{ subject: 'Enterprise inquiry', body: 'Hello,\n\nI represent a company that would like to pay you money. I understand this is not something you are equipped to handle.\n\n' },
+	{ subject: 'Pricing question', body: 'Hi,\n\nI have a question about your pricing. The question is: is it really $0? The answer appears to be yes. Thank you for your time.\n\n' },
+	{ subject: 'Can I speak to a human', body: 'Hello,\n\nI would like to speak with someone in sales, support, or frankly anyone. I am flexible.\n\n' },
+	{ subject: 'RFP for disclaimer infrastructure', body: 'Dear vendor,\n\nPlease find attached our Request for Proposal.\n\nThere is no attachment. We just wanted to see what would happen.\n\n' },
+];
+
 function pricingCard(name: string, price: string, period: string, features: string[], button: string): string {
 	const featureList = features.map(f => `<li>${f}</li>`).join('');
 	const tier = name.toLowerCase();
@@ -119,7 +135,7 @@ function tiersSection(): string {
 						`24/7 support${fn(17)}`,
 						`Custom contract${fn(18)}`,
 					],
-					'<a href="mailto:no@atyourownri.sk?subject=I%20would%20like%20to%20speak%20with%20your%20sales%20team&body=Dear%20Sales%20Team%2C%0A%0AI%20understand%20you%20do%20not%20exist%2C%20but%20I%20am%20writing%20anyway.%0A%0A" class="btn btn-ghost btn-block">Contact Sales</a>'
+					'<a href="' + mailto('no@atyourownri.sk', pick(SALES_MAILTO)) + '" class="btn btn-ghost btn-block">Contact Sales</a>'
 				)}
 			</div>
 		</div>
@@ -128,26 +144,26 @@ function tiersSection(): string {
 
 function comparisonTable(): string {
 	const features: [string, string, string, string, string][] = [
-		['Disclaimer pages',        `${MAX_PAGES}`, '25',         '100',        'Unlimited'],
-		['Visitors/mo',             '1,000',        '50,000',     '500,000',    'Unlimited'],
-		['Tones',                   '2',            '5',          'All',        'All'],
+		['Disclaimer pages' + fn(4),        `${MAX_PAGES}`, '25',         '100',        'Unlimited'],
+		['Visitors/mo' + fn(2),             '1,000',        '50,000',     '500,000',    'Unlimited'],
+		['Tones' + fn(5),                   '2',            '5',          'All',        'All'],
 		['Custom clauses per page', '5',            'Unlimited',  'Unlimited',  'Unlimited'],
-		['Seats',                   '1',            '1',          '25',         'Unlimited'],
+		['Seats' + fn(9),                   '1',            '1',          '25',         'Unlimited'],
 		['Subdomain',               '\u2713',       '\u2713',     '\u2713',     '\u2713'],
 		['Custom verb',             '\u2713',       '\u2713',     '\u2713',     '\u2713'],
 		['Link back to your thing', '\u2713',       '\u2713',     '\u2713',     '\u2713'],
-		['Priority rendering',      '\u2014',       '\u2713',     '\u2713',     '\u2713'],
-		['Custom CSS',              '\u2014',       '\u2713',     '\u2713',     '\u2713'],
-		['Analytics',               '\u2014',       '\u2713',     '\u2713',     '\u2713'],
-		['Team workspace',          '\u2014',       '\u2014',     '\u2713',     '\u2713'],
-		['Audit log',               '\u2014',       '\u2014',     '\u2713',     '\u2713'],
-		['SAML SSO',                '\u2014',       '\u2014',     '\u2713',     '\u2713'],
-		['Custom CNAME',            '\u2014',       '\u2014',     '\u2713',     '\u2713'],
-		['Dedicated engineer',      '\u2014',       '\u2014',     '\u2014',     '\u2713'],
-		['SLA',                     '\u2014',       '\u2014',     '\u2014',     '99.9%'],
-		['SOC 2',                   '\u2014',       '\u2014',     '\u2014',     '\u2713'],
-		['24/7 support',            '\u2014',       '\u2014',     '\u2014',     '\u2713'],
-		['Custom contract',         '\u2014',       '\u2014',     '\u2014',     '\u2713'],
+		['Priority rendering' + fn(7),      '\u2014',       '\u2713',     '\u2713',     '\u2713'],
+		['Custom CSS' + fn(8),              '\u2014',       '\u2713',     '\u2713',     '\u2713'],
+		['Analytics' + fn(6),               '\u2014',       '\u2713',     '\u2713',     '\u2713'],
+		['Team workspace' + fn(10),         '\u2014',       '\u2014',     '\u2713',     '\u2713'],
+		['Audit log' + fn(11),              '\u2014',       '\u2014',     '\u2713',     '\u2713'],
+		['SAML SSO' + fn(12),               '\u2014',       '\u2014',     '\u2713',     '\u2713'],
+		['Custom CNAME' + fn(13),           '\u2014',       '\u2014',     '\u2713',     '\u2713'],
+		['Dedicated engineer' + fn(14),     '\u2014',       '\u2014',     '\u2014',     '\u2713'],
+		['SLA' + fn(15),                    '\u2014',       '\u2014',     '\u2014',     '99.9%'],
+		['SOC 2' + fn(16),                  '\u2014',       '\u2014',     '\u2014',     '\u2713'],
+		['24/7 support' + fn(17),           '\u2014',       '\u2014',     '\u2014',     '\u2713'],
+		['Custom contract' + fn(18),        '\u2014',       '\u2014',     '\u2014',     '\u2713'],
 	];
 
 	const rows = features.map(([feature, free, pro, team, enterprise]) =>
