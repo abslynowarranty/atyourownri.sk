@@ -229,7 +229,7 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 						class="input" autocomplete="off">
 					<div class="clause-dropdown"></div>
 				</div>
-				<button type="button" class="btn btn-ghost text-xxs text-accent clause-remove">Clear</button>
+				<button type="button" class="btn btn-ghost text-accent clause-remove" style="padding: 0.4rem 0.5rem; line-height: 1; font-size: 0.85rem;">&times;</button>
 			</div>`;
 	}).join('');
 
@@ -626,7 +626,7 @@ function clauseScript(formId: string): string {
 				'<div class="clause-combo">' +
 				'<input type="text" disabled class="input" placeholder="' + roast + '">' +
 				'</div>' +
-				'<button type="button" class="btn btn-ghost text-xxs text-accent clause-remove">Clear</button>';
+				'<button type="button" class="btn btn-ghost text-accent clause-remove" style="padding: 0.4rem 0.5rem; line-height: 1; font-size: 0.85rem;">&times;</button>';
 			row.querySelector('.clause-remove').addEventListener('click', function() {
 				row.remove();
 			});
