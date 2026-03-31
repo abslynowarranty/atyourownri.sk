@@ -71,11 +71,11 @@ function authedNav(user: User): string {
 
 // --- Dashboard list ---
 
-export function dashboardPage(user: User, pages: Page[], pageCount: number): string {
+export function dashboardPage(user: User, pages: Page[], pageCount: number, host: string): string {
 	const canCreate = pageCount < MAX_PAGES;
 
 	const pageRows = pages.length > 0
-		? pages.map(p => pageRow(p)).join('')
+		? pages.map(p => pageRow(p, host)).join('')
 		: '<p class="text-muted text-center" style="padding: 2rem;">No disclaimer pages yet.</p>';
 
 	return layout('Dashboard', `
@@ -93,14 +93,14 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number): str
 			${upgradeReveal()}
 		</div>
 	</section>
-	`, { navHtml: authedNav(user) });
+	`, { navHtml: authedNav(user), host });
 }
 
-function pageRow(page: Page): string {
+function pageRow(page: Page, host: string): string {
 	const name = escapeHtml(page.name);
 	const slug = escapeHtml(page.slug);
 	const tone = escapeHtml(page.tone);
-	const url = `https://${slug}.atyourownri.sk`;
+	const url = `https://${slug}.${host}`;
 
 	return `
 	<div class="card mb-4" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
@@ -108,7 +108,7 @@ function pageRow(page: Page): string {
 			<strong>${name}</strong>
 			<span class="text-muted text-xs" style="margin-left: 0.5rem;">${tone}</span>
 			<br>
-			<a href="${url}" class="text-xs">${slug}.atyourownri.sk</a>
+			<a href="${url}" class="text-xs">${slug}.${host}</a>
 		</div>
 		<div style="display: flex; gap: 0.5rem; align-items: center;">
 			<a href="/dashboard/${page.id}/edit" class="btn btn-ghost text-xxs">Edit</a>
@@ -153,14 +153,14 @@ function upgradeReveal(): string {
 
 // --- Create / Edit pages (shared form + preview layout) ---
 
-export function createPage(user: User): string {
+export function createPage(user: User, host: string): string {
 	return layout('New Page', `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
 			<h1 style="font-size: 1.8rem;" class="mb-6">New Disclaimer Page</h1>
 			<div class="form-preview">
 				<div>
-					${pageForm('create-form', '/dashboard/create', {})}
+					${pageForm('create-form', '/dashboard/create', {}, host)}
 				</div>
 				<div class="preview-column">
 					<iframe class="preview-frame" id="preview" sandbox="allow-same-origin"></iframe>
@@ -171,22 +171,22 @@ export function createPage(user: User): string {
 	${formErrorScript('create-form')}
 	${clauseScript('create-form')}
 	${previewScript('create-form', 'preview')}
-	`, { navHtml: authedNav(user) });
+	`, { navHtml: authedNav(user), host });
 }
 
-export function editPage(user: User, page: Page): string {
+export function editPage(user: User, page: Page, host: string): string {
 	return layout(`Edit ${page.name}`, `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
 			<div style="display: flex; justify-content: space-between; align-items: center;" class="mb-6">
 				<h1 style="font-size: 1.8rem;">Edit: ${escapeHtml(page.name)}</h1>
-				<a href="https://${escapeHtml(page.slug)}.atyourownri.sk" class="btn btn-ghost text-xs" target="_blank">
+				<a href="https://${escapeHtml(page.slug)}.${host}" class="btn btn-ghost text-xs" target="_blank">
 					Open Page &rarr;
 				</a>
 			</div>
 			<div class="form-preview">
 				<div>
-					${pageForm('edit-form', `/dashboard/${page.id}/edit`, page)}
+					${pageForm('edit-form', `/dashboard/${page.id}/edit`, page, host)}
 				</div>
 				<div class="preview-column">
 					<iframe class="preview-frame" id="preview" sandbox="allow-same-origin"></iframe>
@@ -197,11 +197,11 @@ export function editPage(user: User, page: Page): string {
 	${formErrorScript('edit-form')}
 	${clauseScript('edit-form')}
 	${previewScript('edit-form', 'preview')}
-	`, { navHtml: authedNav(user) });
+	`, { navHtml: authedNav(user), host });
 }
 
 // Unified form for both create and edit — page fields are pre-filled when editing
-function pageForm(formId: string, action: string, page: Partial<Page>): string {
+function pageForm(formId: string, action: string, page: Partial<Page>, host: string): string {
 	const isNew = !page.id;
 	const clauses = page.clauses ? parseClauses(page.clauses) : [];
 
@@ -213,8 +213,8 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 				pattern="[a-z0-9][a-z0-9-]*[a-z0-9]"
 				title="Lowercase letters, numbers, and hyphens"
 				class="input"
-				oninput="this.nextElementSibling.textContent = (this.value || '{slug}') + '.atyourownri.sk'">
-			<span class="text-muted" style="font-size: 0.75rem;">{slug}.atyourownri.sk</span>
+				oninput="this.nextElementSibling.textContent = (this.value || '{slug}') + '.${host}'">
+			<span class="text-muted" style="font-size: 0.75rem;">{slug}.${host}</span>
 			<span class="field-error" data-for="slug"></span>
 		</div>` : '';
 

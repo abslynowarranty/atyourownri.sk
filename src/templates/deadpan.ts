@@ -3,7 +3,7 @@ import { Page, parseClauses } from '../db/queries';
 import { disclaimerMeta } from './meta';
 
 // Deadpan tone: minimal, dry, lots of whitespace
-export function deadpanDisclaimer(page: Page): string {
+export function deadpanDisclaimer(page: Page, host: string): string {
 	const name = escapeHtml(page.name);
 	const verb = escapeHtml(page.verb);
 	const Verb = verb.charAt(0).toUpperCase() + verb.slice(1);
@@ -15,7 +15,7 @@ export function deadpanDisclaimer(page: Page): string {
 		? clauses.map(c => `<li>${escapeHtml(c)}</li>`).join('\n\t\t\t\t')
 		: `<li>Whatever happens, happens.</li>`;
 
-	return disclaimerShell(page, `
+	return disclaimerShell(page, host, `
 		<h1 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 2rem;">
 			${Verb} ${name} at your own risk.
 		</h1>
@@ -41,18 +41,18 @@ export function deadpanDisclaimer(page: Page): string {
 
 		<p style="font-size: 0.8rem;">
 			<span style="color: var(--muted); font-style: italic;">Provided</span>
-			<a href="https://atyourownri.sk" style="color: #b91c1c; font-weight: 600; text-decoration: none;">atyourownri.sk</a>
+			<a href="https://${host}" style="color: #b91c1c; font-weight: 600; text-decoration: none;">${host}</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
 		</p>
 		<p style="font-size: 0.7rem; margin-top: 1rem;">
-			<a href="https://atyourownri.sk/disclaimer#ugc" style="color: var(--muted); text-decoration: none;">disclaimer on this disclaimer</a>
+			<a href="https://${host}/disclaimer#ugc" style="color: var(--muted); text-decoration: none;">disclaimer on this disclaimer</a>
 		</p>
 	`);
 }
 
-function disclaimerShell(page: Page, body: string): string {
+function disclaimerShell(page: Page, host: string, body: string): string {
 	const title = escapeHtml(page.name);
-	const meta = disclaimerMeta(page);
+	const meta = disclaimerMeta(page, host);
 	return `<!DOCTYPE html>
 <html lang="en">
 <head>

@@ -7,7 +7,7 @@ function titleCase(s: string): string {
 }
 
 // Legalese tone: looks like a real SaaS terms page, reads like nonsense
-export function legaleseDisclaimer(page: Page): string {
+export function legaleseDisclaimer(page: Page, host: string): string {
 	const name = escapeHtml(page.name);
 	const verb = escapeHtml(page.verb);
 	const tagline = page.tagline ? escapeHtml(page.tagline) : null;
@@ -24,7 +24,7 @@ export function legaleseDisclaimer(page: Page): string {
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>${name} — Disclaimer</title>
-	${disclaimerMeta(page)}
+	${disclaimerMeta(page, host)}
 	<style>
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		body {
@@ -149,10 +149,10 @@ export function legaleseDisclaimer(page: Page): string {
 
 		<div class="footer">
 			<span style="font-style: italic;">Furnished</span>
-			<a href="https://atyourownri.sk" style="color: #b91c1c; font-weight: 600;">atyourownri.sk</a>
+			<a href="https://${host}" style="color: #b91c1c; font-weight: 600;">${host}</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
 			<span style="margin-left: 1rem;">
-				<a href="https://atyourownri.sk/disclaimer#ugc">disclaimer on this disclaimer</a>
+				<a href="https://${host}/disclaimer#ugc">disclaimer on this disclaimer</a>
 			</span>
 		</div>
 	</div>

@@ -8,16 +8,17 @@ export interface LayoutMeta {
 }
 
 export interface LayoutOptions {
+	host?: string;
 	navHtml?: string;
 	meta?: LayoutMeta;
 }
 
-function renderMetaTags(title: string, meta?: LayoutMeta): string {
+function renderMetaTags(title: string, host: string, meta?: LayoutMeta): string {
 	if (!meta) return '';
 
 	const tags: string[] = [];
 	const desc = meta.description ?? meta.ogDescription;
-	const ogTitle = meta.ogTitle ?? `${escapeHtml(title)} — atyourownri.sk`;
+	const ogTitle = meta.ogTitle ?? `${escapeHtml(title)} — ${host}`;
 	const ogDesc = meta.ogDescription ?? desc;
 
 	if (desc) {
@@ -45,6 +46,7 @@ function renderMetaTags(title: string, meta?: LayoutMeta): string {
 }
 
 export function layout(title: string, body: string, options?: LayoutOptions): string {
+	const host = options?.host ?? 'atyourownri.sk';
 	return `<!DOCTYPE html>
 <!--
 	You're reading the source code of a satirical disclaimer generator.
@@ -61,7 +63,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>${escapeHtml(title)} — atyourownri.sk</title>${renderMetaTags(title, options?.meta)}
+	<title>${escapeHtml(title)} — ${host}</title>${renderMetaTags(title, host, options?.meta)}
 	<style>
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 		:root {
@@ -364,7 +366,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 </head>
 <body>
 	<nav>
-		<a href="/" class="logo">atyourownri.sk <span style="color: var(--accent); font-weight: 800;">!</span></a>
+		<a href="/" class="logo">${host} <span style="color: var(--accent); font-weight: 800;">!</span></a>
 		<a href="/blog/why-we-raised-zero-dollars" style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.2rem 0.75rem; border-radius: 999px; font-size: 0.7rem; border: 1px solid var(--border); color: var(--muted); text-decoration: none; white-space: nowrap;"><span style="background: var(--accent); color: white; font-weight: 600; font-size: 0.6rem; padding: 0.1rem 0.45rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.05em;">New</span>We raised $0 in a pre-seed round led by nobody &rarr;</a>
 		<div class="nav-links">
 			<a href="/pricing">Pricing</a>
@@ -385,7 +387,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			<a href="/disclaimer" style="color: var(--muted); margin: 0 0.75rem;">Disclaimer</a>
 		</div>
 		<div style="margin-bottom: 0.25rem; font-size: 0.75rem; color: #a8a29e;">An <a href="https://absolutelynowarranty.com" style="color: #a8a29e;">Absolutely No Warranty</a> company</div>
-		&copy; 2026 atyourownri.sk <span style="color: var(--accent); font-weight: 800;">!</span>
+		&copy; 2026 ${host} <span style="color: var(--accent); font-weight: 800;">!</span>
 		<div style="margin-top: 0.25rem; font-size: 0.75rem; color: #a8a29e;">
 			Registered in the Free City of Noctis ad Marginem, company no. 0xC0FFEE42. Registered office: 716 Charter Street, Charter Hill, Watson, NC 77081.
 		</div>
