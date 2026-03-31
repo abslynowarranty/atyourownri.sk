@@ -213,14 +213,40 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 		.input-error { border-color: var(--accent); }
 		.field-error { color: var(--accent); font-size: 0.8rem; margin-top: 0.25rem; }
 
-		/* Clause checkbox option */
-		.clause-option {
-			display: inline-flex;
-			align-items: center;
-			gap: 0.3rem;
-			margin-right: 1rem;
-			margin-bottom: 0.5rem;
-			font-size: 0.9rem;
+		/* Clause combobox */
+		.clause-combo { position: relative; flex: 1; }
+		.clause-combo .input { width: 100%; }
+		.clause-dropdown {
+			display: none;
+			position: absolute;
+			top: 100%;
+			left: 0;
+			right: 0;
+			z-index: 10;
+			max-height: 200px;
+			overflow-y: auto;
+			background: var(--card-bg);
+			border: 1px solid var(--border);
+			border-top: none;
+			border-radius: 0 0 var(--radius) var(--radius);
+			box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+		}
+		.clause-dropdown.open { display: block; }
+		.clause-dropdown-item {
+			padding: 0.5rem 0.75rem;
+			font-size: 0.85rem;
+			cursor: pointer;
+			color: var(--fg);
+		}
+		.clause-dropdown-item:hover,
+		.clause-dropdown-item.active {
+			background: var(--bg);
+		}
+		.clause-dropdown-empty {
+			padding: 0.5rem 0.75rem;
+			font-size: 0.85rem;
+			color: var(--muted);
+			font-style: italic;
 		}
 
 		/* Tabs */

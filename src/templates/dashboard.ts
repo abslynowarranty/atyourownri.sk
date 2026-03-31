@@ -182,24 +182,22 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 		</div>` : '';
 
 	// Render clause slots — one per existing clause, rest hidden
-	const datalistOptions = SUGGESTED_CLAUSES
-		.map(c => `<option value="${escapeHtml(c)}">`)
-		.join('');
-
 	const clauseSlots = Array.from({ length: MAX_CLAUSES }, (_, i) => {
 		const value = clauses[i] ?? '';
 		const hidden = !value && (isNew ? i > 0 : i >= clauses.length);
 		return `
 			<div class="clause-slot" style="display: ${hidden ? 'none' : 'flex'}; gap: 0.5rem; margin-bottom: 0.5rem;">
-				<input name="clauses" type="text" list="${formId}-suggestions" value="${escapeHtml(value)}"
-					class="input" style="flex: 1;">
+				<div class="clause-combo">
+					<input name="clauses" type="text" value="${escapeHtml(value)}"
+						class="input" autocomplete="off">
+					<div class="clause-dropdown"></div>
+				</div>
 				<button type="button" class="btn btn-ghost text-xxs text-accent clause-remove">Clear</button>
 			</div>`;
 	}).join('');
 
 	return `
 	<form id="${formId}" method="POST" action="${action}" class="card">
-		<datalist id="${formId}-suggestions">${datalistOptions}</datalist>
 
 		${isNew ? `
 		<div class="mb-4 form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
@@ -358,10 +356,14 @@ function previewScript(formId: string, iframeId: string): string {
 }
 
 function clauseScript(formId: string): string {
+	// Emit suggestions as a JS array for the combobox
+	const suggestionsJson = JSON.stringify(SUGGESTED_CLAUSES);
+
 	return `
 	<script>
 	(function() {
 		var max = ${MAX_CLAUSES};
+		var suggestions = ${suggestionsJson};
 		var container = document.getElementById('${formId}-clauses');
 		var addBtn = document.getElementById('${formId}-add-clause');
 		var limitMsg = document.getElementById('${formId}-clause-limit');
@@ -392,22 +394,116 @@ function clauseScript(formId: string): string {
 			return n;
 		}
 
-		function update() {
+		function updateUI() {
 			var visible = countVisible();
 			var allShown = visible >= max;
 			addBtn.style.display = allShown ? 'none' : '';
 			if (limitMsg) limitMsg.style.display = allShown ? '' : 'none';
 		}
 
-		// Assign shuffled placeholders and wire up clear buttons
+		// Build dropdown items, filtering by query and excluding already-used values
+		function renderDropdown(dropdown, query) {
+			var used = [];
+			slots.forEach(function(s) {
+				if (s.style.display !== 'none') {
+					var v = s.querySelector('input').value.trim();
+					if (v) used.push(v);
+				}
+			});
+
+			var q = query.toLowerCase();
+			var matches = suggestions.filter(function(s) {
+				if (used.indexOf(s) !== -1) return false;
+				return !q || s.toLowerCase().indexOf(q) !== -1;
+			});
+
+			if (matches.length === 0) {
+				dropdown.innerHTML = q
+					? '<div class="clause-dropdown-empty">No matches. Keep typing.</div>'
+					: '<div class="clause-dropdown-empty">All suggestions in use.</div>';
+			} else {
+				dropdown.innerHTML = matches.map(function(s) {
+					return '<div class="clause-dropdown-item">' + s.replace(/</g, '&lt;') + '</div>';
+				}).join('');
+			}
+		}
+
+		function openDropdown(dropdown, input) {
+			renderDropdown(dropdown, input.value);
+			dropdown.classList.add('open');
+		}
+
+		function closeDropdown(dropdown) {
+			dropdown.classList.remove('open');
+		}
+
+		// Wire up each combobox slot
 		slots.forEach(function(slot) {
 			var input = slot.querySelector('input');
-			var btn = slot.querySelector('.clause-remove');
+			var dropdown = slot.querySelector('.clause-dropdown');
+			var clearBtn = slot.querySelector('.clause-remove');
 			input.placeholder = pickPlaceholder();
-			btn.addEventListener('click', function() {
+
+			input.addEventListener('focus', function() {
+				openDropdown(dropdown, input);
+			});
+
+			input.addEventListener('input', function() {
+				openDropdown(dropdown, input);
+			});
+
+			// Close on outside click (delayed to allow item click)
+			input.addEventListener('blur', function() {
+				setTimeout(function() { closeDropdown(dropdown); }, 150);
+			});
+
+			input.addEventListener('keydown', function(e) {
+				if (e.key === 'Escape') closeDropdown(dropdown);
+
+				// Arrow navigation
+				var items = dropdown.querySelectorAll('.clause-dropdown-item');
+				var active = dropdown.querySelector('.clause-dropdown-item.active');
+				var idx = -1;
+				if (active) {
+					for (var i = 0; i < items.length; i++) {
+						if (items[i] === active) { idx = i; break; }
+					}
+				}
+
+				if (e.key === 'ArrowDown') {
+					e.preventDefault();
+					if (!dropdown.classList.contains('open')) openDropdown(dropdown, input);
+					if (active) active.classList.remove('active');
+					idx = (idx + 1) % items.length;
+					if (items[idx]) items[idx].classList.add('active');
+				} else if (e.key === 'ArrowUp') {
+					e.preventDefault();
+					if (active) active.classList.remove('active');
+					idx = idx <= 0 ? items.length - 1 : idx - 1;
+					if (items[idx]) items[idx].classList.add('active');
+				} else if (e.key === 'Enter') {
+					if (active) {
+						e.preventDefault();
+						input.value = active.textContent;
+						closeDropdown(dropdown);
+					}
+				}
+			});
+
+			// Click to select
+			dropdown.addEventListener('mousedown', function(e) {
+				var item = e.target.closest('.clause-dropdown-item');
+				if (item) {
+					e.preventDefault();
+					input.value = item.textContent;
+					closeDropdown(dropdown);
+				}
+			});
+
+			clearBtn.addEventListener('click', function() {
 				input.value = '';
 				slot.style.display = 'none';
-				update();
+				updateUI();
 			});
 		});
 
@@ -419,10 +515,10 @@ function clauseScript(formId: string): string {
 					break;
 				}
 			}
-			update();
+			updateUI();
 		});
 
-		update();
+		updateUI();
 	})();
 	</script>`;
 }
