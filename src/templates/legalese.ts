@@ -148,9 +148,8 @@ export function legaleseDisclaimer(page: Page): string {
 		</div>` : ''}
 
 		<div class="footer">
-			This disclaimer was generated automatically by a computer program, which is itself
-			provided at your own risk.
-			&mdash; <a href="https://atyourownri.sk">atyourownri.sk</a>
+			<span style="font-style: italic;">Furnished</span>
+			<a href="https://atyourownri.sk" style="color: #b91c1c; font-weight: 600;">atyourownri.sk</a>
 		</div>
 	</div>
 </body>
