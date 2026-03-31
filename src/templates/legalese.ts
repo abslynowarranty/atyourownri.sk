@@ -7,7 +7,7 @@ function titleCase(s: string): string {
 }
 
 // Legalese tone: looks like a real SaaS terms page, reads like nonsense
-export function legaleseDisclaimer(page: Page, host: string): string {
+export function legaleseDisclaimer(page: Page, host: string, author?: string): string {
 	const name = escapeHtml(page.name);
 	const verb = escapeHtml(page.verb);
 	const tagline = page.tagline ? escapeHtml(page.tagline) : null;
@@ -151,6 +151,7 @@ export function legaleseDisclaimer(page: Page, host: string): string {
 			<span style="font-style: italic;">Furnished</span>
 			<a href="https://${host}" style="color: #b91c1c; font-weight: 600;">${host}</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
+			${author ? `<span style="margin-left: 1rem;">Prepared by ${escapeHtml(author)}, who accepts no responsibility for its contents, or for anything else.</span>` : ''}
 			<span style="margin-left: 1rem;">
 				<a href="https://${host}/disclaimer#ugc">disclaimer on this disclaimer</a>
 			</span>

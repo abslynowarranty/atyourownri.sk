@@ -3,7 +3,7 @@ import { Page, parseClauses } from '../db/queries';
 import { disclaimerMeta } from './meta';
 
 // Deadpan tone: minimal, dry, lots of whitespace
-export function deadpanDisclaimer(page: Page, host: string): string {
+export function deadpanDisclaimer(page: Page, host: string, author?: string): string {
 	const name = escapeHtml(page.name);
 	const verb = escapeHtml(page.verb);
 	const Verb = verb.charAt(0).toUpperCase() + verb.slice(1);
@@ -44,6 +44,7 @@ export function deadpanDisclaimer(page: Page, host: string): string {
 			<a href="https://${host}" style="color: #b91c1c; font-weight: 600; text-decoration: none;">${host}</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
 		</p>
+		${author ? `<p style="font-size: 0.75rem; margin-top: 0.5rem; color: var(--muted);">Disclaimed by ${escapeHtml(author)}</p>` : ''}
 		<p style="font-size: 0.7rem; margin-top: 1rem;">
 			<a href="https://${host}/disclaimer#ugc" style="color: var(--muted); text-decoration: none;">disclaimer on this disclaimer</a>
 		</p>
