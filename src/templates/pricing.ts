@@ -3,14 +3,12 @@ import { MAX_PAGES } from '../env';
 
 const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function pricingCard(name: string, price: string, period: string, features: string[], button: string, highlight = false): string {
+function pricingCard(name: string, price: string, period: string, features: string[], button: string): string {
 	const featureList = features.map(f => `<li>${f}</li>`).join('');
 	const tier = name.toLowerCase();
-	const border = highlight ? 'box-shadow: inset 0 2px 0 var(--accent);' : '';
-	const badge = highlight ? ' <span style="background: var(--accent); color: white; font-size: 0.6rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 99px; vertical-align: middle;">MOST POPULAR</span>' : '';
 	return `
-	<div class="card text-left" data-tier="${tier}" style="position: relative; display: flex; flex-direction: column; ${border}">
-		<h3 style="font-size: 1.2rem;" class="mb-2">${escapeHtml(name)}${badge}</h3>
+	<div class="card text-left" data-tier="${tier}" style="position: relative; display: flex; flex-direction: column;">
+		<h3 style="font-size: 1.2rem;" class="mb-2">${escapeHtml(name)}<br><span class="tier-badge"></span></h3>
 		<div class="mb-2">
 			<span class="tier-price font-extrabold" style="font-size: 2.5rem;">${escapeHtml(price)}</span>
 			<span class="tier-period text-muted">${escapeHtml(period)}</span>
@@ -86,8 +84,7 @@ function tiersSection(): string {
 						`Priority rendering${fn(7)}`,
 						`Custom CSS${fn(8)}`,
 					],
-					'<span class="btn btn-disabled btn-block">Coming Eventually&trade;</span>',
-					true
+					'<span class="btn btn-disabled btn-block">Coming Eventually&trade;</span>'
 				)}
 				${pricingCard(
 					'Team',
@@ -350,6 +347,40 @@ function annualToggleScript(): string {
 	</script>`;
 }
 
+function badgeScript(): string {
+	return `
+	<script>
+	(function() {
+		var groups = [
+			{ free: 'MOST HONEST',        pro: 'MOST POPULAR',         team: 'MOST AMBITIOUS',         enterprise: 'MOST FICTIONAL' },
+			{ free: 'ONLY REAL',           pro: 'BEST VALUE',           team: 'BEST INTENTIONS',        enterprise: 'LEAST LIKELY' },
+			{ free: 'STAFF PICK',          pro: 'FAN FAVOURITE',        team: 'CRITIC\\u2019S CHOICE',    enterprise: 'AUDIENCE AWARD' },
+			{ free: 'ACTUALLY WORKS',      pro: 'ALMOST EXISTS',        team: 'THEORETICALLY POSSIBLE', enterprise: 'PURELY DECORATIVE' },
+			{ free: 'LEAST FICTIONAL',     pro: 'EDITOR\\u2019S CHOICE',  team: 'MOST OPTIMISTIC',        enterprise: 'MOST IMPRESSIVE' },
+			{ free: 'TRIED AND TRUE',      pro: 'HIGHLY ANTICIPATED',   team: 'CROWD PLEASER',          enterprise: 'AWARD PENDING' },
+			{ free: 'CERTIFIED REAL',      pro: 'ALMOST READY',         team: 'NEARLY PLAUSIBLE',       enterprise: 'COMPLETELY MADE UP' },
+			{ free: 'HUMBLE FAVOURITE',    pro: 'TOP SELLER',           team: 'RISING STAR',            enterprise: 'LEGEND' },
+			{ free: 'PEOPLE\\u2019S CHOICE', pro: 'BEST IN CLASS',        team: 'MOST SEATS',             enterprise: 'MOST LETTERS' },
+			{ free: 'THE ORIGINAL',        pro: 'THE SEQUEL',           team: 'THE FRANCHISE',          enterprise: 'THE REBOOT' },
+		];
+		var pick = groups[Math.floor(Math.random() * groups.length)];
+		var style = 'background:var(--accent);color:white;font-size:0.6rem;font-weight:700;padding:0.2rem 0.6rem;border-radius:99px;vertical-align:middle;white-space:nowrap;';
+		var tiers = Object.keys(pick);
+		for (var i = 0; i < tiers.length; i++) {
+			var card = document.querySelector('[data-tier="' + tiers[i] + '"]');
+			if (!card) continue;
+			var el = card.querySelector('.tier-badge');
+			if (el) {
+				el.textContent = pick[tiers[i]];
+				el.style.cssText = style;
+			}
+			var weights = { free: '1px', pro: '2px', team: '1.5px', enterprise: '1px' };
+			card.style.boxShadow = 'inset 0 ' + weights[tiers[i]] + ' 0 var(--accent)';
+		}
+	})();
+	</script>`;
+}
+
 export function pricingPage(): string {
 	return layout('Pricing', `
 		${heroSection()}
@@ -358,6 +389,7 @@ export function pricingPage(): string {
 		${pricingFaqSection()}
 		${ctaSection()}
 		${pricingFootnotes()}
+		${badgeScript()}
 		${annualToggleScript()}
 	`, {
 		meta: {
