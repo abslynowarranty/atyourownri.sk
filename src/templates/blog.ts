@@ -123,7 +123,7 @@ function fundraisingBody(): string {
 					It will always be free. We don't know how to make it not free.
 				</p>
 				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
-					Use it at your own risk.
+					Use it at your own risk.${fn(7)}
 				</p>
 
 				<p class="text-muted text-sm" style="margin-top: 3rem; font-style: italic;">
@@ -142,6 +142,7 @@ function fundraisingFootnotes(): string {
 		[4, 'These metrics are real, which is the saddest part of this blog post.'],
 		[5, 'This is not, by any reasonable definition, what makes something a startup. A startup typically involves venture capital, growth metrics, and the slow erosion of the founders\' mental health. We have only one of these three.'],
 		[6, '"Team" is a generous term for one person with a text editor and an unhealthy relationship with template literals. If you are reading this and would like to contribute, the codebase is on GitHub. Please lower your expectations before contributing.'],
+		[7, 'If this post reaches the front page of Hacker News, the top comment will be about how we should have used Postgres instead of SQLite. The second comment will explain that the entire concept is trivial to implement over a weekend. The third will link to a similar project from 2009 that no longer exists. The fourth will be a mass of deleted comments. We have pre-written our responses to all of these. The responses are: "yes," "yes," "we know," and "we understand."'],
 	];
 
 	const items = notes
