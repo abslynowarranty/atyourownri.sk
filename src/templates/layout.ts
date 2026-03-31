@@ -46,6 +46,17 @@ function renderMetaTags(title: string, meta?: LayoutMeta): string {
 
 export function layout(title: string, body: string, options?: LayoutOptions): string {
 	return `<!DOCTYPE html>
+<!--
+	You're reading the source code of a satirical disclaimer generator.
+	We hope this is for fun and not because you're trying to extract
+	legal protection from our template literals.
+
+	No frameworks. No build step. Just a Cloudflare Worker and a
+	mass of inline CSS that we are not proud of but have accepted.
+
+	If you found a bug, it's a feature. If you found a feature,
+	it's probably also a bug. Either way: https://github.com/abslynowarranty/atyourownri.sk
+-->
 <html lang="en">
 <head>
 	<meta charset="utf-8">
