@@ -103,7 +103,7 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 
 		footer {
 			border-top: 1px solid var(--border);
-			padding: 2rem;
+			padding: 2rem 2rem 3.5rem;
 			text-align: center;
 			color: var(--muted);
 			font-size: 0.85rem;
@@ -387,6 +387,10 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 			Registered in the Free City of Noctis ad Marginem, company no. 0xC0FFEE42. Registered office: 716 Charter Street, Charter Hill, Watson, NC 77081.
 		</div>
 	</footer>
+	<div style="position: fixed; bottom: 0; left: 0; right: 0; background: var(--fg); color: var(--bg); padding: 0.75rem 2rem; font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; z-index: 100; gap: 1rem;">
+		<span>We use one (1) cookie. It keeps you logged in. That&rsquo;s it. <a href="/cookies" style="color: var(--accent);">Read 4,000 words about it &rarr;</a></span>
+		<span style="color: var(--muted); font-size: 0.7rem; white-space: nowrap; cursor: not-allowed;" title="This banner cannot be dismissed. It has nowhere else to go.">&#10005; Close (no)</span>
+	</div>
 </body>
 </html>`;
 }
