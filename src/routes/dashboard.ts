@@ -10,22 +10,95 @@ import { legaleseDisclaimer } from '../templates/legalese';
 import { generateOgImage, deleteOgImage } from '../og/generate';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
-const RESERVED_SLUGS = new Set([
+
+type SlugCategory = 'infra' | 'route' | 'admin' | 'brand' | 'profanity';
+
+// Pool of rejection messages per category — one is picked at random
+const CATEGORY_MESSAGES: Record<SlugCategory, string[]> = {
+	infra: [
+		"That subdomain is busy doing actual infrastructure work. It can't take on a side gig.",
+		'That one keeps the internet running. Or at least our corner of it.',
+		"Reserved for infrastructure. It's not glamorous, but someone has to do it.",
+		"That slug is load-bearing. We can't move it.",
+	],
+	route: [
+		'That one is already a page on this very website. It has a job.',
+		"We're already using that one. It has a mortgage and everything.",
+		'That slug works here. You cannot disclaim an employee.',
+		"That's a page on our site. Giving it to you would create a scheduling conflict.",
+	],
+	admin: [
+		'That slug sounds important. It is not available for disclaimers.',
+		"That one is reserved for administrative purposes. We don't have any, but we like to be prepared.",
+		'Reserved. Not because we use it, but because someone might, someday, in theory.',
+		"That slug has clearance you don't.",
+	],
+	brand: [
+		"We're flattered, but that one's ours.",
+		'That slug is part of our brand identity, such as it is.',
+		"We need that one. For reasons. Don't worry about it.",
+	],
+	profanity: [
+		'No.',
+		"Let's not.",
+		'Denied.',
+		'That slug is not available. You know why.',
+		"We checked with HR. We don't have HR, but if we did, they'd say no.",
+		'Our content policy is short: not that.',
+		"That's a no from us.",
+	],
+};
+
+// Specific slugs that earn their own response
+const SLUG_MESSAGES: Record<string, string> = {
+	'admin': "Nice try. Every bot on the internet is also looking for /admin. You're in crowded company.",
+	'warranty': 'Absolutely not. The irony would collapse into a singularity.',
+	'disclaimer': 'A disclaimer for a disclaimer? We admire the recursion, but no.',
+	'atyourownrisk': "That's literally us. You can't disclaim us on our own platform. That's a paradox we're not equipped to handle.",
+	'login': "If we let you have this, nobody could log in. Including you.",
+	'dashboard': 'Then where would you go to manage it? Exactly.',
+	'status': 'This is where we pretend to monitor things. It stays.',
+	'blog': 'Our blog has one post. It deserves its subdomain.',
+	'support': "We don't offer support. Making a page about it would just raise expectations.",
+	'billing': 'There is no billing. There has never been billing. This slug is a monument to that fact.',
+	'pricing': "Our pricing page already says $0 in several creative ways. We can't let you outdo it.",
+	'postmaster': 'The postmaster is busy not reading emails at no@atyourownri.sk.',
+};
+
+const RESERVED_SLUGS: Record<string, SlugCategory> = {
 	// Infrastructure / DNS
-	'www', 'api', 'app', 'mail', 'smtp', 'ftp', 'ns1', 'ns2', 'ns3', 'ns4', 'pop', 'imap', 'mx',
-	'cdn', 'assets', 'static', 'media',
+	'www': 'infra', 'api': 'infra', 'app': 'infra', 'mail': 'infra', 'smtp': 'infra',
+	'ftp': 'infra', 'ns1': 'infra', 'ns2': 'infra', 'ns3': 'infra', 'ns4': 'infra',
+	'pop': 'infra', 'imap': 'infra', 'mx': 'infra', 'cdn': 'infra', 'assets': 'infra',
+	'static': 'infra', 'media': 'infra',
 	// Site routes
-	'login', 'logout', 'auth', 'dashboard', 'og',
-	'pricing', 'terms', 'privacy', 'cookies', 'changelog', 'status', 'case-study', 'blog',
+	'login': 'route', 'logout': 'route', 'auth': 'route', 'dashboard': 'route', 'og': 'route',
+	'pricing': 'route', 'terms': 'route', 'privacy': 'route', 'cookies': 'route',
+	'changelog': 'route', 'status': 'route', 'case-study': 'route', 'blog': 'route',
 	// Administrative
-	'admin', 'help', 'support', 'abuse', 'billing', 'settings', 'account', 'root', 'postmaster',
+	'admin': 'admin', 'help': 'admin', 'support': 'admin', 'abuse': 'admin', 'billing': 'admin',
+	'settings': 'admin', 'account': 'admin', 'root': 'admin', 'postmaster': 'admin',
 	// Brand / meta
-	'atyourownrisk', 'disclaimer', 'warranty',
+	'atyourownrisk': 'brand', 'disclaimer': 'brand', 'warranty': 'brand',
 	// Profanity / slurs
-	'ass', 'asshole', 'bastard', 'bitch', 'bollocks', 'cock', 'cunt', 'damn', 'dick', 'dildo',
-	'fuck', 'motherfucker', 'nigger', 'nigga', 'piss', 'prick', 'pussy', 'shit', 'slut', 'twat',
-	'wanker', 'whore', 'retard', 'fag', 'faggot', 'tranny', 'kike', 'spic', 'chink', 'gook',
-]);
+	'ass': 'profanity', 'asshole': 'profanity', 'bastard': 'profanity', 'bitch': 'profanity',
+	'bollocks': 'profanity', 'cock': 'profanity', 'cunt': 'profanity', 'damn': 'profanity',
+	'dick': 'profanity', 'dildo': 'profanity', 'fuck': 'profanity', 'motherfucker': 'profanity',
+	'nigger': 'profanity', 'nigga': 'profanity', 'piss': 'profanity', 'prick': 'profanity',
+	'pussy': 'profanity', 'shit': 'profanity', 'slut': 'profanity', 'twat': 'profanity',
+	'wanker': 'profanity', 'whore': 'profanity', 'retard': 'profanity', 'fag': 'profanity',
+	'faggot': 'profanity', 'tranny': 'profanity', 'kike': 'profanity', 'spic': 'profanity',
+	'chink': 'profanity', 'gook': 'profanity',
+};
+
+/** Returns a rejection message if the slug is reserved, or undefined if it's available. */
+function reservedSlugMessage(slug: string): string | undefined {
+	const category = RESERVED_SLUGS[slug];
+	if (!category) return undefined;
+	if (SLUG_MESSAGES[slug]) return SLUG_MESSAGES[slug];
+	const pool = CATEGORY_MESSAGES[category];
+	return pool[Math.floor(Math.random() * pool.length)];
+}
 const ALLOWED_URL_SCHEMES = /^https?:\/\//i;
 
 export async function handleDashboard(request: Request, env: Env): Promise<Response> {
@@ -96,7 +169,8 @@ async function handleCreate(
 		return errorJson(errors);
 	}
 	if (!SLUG_PATTERN.test(slug)) return errorJson({ slug: 'Lowercase alphanumeric with hyphens, at least 2 characters.' });
-	if (RESERVED_SLUGS.has(slug)) return errorJson({ slug: 'That slug is reserved.' });
+	const rejection = reservedSlugMessage(slug);
+	if (rejection) return errorJson({ slug: rejection });
 	if (url && !ALLOWED_URL_SCHEMES.test(url)) return errorJson({ url: 'URL must start with http:// or https://.' });
 
 	const count = await countUserPages(env.DB, userId);
