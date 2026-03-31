@@ -10,7 +10,22 @@ import { legaleseDisclaimer } from '../templates/legalese';
 import { generateOgImage, deleteOgImage } from '../og/generate';
 
 const SLUG_PATTERN = /^[a-z0-9][a-z0-9-]*[a-z0-9]$/;
-const RESERVED_SLUGS = new Set(['www', 'api', 'app', 'admin', 'mail', 'smtp', 'ftp', 'ns1', 'ns2']);
+const RESERVED_SLUGS = new Set([
+	// Infrastructure / DNS
+	'www', 'api', 'app', 'mail', 'smtp', 'ftp', 'ns1', 'ns2', 'ns3', 'ns4', 'pop', 'imap', 'mx',
+	'cdn', 'assets', 'static', 'media',
+	// Site routes
+	'login', 'logout', 'auth', 'dashboard', 'og',
+	'pricing', 'terms', 'privacy', 'cookies', 'changelog', 'status', 'case-study', 'blog',
+	// Administrative
+	'admin', 'help', 'support', 'abuse', 'billing', 'settings', 'account', 'root', 'postmaster',
+	// Brand / meta
+	'atyourownrisk', 'disclaimer', 'warranty',
+	// Profanity / slurs
+	'ass', 'asshole', 'bastard', 'bitch', 'bollocks', 'cock', 'cunt', 'damn', 'dick', 'dildo',
+	'fuck', 'motherfucker', 'nigger', 'nigga', 'piss', 'prick', 'pussy', 'shit', 'slut', 'twat',
+	'wanker', 'whore', 'retard', 'fag', 'faggot', 'tranny', 'kike', 'spic', 'chink', 'gook',
+]);
 const ALLOWED_URL_SCHEMES = /^https?:\/\//i;
 
 export async function handleDashboard(request: Request, env: Env): Promise<Response> {
