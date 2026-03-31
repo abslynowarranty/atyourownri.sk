@@ -36,7 +36,7 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number): str
 	return layout('Dashboard', `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
-			<div class="mb-6" style="display: flex; justify-content: space-between; align-items: center;">
+			<div class="dashboard-header mb-6" style="display: flex; justify-content: space-between; align-items: center;">
 				<h1 style="font-size: 1.8rem;">Your Pages</h1>
 				<div style="display: flex; align-items: center; gap: 1rem;">
 					<span class="text-muted text-sm">${pageCount} / ${MAX_PAGES}</span>
@@ -196,7 +196,7 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 	return `
 	<form id="${formId}" method="POST" action="${action}" class="card">
 		${isNew ? `
-		<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+		<div class="mb-4 form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 			${slugField}
 			<div>
 				<label class="label">Name</label>
@@ -211,7 +211,7 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 				value="${escapeHtml(page.name ?? '')}" class="input">
 		</div>`}
 
-		<div class="mb-4" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+		<div class="mb-4 form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 			<div>
 				<label class="label">Tone</label>
 				<select name="tone" class="input">
