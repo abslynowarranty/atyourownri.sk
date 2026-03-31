@@ -149,7 +149,7 @@ export function privacyPage(): string {
 		<p>Your data is stored in a Cloudflare D1 database. It is encrypted in transit. We do not store passwords because we use GitHub OAuth. We have not conducted a formal security audit because we do not have the budget, the personnel, or the confidence that it would go well. We do, however, try our best, which is all anyone can really do.</p>
 
 		<h3>7. Data Retention</h3>
-		<p>We retain your data for as long as your account exists. If you delete your account, we delete your data. We do not keep shadow copies, backups of backups, or secret archives. When your data is gone, it is gone. This is either reassuring or terrifying, depending on your perspective.</p>
+		<p>We retain your data for as long as your account exists. If you delete your account, we delete your data. We do not maintain our own backups, shadow copies, or secret archives. Cloudflare, who hosts our database, may retain transient copies as part of their infrastructure — this is outside our control and, frankly, outside our understanding. On our end, when your data is gone, it is gone. This is either reassuring or terrifying, depending on your perspective.</p>
 
 		<h3>8. Your Rights</h3>
 		<p>Depending on where you live, you may have various rights regarding your personal data, including the right to access, correct, delete, or export it. You can do most of these yourself by logging in and clicking things. If you need help, contact us at <a href="${mailto('no@atyourownri.sk', pick(PRIVACY_RIGHTS_MAILTO))}">no@atyourownri.sk</a> and we will do our best, which — to reiterate — is all anyone can really do.</p>
