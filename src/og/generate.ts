@@ -33,8 +33,9 @@ function truncate(str: string, maxChars: number): string {
 function buildSvg(page: Page): string {
 	const name = escapeXml(truncate(page.name, 40));
 	const slug = escapeXml(page.slug);
-	const tone = page.tone === 'legalese' ? 'Legalese' : 'Deadpan';
-	const verb = escapeXml(truncate(page.verb, 30));
+	const subtitle = page.tagline
+		? escapeXml(truncate(page.tagline, 80))
+		: `${escapeXml(truncate(page.name, 30))} is provided at your own risk.`;
 
 	// 1200×630 OG image — dark background, minimal layout
 	return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
@@ -53,28 +54,22 @@ function buildSvg(page: Page): string {
 		fill="none" stroke="#2a2a3e" stroke-width="1"/>
 
 	<!-- Disclaimer name -->
-	<text x="80" y="200" font-family="Inter, sans-serif" font-size="56" font-weight="700"
+	<text x="80" y="220" font-family="Inter, sans-serif" font-size="56" font-weight="700"
 		fill="#f0f0f0">${name}</text>
 
-	<!-- Verb -->
-	<text x="80" y="260" font-family="Inter, sans-serif" font-size="28" font-weight="400"
-		fill="#888899">${verb}</text>
+	<!-- Tagline or fallback -->
+	<text x="80" y="280" font-family="Inter, sans-serif" font-size="26" font-weight="400"
+		fill="#888899">${subtitle}</text>
 
 	<!-- Slug as subdomain -->
-	<text x="80" y="340" font-family="Inter, sans-serif" font-size="30" font-weight="400"
+	<text x="80" y="360" font-family="Inter, sans-serif" font-size="28" font-weight="400"
 		fill="#5a5a7a">${slug}.atyourownri.sk</text>
-
-	<!-- Tone badge -->
-	<rect x="80" y="380" width="${tone.length * 14 + 32}" height="40" rx="6" ry="6"
-		fill="#1e1e32" stroke="#3a3a5e" stroke-width="1"/>
-	<text x="96" y="407" font-family="Inter, sans-serif" font-size="18" font-weight="500"
-		fill="#7a7a9e">${tone}</text>
 
 	<!-- Branding -->
 	<text x="80" y="540" font-family="Inter, sans-serif" font-size="22" font-weight="600"
 		fill="#4a4a6e">atyourownri.sk</text>
 	<text x="310" y="540" font-family="Inter, sans-serif" font-size="18" font-weight="400"
-		fill="#3a3a5e">Disclaimer Infrastructure for the Modern Web™</text>
+		fill="#3a3a5e">Disclaimer Infrastructure for the Modern Web\u2122</text>
 </svg>`;
 }
 
