@@ -39,7 +39,7 @@ function socialProofSection(): string {
 			</p>
 			<div class="flex-center font-bold" style="gap: 3rem; color: var(--muted); font-size: 1.1rem; letter-spacing: 0.05em;">
 				<span style="opacity: 0.7;" title="The blood tests needed a disclaimer.">Theranos</span>
-				<span style="opacity: 0.6;" title="The TPS reports needed a disclaimer.">Initech</span>
+				<span style="opacity: 0.6;" title="The festival needed a disclaimer.">Fyre Festival</span>
 				<span style="opacity: 0.7;" title="The business model needed a disclaimer.">Pets.com</span>
 				<span style="opacity: 0.6;" title="The Nucleus needed a disclaimer.">Hooli</span>
 				<span style="opacity: 0.7;" title="The juice needed a disclaimer.">Juicero</span>
@@ -215,6 +215,9 @@ function testimonialsSection(): string {
 			<div class="testimonial-grid" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; max-width: 900px; margin: 0 auto;">
 				${cards}
 			</div>
+			<p class="text-center text-sm" style="margin-top: 1.5rem;">
+				<a href="/case-study" style="color: var(--accent);">Read how Initech reduced liability anxiety by 340% &rarr;</a>
+			</p>
 		</div>
 	</section>`;
 }
@@ -257,7 +260,7 @@ function footnotesSection(): string {
 	const notes: [number, string][] = [
 		[1, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
 		[2, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
-		[3, 'None of the companies listed are real customers. Some of them are not real companies. The rest are real companies that no longer exist, which, if anything, strengthens the case for disclaimer infrastructure. We are not saying a disclaimer page would have saved them. We are saying it couldn\'t have hurt. Initech and Hooli are fictional, but the point stands.'],
+		[3, 'None of the companies listed are real customers. Some of them are not real companies. The rest are real companies that no longer exist, which, if anything, strengthens the case for disclaimer infrastructure. We are not saying a disclaimer page would have saved them. We are saying it couldn\'t have hurt. Hooli is fictional, but the point stands.'],
 		[4, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
 		[5, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
 		[6, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
