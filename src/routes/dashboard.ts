@@ -239,7 +239,7 @@ async function handlePreview(request: Request, host: string, username: string): 
 		updated_at: new Date().toISOString(),
 	};
 
-	const author = page.show_author ? `@${username}` : undefined;
+	const author = page.show_author ? username : undefined;
 	const rendered = page.tone === 'legalese'
 		? legaleseDisclaimer(page, host, author)
 		: deadpanDisclaimer(page, host, author);

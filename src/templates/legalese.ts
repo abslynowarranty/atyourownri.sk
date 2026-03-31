@@ -148,7 +148,7 @@ export function legaleseDisclaimer(page: Page, host: string, author?: string): s
 		</div>` : ''}
 
 		<div class="footer">
-			${author ? `<p style="margin-bottom: 0.75rem;">Prepared by ${escapeHtml(author)}, who accepts no responsibility for its contents, or for anything else.</p>` : ''}
+			${author ? `<p style="margin-bottom: 0.75rem;">Prepared by <a href="https://github.com/${escapeHtml(author)}">@${escapeHtml(author)}</a>, who accepts no responsibility for its contents, or for anything else.</p>` : ''}
 			<span style="font-style: italic;">Furnished</span>
 			<a href="https://${host}" style="color: #b91c1c; font-weight: 600;">${host}</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>

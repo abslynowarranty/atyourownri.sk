@@ -39,7 +39,7 @@ export function deadpanDisclaimer(page: Page, host: string, author?: string): st
 
 		${url ? `<p style="margin-bottom: 2rem;"><a href="${escapeHtml(url)}" style="color: var(--accent);">${Verb} ${name} anyway &rarr;</a></p>` : ''}
 
-		${author ? `<p style="font-size: 0.75rem; margin-bottom: 1rem; color: var(--muted);">Disclaimed by ${escapeHtml(author)}</p>` : ''}
+		${author ? `<p style="font-size: 0.75rem; margin-bottom: 1rem; color: var(--muted);">Disclaimed by <a href="https://github.com/${escapeHtml(author)}" style="color: var(--muted);">@${escapeHtml(author)}</a></p>` : ''}
 		<p style="font-size: 0.8rem;">
 			<span style="color: var(--muted); font-style: italic;">Provided</span>
 			<a href="https://${host}" style="color: #b91c1c; font-weight: 600; text-decoration: none;">${host}</a>

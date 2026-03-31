@@ -25,7 +25,7 @@ export async function handleDisclaimer(_request: Request, env: Env, slug: string
 		);
 	}
 
-	const author = page.show_author ? `@${page.github_username}` : undefined;
+	const author = page.show_author ? page.github_username : undefined;
 	const html = page.tone === 'legalese'
 		? legaleseDisclaimer(page, host, author)
 		: deadpanDisclaimer(page, host, author);
