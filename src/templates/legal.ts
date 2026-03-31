@@ -150,6 +150,7 @@ export function privacyPage(): string {
 
 		<h3>8. Your Rights</h3>
 		<p>Depending on where you live, you may have various rights regarding your personal data, including the right to access, correct, delete, or export it. You can do most of these yourself by logging in and clicking things. If you need help, contact us at <a href="${mailto('no@atyourownri.sk', pick(PRIVACY_RIGHTS_MAILTO))}">no@atyourownri.sk</a> and we will do our best, which — to reiterate — is all anyone can really do.</p>
+		<p>Under GDPR, you have the right to request a copy of all personal data we hold about you. We support this right enthusiastically. Here is your data: a GitHub user ID and a username. That's it. The request form you would need to fill out to make this request under most GDPR compliance platforms contains more personal data than we have on file. The processing time for your request will exceed the time it took us to compile it, because we compiled it in the time it took you to read this sentence, and processing takes 30 days because the law says it can.</p>
 
 		<h3>9. Children's Privacy</h3>
 		<p>This service is not directed at children under 13. If you are under 13 and are reading this privacy policy, you are significantly more diligent than most adults we know. Nonetheless, please ask a parent or guardian before creating an account. They will probably be confused about what this service is. That's normal.</p>
