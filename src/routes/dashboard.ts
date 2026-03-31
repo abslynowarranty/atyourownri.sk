@@ -261,11 +261,9 @@ function redirectDashboard(origin: string): Response {
 	return Response.redirect(`${origin}/dashboard`, 303);
 }
 
-// Merge preset clause checkboxes + custom clause inputs into a single list
+// Collect clause inputs, filtering empty slots
 function collectClauses(form: FormData): string[] {
-	const presets = form.getAll('clauses').map(c => String(c));
-	const custom = form.getAll('custom_clauses').map(c => String(c).trim()).filter(Boolean);
-	return [...presets, ...custom];
+	return form.getAll('clauses').map(c => String(c).trim()).filter(Boolean);
 }
 
 function errorJson(errors: Record<string, string>): Response {

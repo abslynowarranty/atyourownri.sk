@@ -1,7 +1,7 @@
 import { layout, escapeHtml } from './layout';
 import type { Page, User } from '../db/queries';
 import { parseClauses } from '../db/queries';
-import { MAX_PAGES, MAX_CUSTOM_CLAUSES } from '../env';
+import { MAX_PAGES, MAX_CLAUSES } from '../env';
 
 const SUGGESTED_CLAUSES = [
 	'You may experience emotional damage.',
@@ -132,7 +132,7 @@ export function createPage(user: User): string {
 		</div>
 	</section>
 	${formErrorScript('create-form')}
-	${customClauseScript('create-form')}
+	${clauseScript('create-form')}
 	${previewScript('create-form', 'preview')}
 	`, { navHtml: authedNav(user) });
 }
@@ -158,7 +158,7 @@ export function editPage(user: User, page: Page): string {
 		</div>
 	</section>
 	${formErrorScript('edit-form')}
-	${customClauseScript('edit-form')}
+	${clauseScript('edit-form')}
 	${previewScript('edit-form', 'preview')}
 	`, { navHtml: authedNav(user) });
 }
@@ -167,17 +167,6 @@ export function editPage(user: User, page: Page): string {
 function pageForm(formId: string, action: string, page: Partial<Page>): string {
 	const isNew = !page.id;
 	const clauses = page.clauses ? parseClauses(page.clauses) : [];
-	const customClauses = clauses.filter(c => !SUGGESTED_CLAUSES.includes(c));
-
-	const clauseCheckboxes = SUGGESTED_CLAUSES
-		.map(c => {
-			const checked = clauses.includes(c) ? 'checked' : '';
-			return `
-			<label class="clause-option">
-				<input type="checkbox" name="clauses" value="${escapeHtml(c)}" ${checked}> ${escapeHtml(c)}
-			</label>`;
-		})
-		.join('');
 
 	// Slug field only on create — can't change after creation
 	const slugField = isNew ? `
@@ -192,17 +181,26 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 			<span class="field-error" data-for="slug"></span>
 		</div>` : '';
 
-	const customClauseInputs = customClauses
-		.map(c => `
-			<div class="custom-clause-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-				<input name="custom_clauses" type="text" value="${escapeHtml(c)}"
-					placeholder="Type your own risk here." class="input" style="flex: 1;">
-				<button type="button" class="btn btn-ghost text-xxs text-accent">Remove</button>
-			</div>`)
+	// Render clause slots — one per existing clause, rest hidden
+	const datalistOptions = SUGGESTED_CLAUSES
+		.map(c => `<option value="${escapeHtml(c)}">`)
 		.join('');
+
+	const clauseSlots = Array.from({ length: MAX_CLAUSES }, (_, i) => {
+		const value = clauses[i] ?? '';
+		const hidden = !value && (isNew ? i > 0 : i >= clauses.length);
+		return `
+			<div class="clause-slot" style="display: ${hidden ? 'none' : 'flex'}; gap: 0.5rem; margin-bottom: 0.5rem;">
+				<input name="clauses" type="text" list="${formId}-suggestions" value="${escapeHtml(value)}"
+					class="input" style="flex: 1;">
+				<button type="button" class="btn btn-ghost text-xxs text-accent clause-remove">Clear</button>
+			</div>`;
+	}).join('');
 
 	return `
 	<form id="${formId}" method="POST" action="${action}" class="card">
+		<datalist id="${formId}-suggestions">${datalistOptions}</datalist>
+
 		${isNew ? `
 		<div class="mb-4 form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
 			${slugField}
@@ -251,18 +249,17 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 		</div>
 
 		<div class="mb-6">
-			<label class="label" style="margin-bottom: 0.5rem;">Risk clauses</label>
-			<div style="display: flex; flex-wrap: wrap;">
-				${clauseCheckboxes}
-			</div>
-			<div id="${formId}-custom-clauses" style="margin-top: 0.75rem;">
-				${customClauseInputs}
+			<label class="label" style="margin-bottom: 0.5rem;">
+				Risk clauses <span class="text-muted" style="font-weight: 400;">(up to ${MAX_CLAUSES})</span>
+			</label>
+			<div id="${formId}-clauses">
+				${clauseSlots}
 			</div>
 			<button type="button" id="${formId}-add-clause" class="btn btn-ghost text-xs" style="margin-top: 0.25rem;">
-				+ Add custom clause
+				+ Add clause
 			</button>
 			<p id="${formId}-clause-limit" class="text-muted text-xs" style="display: none; margin-top: 0.5rem; font-style: italic;">
-				${MAX_CUSTOM_CLAUSES} custom clauses. That is the maximum amount of risk we are willing to let you assume. Further grievances may be filed with no one.
+				${MAX_CLAUSES} clauses. That is the maximum amount of risk we are willing to let you assume. Further grievances may be filed with no one.
 			</p>
 		</div>
 
@@ -360,12 +357,12 @@ function previewScript(formId: string, iframeId: string): string {
 	</script>`;
 }
 
-function customClauseScript(formId: string): string {
+function clauseScript(formId: string): string {
 	return `
 	<script>
 	(function() {
-		var max = ${MAX_CUSTOM_CLAUSES};
-		var container = document.getElementById('${formId}-custom-clauses');
+		var max = ${MAX_CLAUSES};
+		var container = document.getElementById('${formId}-clauses');
 		var addBtn = document.getElementById('${formId}-add-clause');
 		var limitMsg = document.getElementById('${formId}-clause-limit');
 		if (!container || !addBtn) return;
@@ -387,41 +384,45 @@ function customClauseScript(formId: string): string {
 			return pick;
 		}
 
-		function updateButton() {
-			var count = container.querySelectorAll('.custom-clause-row').length;
-			var atMax = count >= max;
-			addBtn.style.display = atMax ? 'none' : '';
-			if (limitMsg) limitMsg.style.display = atMax ? '' : 'none';
+		var slots = container.querySelectorAll('.clause-slot');
+
+		function countVisible() {
+			var n = 0;
+			slots.forEach(function(s) { if (s.style.display !== 'none') n++; });
+			return n;
 		}
 
+		function update() {
+			var visible = countVisible();
+			var allShown = visible >= max;
+			addBtn.style.display = allShown ? 'none' : '';
+			if (limitMsg) limitMsg.style.display = allShown ? '' : 'none';
+		}
+
+		// Assign shuffled placeholders and wire up clear buttons
+		slots.forEach(function(slot) {
+			var input = slot.querySelector('input');
+			var btn = slot.querySelector('.clause-remove');
+			input.placeholder = pickPlaceholder();
+			btn.addEventListener('click', function() {
+				input.value = '';
+				slot.style.display = 'none';
+				update();
+			});
+		});
+
 		addBtn.addEventListener('click', function() {
-			var row = document.createElement('div');
-			row.className = 'custom-clause-row';
-			row.style.cssText = 'display: flex; gap: 0.5rem; margin-bottom: 0.5rem;';
-			row.innerHTML =
-				'<input name="custom_clauses" type="text"' +
-				' placeholder="' + pickPlaceholder() + '"' +
-				' class="input" style="flex: 1;">' +
-				'<button type="button" class="btn btn-ghost text-xxs text-accent">Remove</button>';
-			row.querySelector('button').addEventListener('click', function() {
-				row.remove();
-				updateButton();
-			});
-			container.appendChild(row);
-			row.querySelector('input').focus();
-			updateButton();
+			for (var i = 0; i < slots.length; i++) {
+				if (slots[i].style.display === 'none') {
+					slots[i].style.display = 'flex';
+					slots[i].querySelector('input').focus();
+					break;
+				}
+			}
+			update();
 		});
 
-		// Wire up existing rows: shuffle placeholders, bind remove buttons
-		container.querySelectorAll('.custom-clause-row').forEach(function(row) {
-			row.querySelector('input').placeholder = pickPlaceholder();
-			row.querySelector('button').addEventListener('click', function() {
-				row.remove();
-				updateButton();
-			});
-		});
-
-		updateButton();
+		update();
 	})();
 	</script>`;
 }
