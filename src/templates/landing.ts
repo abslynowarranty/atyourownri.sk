@@ -35,14 +35,14 @@ function socialProofSection(): string {
 	<section class="text-center" style="padding: 2rem 2rem 3rem; border-top: 1px solid var(--border);">
 		<div class="container">
 			<p class="text-muted text-xxs" style="text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.5rem;">
-				Trusted by literally dozens${fn(3)} of people
+				Companies that could have used us${fn(3)}
 			</p>
-			<div class="flex-center font-bold" style="gap: 3rem; color: var(--border); font-size: 1.1rem; letter-spacing: 0.05em;">
-				<span style="opacity: 0.5;">ACME Corp</span>
-				<span style="opacity: 0.4;">Initech</span>
-				<span style="opacity: 0.5;">Hooli</span>
-				<span style="opacity: 0.4;">Pied Piper</span>
-				<span style="opacity: 0.5;">Umbrella Corp</span>
+			<div class="flex-center font-bold" style="gap: 3rem; color: var(--muted); font-size: 1.1rem; letter-spacing: 0.05em;">
+				<span style="opacity: 0.7;" title="The blood tests needed a disclaimer.">Theranos</span>
+				<span style="opacity: 0.6;" title="The TPS reports needed a disclaimer.">Initech</span>
+				<span style="opacity: 0.7;" title="The business model needed a disclaimer.">Pets.com</span>
+				<span style="opacity: 0.6;" title="The Nucleus needed a disclaimer.">Hooli</span>
+				<span style="opacity: 0.7;" title="The juice needed a disclaimer.">Juicero</span>
 			</div>
 		</div>
 	</section>`;
@@ -257,7 +257,7 @@ function footnotesSection(): string {
 	const notes: [number, string][] = [
 		[1, '"Industry-leading" is a claim we are making based on the fact that we are the only company in this industry. The industry is "disclaimer page generation as a service." We created the industry. We lead it by default. If a competitor emerges, we will update this footnote. We will not update our product.'],
 		[2, '"Free" as in both "free beer" and "free as in we literally cannot charge you." We have no payment infrastructure. We looked into it. It seemed hard. If you would like to pay us, you may Venmo a stranger and pretend it was us.'],
-		[3, '"Dozens" is an approximation. Actual user count may be lower. Actual user count may be zero. None of the companies listed in the trust bar are real customers. Most of them are not real companies. Umbrella Corp is fictional and also evil. We do not endorse fictional evil.'],
+		[3, 'None of the companies listed are real customers. Some of them are not real companies. The rest are real companies that no longer exist, which, if anything, strengthens the case for disclaimer infrastructure. We are not saying a disclaimer page would have saved them. We are saying it couldn\'t have hurt. Initech and Hooli are fictional, but the point stands.'],
 		[4, 'Satire uptime is measured as the percentage of time our content remains satirical. Downtime is defined as any period in which our output is accidentally useful, earnest, or legally sound. We have experienced zero downtime incidents, primarily because our content has never been useful.'],
 		[5, 'Disclaimer delivery time is measured edge-to-edge using Cloudflare Workers. Actual time-to-read is significantly longer because the user has to process what they are looking at. Emotional processing time is not included in this metric.'],
 		[6, 'The number of lawsuits prevented by atyourownri.sk is exactly zero (0). This is because our disclaimers are not legal documents. If you are being sued, please contact an actual lawyer. If you are thinking about suing us, please consult our pricing page for our SLA terms.'],
