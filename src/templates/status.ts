@@ -26,6 +26,13 @@ const systems: SystemStatus[] = [
 
 const incidents: Incident[] = [
 	{
+		date: 'March 22, 2026',
+		title: 'Brief outage caused by a meeting that could have been an email',
+		status: 'resolved',
+		duration: '23 minutes',
+		body: 'The sole engineer scheduled a meeting with themselves to discuss Q1 priorities. The meeting ran 23 minutes over because there was no one to stop it. During this time, a deployment was blocked because the engineer was "in a meeting" according to their own calendar. All meetings at Absolutely No Warranty Ltd. could have been emails. All emails could have been Slack messages. All Slack messages could have been thoughts. The thought has been had. The deployment has been unblocked.',
+	},
+	{
 		date: 'March 15, 2026',
 		title: 'Brief period of accidental sincerity detected in disclaimers',
 		status: 'resolved',
