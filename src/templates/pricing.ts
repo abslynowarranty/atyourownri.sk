@@ -213,6 +213,7 @@ function pricingFaqSection(): string {
 		['Do you offer refunds?', 'We will happily refund 100% of the $0.00 you paid us. Please allow 6-8 weeks for processing.'],
 		['Will prices ever increase?', 'The price of the Free tier will remain $0 for the foreseeable future. The prices of the other tiers will also remain unchanged, because changing the price of a product that cannot be purchased would be an unusual business decision, even for us.'],
 		['Do you offer discounts for nonprofits?', 'All of our tiers are already priced at or below the nonprofit threshold. Our Free tier is particularly well-suited to organizations with no budget, which, based on our pricing, includes us.'],
+		['Our procurement team needs you to complete a security questionnaire.', 'We understand. We have pre-filled it. Every answer is "N/A." The PDF is 47 pages, 46 of which are blank. The remaining page says "We use one cookie and a Cloudflare Worker. The cookie is for login. The Worker is the product. There is nothing else to assess." Your procurement team will not accept this. We wish them well.'],
 	];
 
 	const items = faqs
