@@ -67,6 +67,20 @@ const incidents: Incident[] = [
 		duration: '2 minutes',
 		body: 'A deployment error caused every disclaimer page to render only the text "lol." While some users reported this was the most accurate disclaimer they had ever read, it did not meet the quality standards of Absolutely No Warranty Ltd. — standards which, admittedly, we are defining in real time. Service was restored to full inaccuracy within 2 minutes.',
 	},
+	{
+		date: 'October 28, 2025',
+		title: 'Disclaimer rendering failed on one (1) machine',
+		status: 'resolved',
+		duration: '0 minutes',
+		body: 'A user reported that disclaimers were not rendering. Investigation revealed the user was running Internet Explorer 11 on a Windows XP virtual machine inside a Docker container. We have classified this as a cry for help rather than a bug report. The disclaimers work on our machine. The disclaimers have always worked on our machine. We are choosing not to investigate further.',
+	},
+	{
+		date: 'October 9, 2025',
+		title: 'It was DNS. It is always DNS.',
+		status: 'resolved',
+		duration: '47 minutes',
+		body: 'Subdomain resolution failed for all disclaimer pages. Root cause: DNS. We would like to tell you more, but there is nothing more to tell. It was DNS. The fix was also DNS. The monitoring that detected the issue did not detect the issue, because the monitoring depends on DNS. We found out because we tried to visit our own website and it didn\'t work. DNS is the leading cause of engineers saying "it works on my machine" while staring into the void. We stared into the void. The void had a stale CNAME record.',
+	},
 ];
 
 function statusIndicator(status: SystemStatus['status']): string {

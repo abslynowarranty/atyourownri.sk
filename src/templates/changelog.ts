@@ -62,7 +62,7 @@ function changelogEntries(): string {
 			version: 'v1.1.0',
 			date: 'November 10, 2025',
 			title: 'Subdomain support',
-			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.atyourownri.sk</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony.`,
+			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.atyourownri.sk</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony. Zero external dependencies were added.${fn(7)}`,
 		},
 		{
 			version: 'v1.0.0',
@@ -92,6 +92,7 @@ function changelogFootnotes(): string {
 		[4, 'Clauses are shuffled using Math.random(), which is not cryptographically secure. If your threat model includes adversaries who can predict the order of your disclaimer clauses, you have larger problems than we can solve.'],
 		[5, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
 		[6, 'The initial commit message was "init." The second commit message was "actually make it work." The third was "oh no." We have since adopted conventional commits. This has not improved the product.'],
+		[7, 'Zero. None. We wrote our own string padding. We are aware that a package exists for this. We are aware of what happened when that package was removed from npm in 2016 and half the internet broke because thousands of projects depended on 11 lines of JavaScript they could have written themselves. We wrote it ourselves. It is 4 lines. We are unreasonably proud of this.'],
 	];
 
 	const items = notes
