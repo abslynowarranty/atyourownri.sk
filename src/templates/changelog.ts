@@ -97,7 +97,7 @@ function changelogFootnotes(): string {
 		[2, 'Zero. None. We wrote our own string padding. We are aware that a package exists for this. We are aware of what happened when that package was removed from npm in 2016 and half the internet broke because thousands of projects depended on 11 lines of JavaScript they could have written themselves. We wrote it ourselves. It is 4 lines. We are unreasonably proud of this.'],
 		[3, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
 		[4, 'Clauses are shuffled using Math.random(), which is not cryptographically secure. If your threat model includes adversaries who can predict the order of your disclaimer clauses, you have larger problems than we can solve.'],
-		[5, 'We read about SOC 2 on Wikipedia. We then did not undergo a Satire of Compliance audit. The auditor was a rubber duck. The rubber duck found no issues.'],
+		[5, 'We read about SOC 2 on Wikipedia. We then did not undergo a Satire of Compliance, Second Edition audit. The auditor was a rubber duck. The rubber duck found no issues.'],
 		[6, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
 		[7, 'We ran the numbers. The previous system allowed up to 8 rendered clause items per page in deadpan tone: 3 built-in + 5 custom. Eight is too many. Five is the correct number. We cannot explain why. It simply is.'],
 		[8, 'Yes, this is a disclaimer generator that now has a disclaimer. A cobbler whose children have shoes. A barber who has had a haircut. We are aware of the irony. The irony is the product.'],
