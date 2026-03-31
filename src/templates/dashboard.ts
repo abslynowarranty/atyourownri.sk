@@ -446,9 +446,28 @@ function clauseScript(formId: string): string {
 		function updateUI() {
 			var visible = countVisible();
 			var allShown = visible >= max;
-			addBtn.style.display = allShown ? 'none' : '';
 			if (limitMsg) limitMsg.style.display = allShown ? '' : 'none';
+			// Button stays visible — but changes behavior at max
+			if (!allShown) {
+				addBtn.textContent = '+ Add clause';
+				addBtn.className = 'btn btn-ghost text-xs';
+			}
 		}
+
+		var overclicks = 0;
+		var escalation = [
+			'We said ' + max + '.',
+			'Still ' + max + '.',
+			'Clicking won\\u2019t help.',
+			'We admire the persistence.',
+			'The button does nothing now.',
+			'It never did, really.',
+			'You\\u2019re still here?',
+			'Fine. Click all you want.',
+			'We\\u2019re not judging.',
+			'We\\u2019re judging a little.',
+			'Ok we\\u2019re done.',
+		];
 
 		// Build dropdown items, filtering by query and excluding already-used values
 		function renderDropdown(dropdown, query) {
@@ -558,18 +577,60 @@ function clauseScript(formId: string): string {
 				input.value = '';
 				input.dispatchEvent(new Event('input', { bubbles: true }));
 				slot.style.display = 'none';
+				overclicks = 0;
 				updateUI();
 			});
 		});
 
+		var roasts = [
+			'This clause exists purely to spite you.',
+			'You could have stopped. You didn\\u2019t.',
+			'Congratulations. You unlocked nothing.',
+			'This input is decorative, like you.',
+			'We ran out of clauses. This is filler.',
+			'Your persistence has been noted and ignored.',
+			'This is the void. It does not clause back.',
+			'You won. The prize is this disabled input.',
+		];
+		var roastIndex = 0;
+
 		addBtn.addEventListener('click', function() {
+			// Still have hidden slots — show the next one
 			for (var i = 0; i < slots.length; i++) {
 				if (slots[i].style.display === 'none') {
 					slots[i].style.display = 'flex';
-					break;
+					updateUI();
+					return;
 				}
 			}
-			updateUI();
+
+			// Escalation phase — button text changes
+			if (overclicks < escalation.length) {
+				var msg = escalation[overclicks];
+				addBtn.textContent = msg;
+				addBtn.className = 'btn btn-disabled text-xs';
+				overclicks++;
+				return;
+			}
+
+			// Surrender phase — add disabled roast inputs
+			var roast = roastIndex < roasts.length
+				? roasts[roastIndex]
+				: roasts[roasts.length - 1];
+			roastIndex++;
+
+			var row = document.createElement('div');
+			row.className = 'clause-slot';
+			row.style.cssText = 'display: flex; gap: 0.5rem; margin-bottom: 0.5rem; opacity: 0.5;';
+			row.innerHTML =
+				'<div class="clause-combo">' +
+				'<input type="text" disabled class="input" placeholder="' + roast + '">' +
+				'</div>' +
+				'<button type="button" class="btn btn-ghost text-xxs text-accent clause-remove">Clear</button>';
+			row.querySelector('.clause-remove').addEventListener('click', function() {
+				row.remove();
+			});
+			container.appendChild(row);
 		});
 
 		updateUI();
