@@ -81,6 +81,7 @@ export function termsPage(): string {
 		<h3>6. User-Generated Content &amp; Subdomains</h3>
 		<p>Disclaimer pages are created by you, hosted by us, and read by no one. Each page lives on a subdomain you chose, contains text you wrote, and expresses sentiments that are entirely yours. We are the infrastructure. You are the author. The distinction matters.</p>
 		<p>We do not pre-screen, monitor, edit, or endorse user content. We do not exercise editorial control over your disclaimers, and we do not review them before they go live. We have neither the staff nor the inclination. This is by design, not by oversight.</p>
+		<p>This means that if you write something brilliant, we will not notice. If you write something terrible, we will also not notice. If you write something that is somehow both, we will especially not notice, because we are not looking. We are running a Cloudflare Worker, not a literary magazine.</p>
 		<p>If you believe a disclaimer page hosted on our platform contains content that is unlawful or infringes your rights, contact <a href="mailto:no@atyourownri.sk">no@atyourownri.sk</a> with the subdomain in question and the nature of your concern. We will review it promptly. We may remove it. We reserve the right to also remove content that violates these Terms, though we will not go looking for it. We built a tool. What you do with it is between you and your conscience.</p>
 
 		<h3>7. Prohibited Uses</h3>
