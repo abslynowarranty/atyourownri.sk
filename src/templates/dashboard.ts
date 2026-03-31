@@ -253,6 +253,9 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 			<button type="button" id="${formId}-add-clause" class="btn btn-ghost text-xs" style="margin-top: 0.25rem;">
 				+ Add custom clause
 			</button>
+			<p id="${formId}-clause-limit" class="text-muted text-xs" style="display: none; margin-top: 0.5rem; font-style: italic;">
+				${MAX_CUSTOM_CLAUSES} custom clauses. That is the maximum amount of risk we are willing to let you assume. Further grievances may be filed with no one.
+			</p>
 		</div>
 
 		<div style="display: flex; gap: 0.5rem; align-items: center;">
@@ -356,11 +359,14 @@ function customClauseScript(formId: string): string {
 		var max = ${MAX_CUSTOM_CLAUSES};
 		var container = document.getElementById('${formId}-custom-clauses');
 		var addBtn = document.getElementById('${formId}-add-clause');
+		var limitMsg = document.getElementById('${formId}-clause-limit');
 		if (!container || !addBtn) return;
 
 		function updateButton() {
 			var count = container.querySelectorAll('.custom-clause-row').length;
-			addBtn.style.display = count >= max ? 'none' : '';
+			var atMax = count >= max;
+			addBtn.style.display = atMax ? 'none' : '';
+			if (limitMsg) limitMsg.style.display = atMax ? '' : 'none';
 		}
 
 		addBtn.addEventListener('click', function() {
