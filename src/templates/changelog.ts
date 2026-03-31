@@ -25,7 +25,7 @@ function changelogEntries(): string {
 		{
 			version: 'v2.2.0',
 			date: 'March 14, 2026',
-			title: 'SOC 2 Type II compliance for Disclaimer Infrastructure',
+			title: 'Satire of Compliance, Second Edition (SOC 2) Type II certification',
 			body: `We are pleased to announce that our disclaimer delivery pipeline now meets SOC 2 Type II standards.${fn(3)} This means your disclaimers are generated, transmitted, and ignored with the same rigor as enterprise-grade financial data.`,
 		},
 		{
@@ -88,7 +88,7 @@ function changelogFootnotes(): string {
 	const notes: [number, string][] = [
 		[1, 'We ran the numbers. The previous system allowed up to 8 rendered clause items per page in deadpan tone: 3 built-in + 5 custom. Eight is too many. Five is the correct number. We cannot explain why. It simply is.'],
 		[2, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
-		[3, 'We have not actually undergone a SOC 2 audit. We have read about SOC 2 audits on Wikipedia. We believe this qualifies us to reference them in a changelog.'],
+		[3, 'We have not actually undergone a Satire of Compliance audit. We have read about SOC 2 audits on Wikipedia. We believe this qualifies us to reference them in a changelog. The auditor was a rubber duck. The rubber duck found no issues.'],
 		[4, 'Clauses are shuffled using Math.random(), which is not cryptographically secure. If your threat model includes adversaries who can predict the order of your disclaimer clauses, you have larger problems than we can solve.'],
 		[5, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
 		[6, 'The initial commit message was "init." The second commit message was "actually make it work." The third was "oh no." We have since adopted conventional commits. This has not improved the product.'],
