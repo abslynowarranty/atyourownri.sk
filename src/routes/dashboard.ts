@@ -73,7 +73,7 @@ const RESERVED_SLUGS: Record<string, SlugCategory> = {
 	'static': 'infra', 'media': 'infra',
 	// Site routes
 	'login': 'route', 'logout': 'route', 'auth': 'route', 'dashboard': 'route', 'og': 'route',
-	'pricing': 'route', 'terms': 'route', 'privacy': 'route', 'cookies': 'route',
+	'pricing': 'route', 'terms': 'route', 'privacy': 'route', 'cookies': 'route', 'demo': 'route',
 	'changelog': 'route', 'status': 'route', 'case-study': 'route', 'blog': 'route',
 	// Administrative
 	'admin': 'admin', 'help': 'admin', 'support': 'admin', 'abuse': 'admin', 'billing': 'admin',

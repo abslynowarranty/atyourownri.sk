@@ -1,6 +1,6 @@
 import { Env } from '../env';
 import { landingPage } from '../templates/landing';
-import { pricingPage } from '../templates/pricing';
+import { pricingPage, demoPage } from '../templates/pricing';
 import { termsPage, privacyPage, cookiePage } from '../templates/legal';
 import { changelogPage } from '../templates/changelog';
 import { statusPage } from '../templates/status';
@@ -14,6 +14,8 @@ export async function handleRootDomain(_request: Request, _env: Env, path: strin
 			return html(landingPage());
 		case '/pricing':
 			return html(pricingPage());
+		case '/demo':
+			return html(demoPage());
 		case '/terms':
 			return html(termsPage());
 		case '/privacy':

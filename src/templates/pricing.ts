@@ -247,6 +247,9 @@ function ctaSection(): string {
 			<p class="text-muted" style="font-size: 0.75rem; margin-top: 0.5rem;">
 				No credit card required. No credit card accepted. No credit card.
 			</p>
+			<p class="text-muted" style="font-size: 0.75rem; margin-top: 0.25rem;">
+				Prefer a guided experience? <a href="/demo" style="color: var(--accent);">Book a demo</a>.
+			</p>
 		</div>
 	</section>`;
 }
@@ -412,6 +415,87 @@ export function pricingPage(): string {
 			description: 'Free forever. No credit card, no catch, no revenue model. All tiers are identical.',
 			ogTitle: 'Pricing — atyourownri.sk',
 			ogDescription: 'Three pricing tiers, all free, all identical. Enterprise inquiries welcome.',
+		},
+	});
+}
+
+export function demoPage(): string {
+	return layout('Book a Demo', `
+		<section class="section">
+			<div class="container" style="max-width: 640px;">
+				<p class="kicker mb-4">Enterprise</p>
+				<h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem;">
+					Book a Demo
+				</h1>
+				<p class="text-muted mb-10" style="max-width: 560px;">
+					The demo is the product. You are already using it.
+				</p>
+
+				<div class="card mb-6">
+					<h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">What happens on a demo call</h3>
+					<p class="text-muted text-sm" style="line-height: 1.8; margin-bottom: 1rem;">
+						A Solutions Engineer joins a 30-minute Zoom call, shares their screen, navigates
+						to the landing page you just came from, reads it to you, and then asks if you
+						have any questions. You do not. The call could have been a link. The link is
+						<a href="/" style="color: var(--accent);">atyourownri.sk</a>. You are already here.
+					</p>
+					<p class="text-muted text-sm" style="line-height: 1.8;">
+						The Solutions Engineer does not exist. We do not have Solutions Engineers. We do
+						not have solutions. We have a website that makes disclaimer pages. You have seen it.
+						The demo is over. It lasted the time it took you to read this paragraph.
+					</p>
+				</div>
+
+				<div class="card mb-6">
+					<h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Typical demo agenda</h3>
+					<ol style="margin: 0 0 0 1.5rem; list-style: decimal; color: var(--muted); font-size: 0.9rem; line-height: 2;">
+						<li>Introductions and small talk about the weather (3 min)</li>
+						<li>Ask what brings you here today &mdash; you will say "disclaimers" (2 min)</li>
+						<li>Share screen and show you the landing page you already saw (5 min)</li>
+						<li>Click "Get Started" in slow motion (1 min)</li>
+						<li>Create a disclaimer page while narrating each field (8 min)</li>
+						<li>Show you the generated disclaimer and pause for effect (2 min)</li>
+						<li>"Any questions?" &mdash; there are never questions (3 min)</li>
+						<li>Mention pricing is free; watch you process this information (2 min)</li>
+						<li>Awkward silence where the upsell would go if we had one (2 min)</li>
+						<li>Promise to "send over some resources" (a link to this website) (2 min)</li>
+					</ol>
+					<p class="text-muted text-xs" style="margin-top: 0.75rem;">
+						Total: 30 minutes. Net information transferred: 0. Carbon footprint: nonzero.
+					</p>
+				</div>
+
+				<div class="card mb-6">
+					<h3 style="font-size: 1.1rem; margin-bottom: 0.75rem;">Select a time</h3>
+					<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 0.75rem;">
+						<span class="btn btn-disabled text-xs" style="cursor: not-allowed;">Mon 9:00 AM</span>
+						<span class="btn btn-disabled text-xs" style="cursor: not-allowed;">Mon 2:00 PM</span>
+						<span class="btn btn-disabled text-xs" style="cursor: not-allowed;">Tue 10:00 AM</span>
+						<span class="btn btn-disabled text-xs" style="cursor: not-allowed;">Wed 11:00 AM</span>
+						<span class="btn btn-disabled text-xs" style="cursor: not-allowed;">Thu 3:00 PM</span>
+						<span class="btn btn-disabled text-xs" style="cursor: not-allowed;">Fri 1:00 PM</span>
+					</div>
+					<p class="text-muted text-xs">
+						All slots are permanently unavailable. Derek is in a meeting. Derek is always in a meeting.
+					</p>
+				</div>
+
+				<div class="text-center mb-6">
+					<p class="text-muted mb-4">
+						Or skip the demo entirely, which is what we recommend:
+					</p>
+					<a href="/dashboard" class="btn btn-primary btn-lg">Just Use the Product</a>
+					<p class="text-muted" style="font-size: 0.75rem; margin-top: 0.5rem;">
+						No call required. No call available. No call.
+					</p>
+				</div>
+			</div>
+		</section>
+	`, {
+		meta: {
+			description: 'Book a 30-minute call where we show you the website you are already on.',
+			ogTitle: 'Book a Demo — atyourownri.sk',
+			ogDescription: 'The demo is the product. You are already using it.',
 		},
 	});
 }
