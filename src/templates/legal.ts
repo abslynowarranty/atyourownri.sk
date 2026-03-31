@@ -198,7 +198,54 @@ export function cookiePage(): string {
 		<p>For completeness, here is a non-exhaustive list of cookies we do not use:</p>
 		<ul style="margin: 0.5rem 0 1rem 1.5rem; list-style: disc;">
 			<li><strong>Analytics cookies</strong> — We have no analytics. We do not know how many people visit this site. We do not know where they come from. We do not know where they go. We are Cotton-Eyed Joe in this regard.</li>
-			<li><strong>Advertising cookies</strong> — We have nothing to advertise, and no one has offered to advertise on us. If a brand would like to advertise on a satirical disclaimer generator with modest traffic and no metrics, they are welcome to contact us, but we would have questions about their marketing strategy.</li>
+			<li><strong>Advertising cookies</strong> — We have nothing to advertise, and no one has offered to advertise on us. If a brand would like to advertise on a satirical disclaimer generator with modest traffic and no metrics, they are welcome to contact us, but we would have questions about their marketing strategy. For the avoidance of doubt:</li>
+		</ul>
+
+		<h3>Not Our Advertising Partners</h3>
+		<p>The following companies do not set cookies on this website, do not track you here, have no business relationship with us, and in most cases do not know we exist. We are listing them because other websites' cookie consent banners require you to individually opt out of each one, and we wanted you to see what you're missing.</p>
+		<table style="width: 100%; border-collapse: collapse; margin: 1rem 0;" class="cmp-table">
+			<thead>
+				<tr>
+					<th class="text-left">Company</th>
+					<th class="text-left">What they do elsewhere</th>
+					<th class="text-left">Est. cookies elsewhere*</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr><td>Google Ads</td><td>Follow you across the internet like a lost puppy with a clipboard</td><td>4,200,000,000,000</td></tr>
+				<tr><td>Meta / Facebook</td><td>Know you're pregnant before you do</td><td>3,800,000,000,000</td></tr>
+				<tr><td>Amazon Advertising</td><td>Show you ads for the thing you already bought</td><td>1,700,000,000,000</td></tr>
+				<tr><td>DoubleClick</td><td>Google again, in a trench coat</td><td>2,100,000,000,000</td></tr>
+				<tr><td>Adobe Audience Manager</td><td>Sort you into a demographic you'd rather not know about</td><td>890,000,000,000</td></tr>
+				<tr><td>The Trade Desk</td><td>Auction off your attention in milliseconds</td><td>640,000,000,000</td></tr>
+				<tr><td>Criteo</td><td>Remind you of that tent you looked at once in 2019</td><td>520,000,000,000</td></tr>
+				<tr><td>AppNexus / Xandr</td><td>Middleware for the surveillance economy</td><td>410,000,000,000</td></tr>
+				<tr><td>Taboola</td><td>"You won't believe what happens next"</td><td>380,000,000,000</td></tr>
+				<tr><td>Outbrain</td><td>Taboola's roommate</td><td>350,000,000,000</td></tr>
+				<tr><td>LinkedIn Marketing</td><td>Suggest you congratulate someone on a work anniversary</td><td>290,000,000,000</td></tr>
+				<tr><td>Twitter / X Ads</td><td>Promote tweets into timelines that didn't ask</td><td>270,000,000,000</td></tr>
+				<tr><td>TikTok Pixel</td><td>Watch you watch other people watch things</td><td>440,000,000,000</td></tr>
+				<tr><td>Snapchat Pixel</td><td>Track ephemeral content, permanently</td><td>180,000,000,000</td></tr>
+				<tr><td>Pinterest Tag</td><td>Know about your kitchen renovation before your contractor does</td><td>95,000,000,000</td></tr>
+				<tr><td>Oracle Data Cloud</td><td>Enterprise-grade surveillance, sold by the hour</td><td>310,000,000,000</td></tr>
+				<tr><td>Lotame</td><td>Collect data about people who've never heard of Lotame</td><td>72,000,000,000</td></tr>
+				<tr><td>MediaMath</td><td>Math, but make it invasive</td><td>58,000,000,000</td></tr>
+				<tr><td>HubSpot</td><td>Email you about the email you didn't open</td><td>160,000,000,000</td></tr>
+				<tr><td>Marketo</td><td>Score your "lead quality" based on how many PDFs you downloaded</td><td>130,000,000,000</td></tr>
+				<tr><td>Salesforce DMP</td><td>Turn your browsing history into a PowerPoint slide</td><td>220,000,000,000</td></tr>
+				<tr><td>Segment</td><td>Pipe your data to all of the above, efficiently</td><td>85,000,000,000</td></tr>
+				<tr><td>Hotjar</td><td>Record your mouse movements like a nature documentary</td><td>110,000,000,000</td></tr>
+				<tr><td>Mixpanel</td><td>Graph how many times you almost clicked "Buy"</td><td>67,000,000,000</td></tr>
+				<tr><td>Heap Analytics</td><td>Capture every click, just in case someone asks later</td><td>41,000,000,000</td></tr>
+				<tr><td>Amplitude</td><td>A/B test whether you prefer blue or slightly different blue</td><td>38,000,000,000</td></tr>
+				<tr><td>OneTrust</td><td>Manage cookie consent (sets 4 cookies to do so)</td><td>190,000,000,000</td></tr>
+				<tr><td>Cookiebot</td><td>Also manage cookie consent (sets 3 cookies to do so)</td><td>140,000,000,000</td></tr>
+			</tbody>
+		</table>
+		<p style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">*Estimates are made up. Real numbers are probably worse. We cannot tell you how much worse because we do not track that. Nobody tracks that. The trackers do not track the tracking. It is cookies all the way down.</p>
+		<p>That's 28 companies doing nothing on this website. On most websites, each one would require its own toggle in a consent banner. You would need to click "Reject" 28 times, or find the "Reject All" button, which is typically located behind a false wall in a room you have not been shown.</p>
+
+		<ul style="margin: 0.5rem 0 1rem 1.5rem; list-style: disc;">
 			<li><strong>Functional cookies</strong> — These are cookies that remember your preferences, like language or theme. We offer one language (English) and one theme (whatever this is). There is nothing to remember.</li>
 			<li><strong>Performance cookies</strong> — These measure site performance. We do not measure site performance. The site either works or it doesn't. So far it mostly works. We accept this.</li>
 			<li><strong>Third-party cookies</strong> — We do not embed third-party content that would set its own cookies. No social media widgets, no embedded videos, no live chat, no nothing. It's just us and the one cookie.</li>
@@ -209,7 +256,7 @@ export function cookiePage(): string {
 		<p>Most browsers allow you to delete cookies. If you delete our cookie, the same thing happens: you get logged out. Nothing else changes. No data is lost. Your disclaimer pages remain intact. The cookie was only keeping the door open; the room is still there.</p>
 
 		<h3>Cookie Consent</h3>
-		<p>Many websites display a cookie consent banner that obscures half the screen and requires you to navigate a maze of toggles and dark patterns before you can read the actual content. We do not display such a banner. Our cookie is classified as "strictly necessary" under most cookie consent frameworks, which means we are not required to ask your permission. We are telling you about it here, in this document, which you are reading voluntarily. Thank you for that.</p>
+		<p>Many websites display a cookie consent banner that obscures 73% of your viewport, requires 14 clicks to dismiss, pre-checks "Legitimate Interest" for all 28 of the partners listed above, offers a "Reject All" button in 6pt font colored to match the background, and then sets the cookies anyway while you're still reading the first paragraph. We do not display such a banner. Our cookie is classified as "strictly necessary" under most cookie consent frameworks, which means we are not required to ask your permission. We are telling you about it here, in this document, which you are reading voluntarily. Thank you for that.</p>
 
 		<h3>Changes to This Policy</h3>
 		<p>If we ever add a second cookie, we will update this policy. We do not anticipate adding a second cookie. One cookie is enough. One cookie is, frankly, more than we wanted. But authentication requires it, and we have accepted this with the quiet resignation of people who just wanted to build a simple website.</p>
