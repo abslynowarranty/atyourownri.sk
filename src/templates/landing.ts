@@ -157,7 +157,7 @@ function valuePropSection(): string {
 				<div class="card">
 					<h3 class="mb-2">Open source</h3>
 					<p class="text-muted text-sm">
-						The entire codebase is on GitHub. You can read it, fork it, or deploy your own.
+						The entire codebase is <a href="https://github.com/abslynowarranty/atyourownri.sk" style="color: var(--accent);">on GitHub</a>. You can read it, fork it, or deploy your own.
 						You probably shouldn't, but you can. At your own risk.
 					</p>
 				</div>
