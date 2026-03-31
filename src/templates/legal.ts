@@ -1,6 +1,55 @@
 import { layout } from './layout';
 import { MAX_PAGES } from '../env';
 
+interface MailtoTemplate {
+	subject: string;
+	body: string;
+}
+
+/** Build a mailto link with pre-filled subject and body. */
+function mailto(email: string, t: MailtoTemplate): string {
+	return `mailto:${email}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(t.body)}`;
+}
+
+/** Pick a random item from an array. */
+function pick<T>(arr: T[]): T {
+	return arr[Math.floor(Math.random() * arr.length)];
+}
+
+// --- Mailto pools per contact point ---
+
+const TERMS_MAILTO: MailtoTemplate[] = [
+	{ subject: 'Regarding your Terms of Service', body: 'To whom it may concern (it does not),\n\n' },
+	{ subject: 'I read your Terms of Service', body: 'I may be the first person to do so. I would like recognition.\n\n' },
+	{ subject: 'Terms question', body: 'I have a question about your Terms. The question is: why?\n\n' },
+	{ subject: 'Legal inquiry (non-urgent) (non-legal)', body: 'Hello,\n\nI am not a lawyer. You are not a lawyer. Let us proceed accordingly.\n\n' },
+	{ subject: 'Re: Terms of Service', body: 'I am replying to a Terms of Service page. I am aware this is unusual.\n\n' },
+];
+
+const PRIVACY_RIGHTS_MAILTO: MailtoTemplate[] = [
+	{ subject: 'I have rights apparently', body: 'Dear data controller (generous term),\n\n' },
+	{ subject: 'Data subject access request', body: 'Dear whoever reads this (if anyone),\n\nPlease provide all data you hold on me. I understand it is a GitHub username.\n\n' },
+	{ subject: 'GDPR something something', body: 'Hello,\n\nI would like to exercise my rights under GDPR. I am not sure which ones. All of them, ideally.\n\n' },
+	{ subject: 'Right to be forgotten', body: 'Please forget me.\n\nYou probably already have.\n\n' },
+	{ subject: 'My personal data', body: 'I am writing about my personal data, which I believe consists of a username and the vague memory of a login.\n\n' },
+];
+
+const PRIVACY_CONTACT_MAILTO: MailtoTemplate[] = [
+	{ subject: 'Privacy inquiry you will not read', body: 'Hello,\n\nI am writing to you about my personal data, which consists of a GitHub username.\n\n' },
+	{ subject: 'Privacy concern (mild)', body: 'Hello,\n\nMy concern is less about what you collect and more about the existential implications of having so little to collect.\n\n' },
+	{ subject: 'Quick privacy question', body: 'How private is my data?\n\nFollow-up: how private is this email?\n\n' },
+	{ subject: 'Privacy', body: 'This email is about privacy. The irony of emailing a stranger about privacy is not lost on me.\n\n' },
+	{ subject: 'Do you even have a DPO', body: 'Hello,\n\nI am looking for your Data Protection Officer. I suspect this person does not exist.\n\n' },
+];
+
+const COOKIE_MAILTO: MailtoTemplate[] = [
+	{ subject: 'Cookie', body: 'You asked me to include the word "cookie" in the subject line. I have done so.\n\n' },
+	{ subject: 'RE: Your one (1) cookie', body: 'I have read your cookie policy in its entirety. I have questions. The main question is: why did I read the whole thing?\n\n' },
+	{ subject: 'Cookie inquiry', body: 'Hello,\n\nI am writing to inquire about ayors_session. We have been together for 30 days and I feel I deserve to know more.\n\n' },
+	{ subject: 'I accept your cookie', body: 'I wanted you to know that I accept your cookie. Not because you asked. You explicitly did not ask.\n\n' },
+	{ subject: 'Cookie complaint', body: 'Dear cookie department,\n\nOne cookie is not enough. I would like more cookies. Chocolate chip, if possible.\n\n' },
+];
+
 function legalPage(title: string, updated: string, body: string): string {
 	return layout(title, `
 	<section class="section">
@@ -66,7 +115,7 @@ export function termsPage(): string {
 		<p>These Terms constitute the entire agreement between you and Absolutely No Warranty Ltd. regarding the Service. There are no side agreements, verbal understandings, or secret handshakes. If there were a secret handshake, we would have put it in the README.</p>
 
 		<h3>15. Contact</h3>
-		<p>Questions about these Terms may be directed to <a href="mailto:no@atyourownri.sk?subject=Regarding%20your%20Terms%20of%20Service&body=To%20whom%20it%20may%20concern%20(it%20does%20not)%2C%0A%0A">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
+		<p>Questions about these Terms may be directed to <a href="${mailto('no@atyourownri.sk', pick(TERMS_MAILTO))}">no@atyourownri.sk</a>. This email address is real in the sense that the domain exists and the mailbox is configured. Whether anyone checks it is a matter of ongoing philosophical debate within our organization, which consists of one person.</p>
 	`);
 }
 
@@ -100,7 +149,7 @@ export function privacyPage(): string {
 		<p>We retain your data for as long as your account exists. If you delete your account, we delete your data. We do not keep shadow copies, backups of backups, or secret archives. When your data is gone, it is gone. This is either reassuring or terrifying, depending on your perspective.</p>
 
 		<h3>8. Your Rights</h3>
-		<p>Depending on where you live, you may have various rights regarding your personal data, including the right to access, correct, delete, or export it. You can do most of these yourself by logging in and clicking things. If you need help, contact us at <a href="mailto:no@atyourownri.sk?subject=I%20have%20rights%20apparently&body=Dear%20data%20controller%20(generous%20term)%2C%0A%0A">no@atyourownri.sk</a> and we will do our best, which — to reiterate — is all anyone can really do.</p>
+		<p>Depending on where you live, you may have various rights regarding your personal data, including the right to access, correct, delete, or export it. You can do most of these yourself by logging in and clicking things. If you need help, contact us at <a href="${mailto('no@atyourownri.sk', pick(PRIVACY_RIGHTS_MAILTO))}">no@atyourownri.sk</a> and we will do our best, which — to reiterate — is all anyone can really do.</p>
 
 		<h3>9. Children's Privacy</h3>
 		<p>This service is not directed at children under 13. If you are under 13 and are reading this privacy policy, you are significantly more diligent than most adults we know. Nonetheless, please ask a parent or guardian before creating an account. They will probably be confused about what this service is. That's normal.</p>
@@ -112,7 +161,7 @@ export function privacyPage(): string {
 		<p>We may update this policy from time to time. We will not notify you because — once again — we don't have your email. We suggest checking back occasionally, but we know you won't, and we have made peace with that.</p>
 
 		<h3>12. Contact</h3>
-		<p>For privacy-related inquiries, contact <a href="mailto:no@atyourownri.sk?subject=Privacy%20inquiry%20you%20will%20not%20read&body=Hello%2C%0A%0AI%20am%20writing%20to%20you%20about%20my%20personal%20data%2C%20which%20consists%20of%20a%20GitHub%20username.%0A%0A">no@atyourownri.sk</a>. We will read your email, nod thoughtfully, and respond within a timeframe best described as "when we get to it."</p>
+		<p>For privacy-related inquiries, contact <a href="${mailto('no@atyourownri.sk', pick(PRIVACY_CONTACT_MAILTO))}">no@atyourownri.sk</a>. We will read your email, nod thoughtfully, and respond within a timeframe best described as "when we get to it."</p>
 	`);
 }
 
@@ -166,6 +215,6 @@ export function cookiePage(): string {
 		<p>If we ever add a second cookie, we will update this policy. We do not anticipate adding a second cookie. One cookie is enough. One cookie is, frankly, more than we wanted. But authentication requires it, and we have accepted this with the quiet resignation of people who just wanted to build a simple website.</p>
 
 		<h3>Contact</h3>
-		<p>If you have questions about our cookie, you may contact <a href="mailto:no@atyourownri.sk?subject=Cookie&body=You%20asked%20me%20to%20include%20the%20word%20%22cookie%22%20in%20the%20subject%20line.%20I%20have%20done%20so.%0A%0A">no@atyourownri.sk</a>. Please include the word "cookie" in the subject line so we can distinguish your email from the other emails we do not read.</p>
+		<p>If you have questions about our cookie, you may contact <a href="${mailto('no@atyourownri.sk', pick(COOKIE_MAILTO))}">no@atyourownri.sk</a>. Please include the word "cookie" in the subject line so we can distinguish your email from the other emails we do not read.</p>
 	`);
 }
