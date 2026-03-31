@@ -378,13 +378,25 @@ function clauseScript(formId: string): string {
 		];
 		var usedPlaceholders = [];
 
-		function pickPlaceholder() {
-			var available = placeholders.filter(function(p) { return usedPlaceholders.indexOf(p) === -1; });
-			if (available.length === 0) { usedPlaceholders = []; available = placeholders; }
+		var focusPrompts = [
+			'Type or pick from the list.',
+			'Choose a risk, or write your own.',
+			'Select or improvise.',
+			'Pick one, or make one up.',
+			'Browse, or go rogue.',
+		];
+		var usedFocusPrompts = [];
+
+		function pickFrom(pool, used) {
+			var available = pool.filter(function(p) { return used.indexOf(p) === -1; });
+			if (available.length === 0) { used.length = 0; available = pool; }
 			var pick = available[Math.floor(Math.random() * available.length)];
-			usedPlaceholders.push(pick);
+			used.push(pick);
 			return pick;
 		}
+
+		function pickPlaceholder() { return pickFrom(placeholders, usedPlaceholders); }
+		function pickFocusPrompt() { return pickFrom(focusPrompts, usedFocusPrompts); }
 
 		var slots = container.querySelectorAll('.clause-slot');
 
@@ -442,9 +454,11 @@ function clauseScript(formId: string): string {
 			var input = slot.querySelector('input');
 			var dropdown = slot.querySelector('.clause-dropdown');
 			var clearBtn = slot.querySelector('.clause-remove');
-			input.placeholder = pickPlaceholder();
+			var restPlaceholder = pickPlaceholder();
+			input.placeholder = restPlaceholder;
 
 			input.addEventListener('focus', function() {
+				input.placeholder = pickFocusPrompt();
 				openDropdown(dropdown, input);
 			});
 
@@ -454,6 +468,7 @@ function clauseScript(formId: string): string {
 
 			// Close on outside click (delayed to allow item click)
 			input.addEventListener('blur', function() {
+				input.placeholder = restPlaceholder;
 				setTimeout(function() { closeDropdown(dropdown); }, 150);
 			});
 
@@ -485,6 +500,7 @@ function clauseScript(formId: string): string {
 					if (active) {
 						e.preventDefault();
 						input.value = active.textContent;
+						input.dispatchEvent(new Event('input', { bubbles: true }));
 						closeDropdown(dropdown);
 					}
 				}
@@ -496,12 +512,14 @@ function clauseScript(formId: string): string {
 				if (item) {
 					e.preventDefault();
 					input.value = item.textContent;
+					input.dispatchEvent(new Event('input', { bubbles: true }));
 					closeDropdown(dropdown);
 				}
 			});
 
 			clearBtn.addEventListener('click', function() {
 				input.value = '';
+				input.dispatchEvent(new Event('input', { bubbles: true }));
 				slot.style.display = 'none';
 				updateUI();
 			});
@@ -511,7 +529,6 @@ function clauseScript(formId: string): string {
 			for (var i = 0; i < slots.length; i++) {
 				if (slots[i].style.display === 'none') {
 					slots[i].style.display = 'flex';
-					slots[i].querySelector('input').focus();
 					break;
 				}
 			}
