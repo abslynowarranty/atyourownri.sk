@@ -1,8 +1,9 @@
 import { layout } from './layout';
 
-const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`;
+const fn = (n: number, prefix = '') =>
+	`<sup><a href="#${prefix}fn${n}" class="fn-ref">${n}</a></sup>`;
 
-function articleBody(): string {
+function fundraisingBody(): string {
 	return `
 	<section style="padding: 4rem 2rem;">
 		<div class="container" style="max-width: 680px;">
@@ -133,7 +134,7 @@ function articleBody(): string {
 	</section>`;
 }
 
-function blogFootnotes(): string {
+function fundraisingFootnotes(): string {
 	const notes: [number, string][] = [
 		[1, 'This is technically a post-money valuation. Our pre-money valuation was also nothing. The round was oversubscribed by no one. We did not issue a press release. This blog post is the press release. You are reading it. We are sorry.'],
 		[2, '"Accountability stack" is a term we made up for this blog post. If it catches on in the enterprise software community, we will be deeply disappointed in everyone.'],
@@ -167,6 +168,16 @@ export function blogIndexPage(): string {
 					Occasional thoughts from a team of one. Updated whenever inspiration
 					strikes, which is to say: rarely.
 				</p>
+				<a href="/blog/clause-austerity" class="card mb-4" style="display: block; text-decoration: none; color: inherit;">
+					<p class="kicker mb-2" style="font-size: 0.75rem;">March 31, 2026</p>
+					<h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">
+						Fewer Clauses, More Risk: A Product Update
+					</h2>
+					<p class="text-muted text-sm">
+						We reduced the clause limit from "5 custom + built-in" to "5 total."
+						Your disclaimers will be shorter, vaguer, and more honest about it.
+					</p>
+				</a>
 				<a href="/blog/why-we-raised-zero-dollars" class="card" style="display: block; text-decoration: none; color: inherit;">
 					<p class="kicker mb-2" style="font-size: 0.75rem;">March 31, 2026</p>
 					<h2 style="font-size: 1.2rem; margin-bottom: 0.5rem;">
@@ -190,13 +201,159 @@ export function blogIndexPage(): string {
 
 export function blogPostPage(): string {
 	return layout('Why We Raised $0', `
-		${articleBody()}
-		${blogFootnotes()}
+		${fundraisingBody()}
+		${fundraisingFootnotes()}
 	`, {
 		meta: {
 			description: 'Why we raised $0 to disrupt the $0 disclaimer market. A founder\'s journey.',
 			ogTitle: 'Why We Raised $0 to Disrupt the $0 Disclaimer Market',
 			ogDescription: 'Today we\'re excited to announce that atyourownri.sk has raised $0 in a pre-seed round led by nobody.',
+		},
+	});
+}
+
+// --- Clause austerity blog post ---
+
+const ca = (n: number) => fn(n, 'ca-');
+
+function clauseAusterityBody(): string {
+	return `
+	<section style="padding: 4rem 2rem;">
+		<div class="container" style="max-width: 680px;">
+			<p class="kicker mb-4">Blog</p>
+			<h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 0.75rem; line-height: 1.25;">
+				Fewer Clauses, More Risk: A Product Update
+			</h1>
+			<p class="text-muted text-sm mb-8">
+				March 31, 2026 · 4 min read · No clauses were harmed (some were removed)
+			</p>
+
+			<div class="prose">
+				<p style="font-size: 1.05rem; line-height: 1.8; margin-bottom: 1.5rem;">
+					We are writing to inform you of a change to how clauses work on atyourownri.sk.
+					Previously, disclaimer pages included built-in clauses from the tone template
+					<em>plus</em> up to 5 custom clauses of your own. Effective today, the limit is
+					5 clauses total.${ca(1)}
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					What changed
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Under the old system, the deadpan tone shipped with three built-in clauses
+					(&ldquo;is what it is,&rdquo; &ldquo;may not be what you think,&rdquo;
+					&ldquo;that's your problem&rdquo;) and then let you add 5 more. That&rsquo;s
+					8 clauses. Eight. On a single disclaimer page. For a product that does not
+					need to exist.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					We looked at this and asked ourselves: are we running a disclaimer platform
+					or a clause warehouse?${ca(2)} The answer was clear. We needed to cut back.
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					Why 5?
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Five is the correct number of clauses for a disclaimer page. We did not
+					conduct user research to arrive at this figure. We did not A/B test it.
+					We simply felt it, the way one feels that a room is the right temperature
+					or that a font is the right weight.${ca(3)} Some things cannot be quantified.
+					Clause limits are one of them.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1rem;">
+					We also considered:
+				</p>
+				<ul style="line-height: 2; margin-bottom: 1.5rem; padding-left: 1.5rem;">
+					<li><strong>3 clauses</strong> — too few. Conveys an alarming level of confidence.</li>
+					<li><strong>4 clauses</strong> — unlucky in several cultures. We are not superstitious, but we are cautious.${ca(4)}</li>
+					<li><strong>6 clauses</strong> — excessive. At 6 clauses you are no longer disclaiming; you are writing an essay.</li>
+					<li><strong>7 clauses</strong> — we briefly considered this for numerological reasons but came to our senses.</li>
+				</ul>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Five remains. Five endures.
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					What this means for you
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					If your existing disclaimers have more than 5 clauses, they will continue to render
+					as-is. We are not in the business of retroactively reducing anyone&rsquo;s risk
+					coverage.${ca(5)} Going forward, new pages and edits are capped at 5.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					The built-in clauses that previously came free with each tone? Gone. Your 5 slots
+					are yours to fill however you like. Choose from our suggestions, write your own,
+					or leave them empty and let the void speak for itself.
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					The pricing question
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Astute readers of our <a href="/pricing" style="color: var(--accent);">pricing page</a>
+					will notice that the Free tier previously advertised &ldquo;5 custom clauses per page&rdquo;
+					while paid tiers promised &ldquo;Unlimited custom clauses.&rdquo; Since paid tiers
+					do not exist and the product is free, this distinction was already fictional.
+					It is now slightly less fictional: the Free tier says &ldquo;5 clauses per page,&rdquo;
+					which is accurate. The paid tiers still say &ldquo;Unlimited,&rdquo; which remains
+					a promise we cannot break because we cannot fulfill it.${ca(6)}
+				</p>
+
+				<h2 style="font-size: 1.3rem; margin-top: 2.5rem; margin-bottom: 0.75rem;">
+					In closing
+				</h2>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					We understand that reducing clause capacity is a serious decision. We took it
+					seriously. We thought about it for several minutes. In the end, we believe
+					that constraints breed creativity, and that your disclaimers will be stronger,
+					leaner, and more meaningfully unhelpful as a result.
+				</p>
+				<p style="line-height: 1.8; margin-bottom: 1.5rem;">
+					Thank you for continuing to use atyourownri.sk. As always, you do so at your
+					own risk.
+				</p>
+
+				<p class="text-muted text-sm" style="margin-top: 3rem; font-style: italic;">
+					— The Clause Governance Board (1 person, also the CEO, also the janitor)
+				</p>
+			</div>
+		</div>
+	</section>`;
+}
+
+function clauseAusterityFootnotes(): string {
+	const notes: [number, string][] = [
+		[1, 'To be precise: the limit was always 5 in the form. But the rendered page added tone-specific clauses on top. So the real limit was "5 plus however many we felt like." We have now felt like zero.'],
+		[2, 'We are not a clause warehouse. We have neither the warehouse nor the clauses. We have a single SQLite table and a JSON column. This is infrastructure.'],
+		[3, 'The font weight of this blog post is 400. It feels correct. We did not test alternatives.'],
+		[4, 'This is a lie. We are deeply superstitious. The deploy script will not run on Friday the 13th. This is not a joke. We hard-coded a date check. It has never triggered because we have never tried to deploy on Friday the 13th, which is how superstition works.'],
+		[5, 'Technically we could. The clauses are stored as a JSON array. We could truncate them. We have the technology. We simply choose not to, because it would be rude, and our product already pushes the boundaries of politeness.'],
+		[6, 'The pricing page is satire. The entire product is satire. If you are reading this footnote looking for contractual obligations, we admire your thoroughness and gently suggest a different hobby.'],
+	];
+
+	const items = notes
+		.map(([n, text]) => `<p id="ca-fn${n}" class="fn-item"><sup>${n}</sup> ${text}</p>`)
+		.join('\n\t\t\t');
+
+	return `
+	<section class="fn-section" style="background: var(--bg);">
+		<div>
+			${items}
+		</div>
+	</section>`;
+}
+
+export function clauseAusterityPostPage(): string {
+	return layout('Fewer Clauses, More Risk', `
+		${clauseAusterityBody()}
+		${clauseAusterityFootnotes()}
+	`, {
+		meta: {
+			description: 'We reduced the clause limit from "5 custom + built-in" to "5 total." A thorough explanation of a minor change.',
+			ogTitle: 'Fewer Clauses, More Risk — atyourownri.sk',
+			ogDescription: 'The clause limit is now 5 total. Your disclaimers will be shorter, vaguer, and less likely to accidentally protect anyone.',
 		},
 	});
 }

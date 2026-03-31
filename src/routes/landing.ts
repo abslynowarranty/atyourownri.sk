@@ -5,7 +5,7 @@ import { termsPage, privacyPage, cookiePage } from '../templates/legal';
 import { changelogPage } from '../templates/changelog';
 import { statusPage } from '../templates/status';
 import { caseStudyPage } from '../templates/case-study';
-import { blogIndexPage, blogPostPage } from '../templates/blog';
+import { blogIndexPage, blogPostPage, clauseAusterityPostPage } from '../templates/blog';
 import { layout } from '../templates/layout';
 
 export async function handleRootDomain(_request: Request, _env: Env, path: string): Promise<Response> {
@@ -30,6 +30,8 @@ export async function handleRootDomain(_request: Request, _env: Env, path: strin
 			return html(blogIndexPage());
 		case '/blog/why-we-raised-zero-dollars':
 			return html(blogPostPage());
+		case '/blog/clause-austerity':
+			return html(clauseAusterityPostPage());
 		default:
 			return notFound();
 	}
