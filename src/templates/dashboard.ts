@@ -8,12 +8,20 @@ const SUGGESTED_CLAUSES = [
 	'Existential dread is a known side effect.',
 	'Bad vibes are not covered under warranty.',
 	'Loss of productivity is virtually guaranteed.',
-	'You may develop sudden opinions.',
+	'Side effects include opinions.',
 	'Mild confusion is expected.',
 	'Involuntary snorting may occur.',
 	'You will regret this.',
 	'Enlightenment is unlikely.',
 	'Financial ruin is also unlikely.',
+	'Not responsible for sudden clarity.',
+	'May cause involuntary sighing.',
+	'Your mileage will not vary. There is no mileage.',
+	'Do not operate heavy machinery while reading this.',
+	'Past performance does not predict future disappointment.',
+	'No refunds on emotional investment.',
+	'Results may include results.',
+	'Void where prohibited, which is nowhere.',
 ];
 
 function authedNav(user: User): string {
@@ -188,7 +196,7 @@ function pageForm(formId: string, action: string, page: Partial<Page>): string {
 		.map(c => `
 			<div class="custom-clause-row" style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
 				<input name="custom_clauses" type="text" value="${escapeHtml(c)}"
-					placeholder="e.g. You may experience regret." class="input" style="flex: 1;">
+					placeholder="Type your own risk here." class="input" style="flex: 1;">
 				<button type="button" class="btn btn-ghost text-xxs text-accent">Remove</button>
 			</div>`)
 		.join('');
@@ -362,6 +370,23 @@ function customClauseScript(formId: string): string {
 		var limitMsg = document.getElementById('${formId}-clause-limit');
 		if (!container || !addBtn) return;
 
+		var placeholders = [
+			'Type your own risk here.',
+			'Describe a peril, any peril.',
+			'What could possibly go wrong?',
+			'Insert grievance here.',
+			'Your anxiety goes here.',
+		];
+		var usedPlaceholders = [];
+
+		function pickPlaceholder() {
+			var available = placeholders.filter(function(p) { return usedPlaceholders.indexOf(p) === -1; });
+			if (available.length === 0) { usedPlaceholders = []; available = placeholders; }
+			var pick = available[Math.floor(Math.random() * available.length)];
+			usedPlaceholders.push(pick);
+			return pick;
+		}
+
 		function updateButton() {
 			var count = container.querySelectorAll('.custom-clause-row').length;
 			var atMax = count >= max;
@@ -375,7 +400,7 @@ function customClauseScript(formId: string): string {
 			row.style.cssText = 'display: flex; gap: 0.5rem; margin-bottom: 0.5rem;';
 			row.innerHTML =
 				'<input name="custom_clauses" type="text"' +
-				' placeholder="e.g. You may experience regret."' +
+				' placeholder="' + pickPlaceholder() + '"' +
 				' class="input" style="flex: 1;">' +
 				'<button type="button" class="btn btn-ghost text-xxs text-accent">Remove</button>';
 			row.querySelector('button').addEventListener('click', function() {
@@ -387,10 +412,11 @@ function customClauseScript(formId: string): string {
 			updateButton();
 		});
 
-		// Wire up existing remove buttons
-		container.querySelectorAll('.custom-clause-row button').forEach(function(btn) {
-			btn.addEventListener('click', function() {
-				btn.parentElement.remove();
+		// Wire up existing rows: shuffle placeholders, bind remove buttons
+		container.querySelectorAll('.custom-clause-row').forEach(function(row) {
+			row.querySelector('input').placeholder = pickPlaceholder();
+			row.querySelector('button').addEventListener('click', function() {
+				row.remove();
 				updateButton();
 			});
 		});
