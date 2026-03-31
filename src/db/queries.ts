@@ -15,6 +15,7 @@ export interface Page {
 	tagline: string | null;
 	clauses: string | null;
 	url: string | null;
+	show_author: number;
 	created_at: string;
 	updated_at: string;
 }
@@ -74,6 +75,17 @@ export async function getPageBySlug(db: D1Database, slug: string): Promise<Page 
 	return row ?? null;
 }
 
+export type PageWithAuthor = Page & { github_username: string };
+
+// Fetch a page by slug with the author's GitHub username (for author credit on public pages)
+export async function getPageWithAuthor(db: D1Database, slug: string): Promise<PageWithAuthor | null> {
+	const row = await db
+		.prepare('SELECT p.*, u.github_username FROM pages p JOIN users u ON p.user_id = u.id WHERE p.slug = ?')
+		.bind(slug)
+		.first<PageWithAuthor>();
+	return row ?? null;
+}
+
 export async function getPageById(db: D1Database, id: number, userId: number): Promise<Page | null> {
 	const row = await db.prepare('SELECT * FROM pages WHERE id = ? AND user_id = ?').bind(id, userId).first<Page>();
 	return row ?? null;
@@ -90,12 +102,20 @@ export async function countUserPages(db: D1Database, userId: number): Promise<nu
 export async function createPage(
 	db: D1Database,
 	userId: number,
-	data: { slug: string; name: string; tone: string; verb: string; tagline?: string; clauses?: string[]; url?: string }
+	data: {
+		slug: string; name: string; tone: string; verb: string;
+		tagline?: string; clauses?: string[]; url?: string; showAuthor?: boolean;
+	}
 ): Promise<Page> {
 	const clausesJson = data.clauses ? JSON.stringify(data.clauses) : null;
 	await db
-		.prepare('INSERT INTO pages (user_id, slug, name, tone, verb, tagline, clauses, url) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
-		.bind(userId, data.slug, data.name, data.tone, data.verb, data.tagline ?? null, clausesJson, data.url ?? null)
+		.prepare(
+			'INSERT INTO pages (user_id, slug, name, tone, verb, tagline, clauses, url, show_author) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+		)
+		.bind(
+			userId, data.slug, data.name, data.tone, data.verb,
+			data.tagline ?? null, clausesJson, data.url ?? null, data.showAuthor ? 1 : 0,
+		)
 		.run();
 
 	const row = await db.prepare('SELECT * FROM pages WHERE slug = ?').bind(data.slug).first<Page>();
@@ -106,7 +126,10 @@ export async function updatePage(
 	db: D1Database,
 	id: number,
 	userId: number,
-	data: { name?: string; tone?: string; verb?: string; tagline?: string; clauses?: string[]; url?: string }
+	data: {
+		name?: string; tone?: string; verb?: string; tagline?: string;
+		clauses?: string[]; url?: string; showAuthor?: boolean;
+	}
 ): Promise<void> {
 	const fields: string[] = [];
 	const values: unknown[] = [];
@@ -117,6 +140,7 @@ export async function updatePage(
 	if (data.tagline !== undefined) { fields.push('tagline = ?'); values.push(data.tagline); }
 	if (data.clauses !== undefined) { fields.push('clauses = ?'); values.push(JSON.stringify(data.clauses)); }
 	if (data.url !== undefined) { fields.push('url = ?'); values.push(data.url); }
+	if (data.showAuthor !== undefined) { fields.push('show_author = ?'); values.push(data.showAuthor ? 1 : 0); }
 
 	if (fields.length === 0) return;
 
