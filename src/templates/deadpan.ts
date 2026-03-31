@@ -42,6 +42,7 @@ export function deadpanDisclaimer(page: Page): string {
 		<p style="font-size: 0.8rem;">
 			<span style="color: var(--muted); font-style: italic;">Provided</span>
 			<a href="https://atyourownri.sk" style="color: #b91c1c; font-weight: 600; text-decoration: none;">atyourownri.sk</a>
+			<span style="color: #b91c1c; font-weight: 800;">!</span>
 		</p>
 	`);
 }
