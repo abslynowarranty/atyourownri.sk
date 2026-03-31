@@ -8,13 +8,13 @@ function changelogEntries(): string {
 			version: 'v2.4.0',
 			date: 'March 31, 2026',
 			title: 'Clause austerity: 5 total, not 5 custom',
-			body: `Previously, each disclaimer tone included built-in clauses plus up to 5 of your own — a combined clause count that, in hindsight, constituted an unacceptable level of thoroughness. The limit is now 5 clauses total.${fn(1)} Your disclaimers will be shorter, vaguer, and less likely to accidentally protect anyone. See our <a href="/blog/clause-austerity" style="color: var(--accent);">full post</a> on the matter.`,
+			body: `Previously, each disclaimer tone included built-in clauses plus up to 5 of your own — a combined clause count that, in hindsight, constituted an unacceptable level of thoroughness. The limit is now 5 clauses total.${fn(7)} Your disclaimers will be shorter, vaguer, and less likely to accidentally protect anyone. See our <a href="/blog/clause-austerity" style="color: var(--accent);">full post</a> on the matter.`,
 		},
 		{
 			version: 'v2.3.1',
 			date: 'March 28, 2026',
 			title: 'Hotfix: Removed accidental sincerity from tagline suggestions',
-			body: `A regression in v2.3.0 caused the tagline field to occasionally suggest genuinely helpful disclaimers. This has been corrected. All suggestions are now appropriately unhelpful.${fn(2)}`,
+			body: `A regression in v2.3.0 caused the tagline field to occasionally suggest genuinely helpful disclaimers. This has been corrected. All suggestions are now appropriately unhelpful.${fn(6)}`,
 		},
 		{
 			version: 'v2.3.0',
@@ -26,7 +26,7 @@ function changelogEntries(): string {
 			version: 'v2.2.0',
 			date: 'March 14, 2026',
 			title: 'Satire of Compliance, Second Edition (SOC 2) Type II certification',
-			body: `We are pleased to announce that our disclaimer delivery pipeline now meets SOC 2 Type II standards.${fn(3)} This means your disclaimers are generated, transmitted, and ignored with the same rigor as enterprise-grade financial data.`,
+			body: `We are pleased to announce that our disclaimer delivery pipeline now meets SOC 2 Type II standards.${fn(5)} This means your disclaimers are generated, transmitted, and ignored with the same rigor as enterprise-grade financial data.`,
 		},
 		{
 			version: 'v2.1.0',
@@ -44,7 +44,7 @@ function changelogEntries(): string {
 			version: 'v1.4.0',
 			date: 'January 15, 2026',
 			title: 'Dark mode (for disclaimers, not the app)',
-			body: `Disclaimer pages now support a dark color scheme, matching the moral ambiguity of their content. The dashboard remains in light mode because we haven't gotten around to it.${fn(5)}`,
+			body: `Disclaimer pages now support a dark color scheme, matching the moral ambiguity of their content. The dashboard remains in light mode because we haven't gotten around to it.${fn(3)}`,
 		},
 		{
 			version: 'v1.3.0',
@@ -62,13 +62,13 @@ function changelogEntries(): string {
 			version: 'v1.1.0',
 			date: 'November 10, 2025',
 			title: 'Subdomain support',
-			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.atyourownri.sk</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony. Zero external dependencies were added.${fn(7)}`,
+			body: `Every disclaimer now lives at its own subdomain. <code>your-thing.atyourownri.sk</code>. This was technically challenging and entirely unnecessary. Two of our core values, working in harmony. Zero external dependencies were added.${fn(2)}`,
 		},
 		{
 			version: 'v1.0.0',
 			date: 'October 1, 2025',
 			title: 'Initial launch',
-			body: `atyourownri.sk is live. Lawyers consulted: 0. Frameworks used: 0. Regrets: TBD. We built a platform for generating disclaimer pages for things that don't need them. The market demand for this product is unverified. The product exists regardless.${fn(6)}`,
+			body: `atyourownri.sk is live. Lawyers consulted: 0. Frameworks used: 0. Regrets: TBD. We built a platform for generating disclaimer pages for things that don't need them. The market demand for this product is unverified. The product exists regardless.${fn(1)}`,
 		},
 	];
 
@@ -85,14 +85,15 @@ function changelogEntries(): string {
 }
 
 function changelogFootnotes(): string {
+	// Numbered chronologically: oldest entry = 1, so new entries just take the next number
 	const notes: [number, string][] = [
-		[1, 'We ran the numbers. The previous system allowed up to 8 rendered clause items per page in deadpan tone: 3 built-in + 5 custom. Eight is too many. Five is the correct number. We cannot explain why. It simply is.'],
-		[2, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
-		[3, 'We read about SOC 2 on Wikipedia. We then did not undergo a Satire of Compliance audit. The auditor was a rubber duck. The rubber duck found no issues.'],
+		[1, 'The initial commit message was "init." The second commit message was "actually make it work." The third was "oh no." We have since adopted conventional commits. This has not improved the product.'],
+		[2, 'Zero. None. We wrote our own string padding. We are aware that a package exists for this. We are aware of what happened when that package was removed from npm in 2016 and half the internet broke because thousands of projects depended on 11 lines of JavaScript they could have written themselves. We wrote it ourselves. It is 4 lines. We are unreasonably proud of this.'],
+		[3, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
 		[4, 'Clauses are shuffled using Math.random(), which is not cryptographically secure. If your threat model includes adversaries who can predict the order of your disclaimer clauses, you have larger problems than we can solve.'],
-		[5, 'Dark mode for the dashboard is tracked in an internal issue labeled "nice-to-have" which is our way of saying "never."'],
-		[6, 'The initial commit message was "init." The second commit message was "actually make it work." The third was "oh no." We have since adopted conventional commits. This has not improved the product.'],
-		[7, 'Zero. None. We wrote our own string padding. We are aware that a package exists for this. We are aware of what happened when that package was removed from npm in 2016 and half the internet broke because thousands of projects depended on 11 lines of JavaScript they could have written themselves. We wrote it ourselves. It is 4 lines. We are unreasonably proud of this.'],
+		[5, 'We read about SOC 2 on Wikipedia. We then did not undergo a Satire of Compliance audit. The auditor was a rubber duck. The rubber duck found no issues.'],
+		[6, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
+		[7, 'We ran the numbers. The previous system allowed up to 8 rendered clause items per page in deadpan tone: 3 built-in + 5 custom. Eight is too many. Five is the correct number. We cannot explain why. It simply is.'],
 	];
 
 	const items = notes
