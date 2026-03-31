@@ -151,6 +151,9 @@ export function legaleseDisclaimer(page: Page): string {
 			<span style="font-style: italic;">Furnished</span>
 			<a href="https://atyourownri.sk" style="color: #b91c1c; font-weight: 600;">atyourownri.sk</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
+			<span style="margin-left: 1rem;">
+				<a href="https://atyourownri.sk/disclaimer#ugc">disclaimer on this disclaimer</a>
+			</span>
 		</div>
 	</div>
 </body>

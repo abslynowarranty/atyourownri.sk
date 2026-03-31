@@ -44,6 +44,9 @@ export function deadpanDisclaimer(page: Page): string {
 			<a href="https://atyourownri.sk" style="color: #b91c1c; font-weight: 600; text-decoration: none;">atyourownri.sk</a>
 			<span style="color: #b91c1c; font-weight: 800;">!</span>
 		</p>
+		<p style="font-size: 0.7rem; margin-top: 1rem;">
+			<a href="https://atyourownri.sk/disclaimer#ugc" style="color: var(--muted); text-decoration: none;">disclaimer on this disclaimer</a>
+		</p>
 	`);
 }
 
