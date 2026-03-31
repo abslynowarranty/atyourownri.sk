@@ -81,7 +81,7 @@ function tiersSection(): string {
 					[
 						`${MAX_PAGES} disclaimer pages`,
 						'2 tones (deadpan &amp; legalese)',
-						'5 custom clauses per page',
+						'5 clauses per page',
 						`1,000 visitors/mo${fn(2)}`,
 						`Community support${fn(3)}`,
 					],
