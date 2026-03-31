@@ -1,11 +1,11 @@
 import { Env } from '../env';
-import { getPageBySlug } from '../db/queries';
+import { getPageWithAuthor } from '../db/queries';
 import { deadpanDisclaimer } from '../templates/deadpan';
 import { legaleseDisclaimer } from '../templates/legalese';
 import { layout, escapeHtml } from '../templates/layout';
 
 export async function handleDisclaimer(_request: Request, env: Env, slug: string, host: string): Promise<Response> {
-	const page = await getPageBySlug(env.DB, slug);
+	const page = await getPageWithAuthor(env.DB, slug);
 
 	if (!page) {
 		return new Response(
@@ -25,9 +25,10 @@ export async function handleDisclaimer(_request: Request, env: Env, slug: string
 		);
 	}
 
+	const author = page.show_author ? `@${page.github_username}` : undefined;
 	const html = page.tone === 'legalese'
-		? legaleseDisclaimer(page, host)
-		: deadpanDisclaimer(page, host);
+		? legaleseDisclaimer(page, host, author)
+		: deadpanDisclaimer(page, host, author);
 
 	return new Response(html, {
 		headers: { 'Content-Type': 'text/html; charset=utf-8' },

@@ -142,6 +142,7 @@ async function handleCreate(
 	const tagline = (form.get('tagline') as string ?? '').trim() || undefined;
 	const url = (form.get('url') as string ?? '').trim() || undefined;
 	const clauses = collectClauses(form);
+	const showAuthor = form.get('show_author') === '1';
 
 	// Validation
 	const errors: Record<string, string> = {};
@@ -162,7 +163,7 @@ async function handleCreate(
 		const page = await createPage(env.DB, userId, {
 			slug, name, tone, verb, tagline,
 			clauses: clauses.length > 0 ? clauses : undefined,
-			url,
+			url, showAuthor,
 		});
 		await generateOgImage(page, env.OG_IMAGES, host);
 	} catch (e: unknown) {
@@ -189,6 +190,7 @@ async function handleEdit(
 	const url = (form.get('url') as string ?? '').trim();
 	if (url && !ALLOWED_URL_SCHEMES.test(url)) return errorJson({ url: 'URL must start with http:// or https://.' });
 	const clauses = collectClauses(form);
+	const showAuthor = form.get('show_author') === '1';
 
 	await updatePage(env.DB, pageId, userId, {
 		name: name || undefined,
@@ -197,6 +199,7 @@ async function handleEdit(
 		tagline,
 		clauses,
 		url,
+		showAuthor,
 	});
 
 	// Regenerate OG image with updated content
@@ -231,13 +234,15 @@ async function handlePreview(request: Request, host: string): Promise<Response> 
 		tagline: (form.get('tagline') as string ?? '').trim() || null,
 		clauses: clauses.length > 0 ? JSON.stringify(clauses) : null,
 		url,
+		show_author: form.get('show_author') === '1' ? 1 : 0,
 		created_at: new Date().toISOString(),
 		updated_at: new Date().toISOString(),
 	};
 
+	const author = page.show_author ? '@preview-user' : undefined;
 	const rendered = page.tone === 'legalese'
-		? legaleseDisclaimer(page, host)
-		: deadpanDisclaimer(page, host);
+		? legaleseDisclaimer(page, host, author)
+		: deadpanDisclaimer(page, host, author);
 
 	return html(rendered);
 }
