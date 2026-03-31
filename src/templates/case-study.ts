@@ -154,7 +154,7 @@ function caseStudyFootnotes(): string {
 		[5, '"VP of Internal Friction" is Derek\'s actual title. He chose it himself. His manager approved it because she didn\'t read the request. This is, coincidentally, the same reason most disclaimers go unread.'],
 		[6, 'None of these results have been independently verified, peer-reviewed, or subjected to statistical analysis of any kind. They are presented here because they look good in a grid layout.'],
 		[7, 'The 14 solutions evaluated included: a Google Doc, a Notion page, a Confluence space, a README section, a Post-it note, a Slack message, an email draft, a Word document on a shared drive, a text file on Derek\'s desktop, a Trello card (the missing one from 2021 — they found it), a whiteboard photo, a napkin, and two solutions that were just links to other companies\' terms of service. atyourownri.sk was solution #15.'],
-		[8, '"Dozens" is a generous estimate. See footnote 3 on our landing page for a more thorough disclaimer about our use of the word "dozens."'],
+		[8, '"Dozens" is a generous estimate. Initech is fictional. The other companies are also fictional. The dozens are fictional. We like the word "dozens" because it sounds like more than it is, which is the entire premise of this case study.'],
 	];
 
 	const items = notes
