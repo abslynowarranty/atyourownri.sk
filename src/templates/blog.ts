@@ -50,20 +50,20 @@ function fundraisingBody(): string {
 						"I've been in venture capital for 22 years and this is the first pitch
 						where I genuinely could not tell if the founders were serious."
 					</p>
-					<p class="text-muted text-xs">— Partner, Redacted Capital</p>
+					<p class="text-muted text-xs">— Partner, [Name Withheld] Capital</p>
 				</div>
 				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
 					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
 						"Your TAM slide just says '$0' in 200pt font. Is that intentional?"
 					</p>
-					<p class="text-muted text-xs">— Associate, Holloway West</p>
+					<p class="text-muted text-xs">— Associate, Unnamed Ventures</p>
 				</div>
 				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
 					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
 						"I actually love this. Unfortunately, our fund thesis requires that portfolio
 						companies have a revenue model. Or at least the intention of one."
 					</p>
-					<p class="text-muted text-xs">— Managing Director, Abstraction Ventures${fn(3)}</p>
+					<p class="text-muted text-xs">— Managing Director, a Firm That Asked Not to Be Named${fn(3)}</p>
 				</div>
 				<div class="card mb-4" style="border-left: 3px solid var(--border); background: var(--bg);">
 					<p class="text-sm" style="line-height: 1.7; margin-bottom: 0.5rem;">
@@ -156,7 +156,7 @@ function fundraisingFootnotes(): string {
 	const notes: [number, string][] = [
 		[1, 'This is technically a post-money valuation. Our pre-money valuation was also nothing. The round was oversubscribed by no one. We did not issue a press release. This blog post is the press release. You are reading it. We are sorry.'],
 		[2, '"Accountability stack" is a term we made up for this blog post. If it catches on in the enterprise software community, we will be deeply disappointed in everyone.'],
-		[3, 'Abstraction Ventures is not a real firm. All VC firm names in this post are fictional. If there is a real firm called "Abstraction Ventures," we apologize. Also, we have a pitch deck if you\'re interested.'],
+		[3, 'No VC firm names in this post are real. They asked not to be named. We obliged by never naming them in the first place. If there is a real firm called "[Name Withheld] Capital," we apologize. Also, we have a pitch deck if you\'re interested.'],
 		[4, 'These metrics are real, which is the saddest part of this blog post.'],
 		[5, 'This is not, by any reasonable definition, what makes something a startup. A startup typically involves venture capital, growth metrics, and the slow erosion of the founders\' mental health. We have only one of these three.'],
 		[6, '"Team" is a generous term for one person with a text editor and an unhealthy relationship with template literals. Our engineering team and our legal team recently had a disagreement about this blog post. Both teams are the same person. The disagreement was resolved by going for a walk. If you are reading this and would like to contribute, the codebase is <a href="https://github.com/abslynowarranty/atyourownri.sk" style="color: var(--accent);">on GitHub</a>. Please lower your expectations before contributing.'],

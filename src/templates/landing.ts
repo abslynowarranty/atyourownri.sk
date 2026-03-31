@@ -171,22 +171,22 @@ function testimonialsSection(): string {
 		[
 			'I added a disclaimer page to my weekend project and now it feels like a real product. It isn\'t. But it feels like one.',
 			'Sarah K.',
-			'Staff Engineer, Stacklane',
+			'Staff Engineer, Untitled Startup',
 		],
 		[
 			'Our legal team reviewed the legalese template and said, and I quote, "this is not a legal document." Exactly the validation we needed.',
 			'Marcus T.',
-			'Head of Compliance, Dashwright',
+			'Head of Compliance, [Stealth Mode]',
 		],
 		[
 			'I put my sourdough starter on atyourownri.sk. It now has more legal protection than most npm packages.',
 			'Priya V.',
-			'SRE Lead, Kubetrail',
+			'SRE Lead, A Series B Company',
 		],
 		[
 			'Finally, a SaaS product that does exactly what it says and nothing more. Revolutionary. Disruptive. Completely unnecessary.',
 			'James W.',
-			'Partner, Holloway West',
+			'Partner, Unnamed Ventures',
 		],
 	];
 
