@@ -5,6 +5,12 @@ const fn = (n: number) => `<sup><a href="#fn${n}" class="fn-ref">${n}</a></sup>`
 function changelogEntries(): string {
 	const entries: { version: string; date: string; title: string; body: string }[] = [
 		{
+			version: 'v2.5.0',
+			date: 'March 31, 2026',
+			title: 'Added a disclaimer to the disclaimer generator',
+			body: `The product that generates disclaimers now has its own disclaimer.${fn(8)} Users reported that the meta-disclaimer was accidentally reassuring. This has been classified as a Severity 2 incident and the reassurance has been removed. The disclaimer now disclaims itself. We have achieved recursion. We are not sure we wanted to.`,
+		},
+		{
 			version: 'v2.4.0',
 			date: 'March 31, 2026',
 			title: 'Clause austerity: 5 total, not 5 custom',
@@ -94,6 +100,7 @@ function changelogFootnotes(): string {
 		[5, 'We read about SOC 2 on Wikipedia. We then did not undergo a Satire of Compliance audit. The auditor was a rubber duck. The rubber duck found no issues.'],
 		[6, 'The "sincerity detection" system is a regular expression that checks for the absence of sarcasm markers. It has a 12% false positive rate, which means 12% of our output may still be accidentally sincere. We are working on this.'],
 		[7, 'We ran the numbers. The previous system allowed up to 8 rendered clause items per page in deadpan tone: 3 built-in + 5 custom. Eight is too many. Five is the correct number. We cannot explain why. It simply is.'],
+		[8, 'Yes, this is a disclaimer generator that now has a disclaimer. A cobbler whose children have shoes. A barber who has had a haircut. We are aware of the irony. The irony is the product.'],
 	];
 
 	const items = notes
