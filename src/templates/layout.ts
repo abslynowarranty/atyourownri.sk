@@ -98,6 +98,8 @@ export function layout(title: string, body: string, options?: LayoutOptions): st
 		nav .nav-links { display: flex; gap: 1.5rem; align-items: center; }
 		nav .nav-links a { color: var(--muted); font-size: 0.9rem; }
 		nav .nav-links a:hover { color: var(--fg); }
+		nav .nav-links a.btn-primary { color: white; }
+		nav .nav-links a.btn-primary:hover { color: white; }
 
 		main { flex: 1; }
 
