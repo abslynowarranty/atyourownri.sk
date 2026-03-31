@@ -284,8 +284,8 @@ function annualToggleScript(): string {
 
 		var tiers = {
 			free:       { price: '$0',  period: 'forever',      annual: '$0',                   aPeriod: 'forever',       savings: 'You save $0.00/yr' },
-			pro:        { price: '$9',  period: '/mo',           annual: '$86.40',               aPeriod: '/yr',           savings: 'You save $21.60/yr' },
-			team:       { price: '$29', period: '/mo per seat',  annual: '$278.40',              aPeriod: '/yr per seat',  savings: 'You save $69.60/yr per seat' },
+			pro:        { price: '$9',  period: '/mo',           annual: '$86.40',               aPeriod: '/yr',           savings: 'You save $21.60/yr. We save the trouble of collecting it.' },
+			team:       { price: '$29', period: '/mo per seat',  annual: '$278.40',              aPeriod: '/yr per seat',  savings: 'You save $69.60/yr per seat. The seats do not exist. Neither does the invoice.' },
 			enterprise: { price: 'Contact us', period: '',       annual: 'Contact us annually',  aPeriod: '',              savings: 'You save an undisclosed amount' }
 		};
 
