@@ -3,6 +3,29 @@ import type { Page, User } from '../db/queries';
 import { parseClauses } from '../db/queries';
 import { MAX_PAGES, MAX_CLAUSES } from '../env';
 
+// Rotating dashboard greetings — dry SaaS-parody personalization
+const GREETINGS = [
+	(u: string) => `Welcome back, ${u}. Your disclaimers missed you. They have no feelings, but still.`,
+	(u: string) => `Good news, ${u}. Nothing has gone wrong. That we know of.`,
+	(u: string) => `${u}. Valued customer. Top 100% of users.`,
+	(u: string) => `Account status: active. Enthusiasm status: unclear. Welcome, ${u}.`,
+	(u: string) => `Welcome, ${u}. Your legal exposure remains exactly where you left it.`,
+	(u: string) => `${u}. Back again. We're not tracking that. But we noticed.`,
+	(u: string) => `Hello, ${u}. Your satisfaction is important to us. This message is not.`,
+	(u: string) => `${u}. Active subscriber. Revenue generated: $0. Relationship status: complicated.`,
+	(u: string) => `Welcome, ${u}. All systems nominal. All disclaimers operational. All warranties void.`,
+	(u: string) => `${u} has entered the building. The building accepts no liability.`,
+];
+
+// Pick a greeting based on username + day — stable within a day, varies across days
+function greeting(username: string): string {
+	const day = Math.floor(Date.now() / 86_400_000);
+	let hash = day;
+	for (let i = 0; i < username.length; i++) hash = ((hash << 5) - hash + username.charCodeAt(i)) | 0;
+	const index = ((hash % GREETINGS.length) + GREETINGS.length) % GREETINGS.length;
+	return GREETINGS[index](`@${escapeHtml(username)}`);
+}
+
 const SUGGESTED_CLAUSES = [
 	// Emotional / psychological
 	'You may experience emotional damage.',
@@ -81,6 +104,9 @@ export function dashboardPage(user: User, pages: Page[], pageCount: number, host
 	return layout('Dashboard', `
 	<section style="padding: 3rem 2rem;">
 		<div class="container">
+			<p class="text-muted text-sm" style="margin-bottom: 1.5rem; font-style: italic;">
+				${greeting(user.github_username)}
+			</p>
 			<div class="dashboard-header mb-6" style="display: flex; justify-content: space-between; align-items: center;">
 				<h1 style="font-size: 1.8rem;">Your Pages</h1>
 				<div style="display: flex; align-items: center; gap: 1rem;">
@@ -281,6 +307,16 @@ function pageForm(formId: string, action: string, page: Partial<Page>, host: str
 			</label>
 			<input name="url" type="url" value="${escapeHtml(page.url ?? '')}"
 				placeholder="https://..." class="input">
+		</div>
+
+		<div class="mb-4">
+			<label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+				<input name="show_author" type="checkbox" value="1" ${page.show_author ? 'checked' : ''}>
+				<span class="text-sm">Credit me as author</span>
+			</label>
+			<p class="text-muted text-xs" style="margin-top: 0.25rem; margin-left: 1.5rem;">
+				Display your GitHub username on this page. Fame. Glory. Liability.
+			</p>
 		</div>
 
 		<div class="mb-6">
